@@ -93,7 +93,7 @@ ob_start();
 gnn_render_header();
 $shared_header = ob_get_clean();
 $check( 'Header shared region keeps the announcement and shortcode navigation', str_contains( $shared_header, 'Header QA announcement' ) && str_contains( $shared_header, 'gnn-layout-region--header' ) && str_contains( $shared_header, 'QA link mobile' ) && ! str_contains( $shared_header, 'id="masthead"' ) );
-$check( 'Header design switching succeeds', true === gnn_apply_design_preset( 'architecture' ) );
+$check( 'Header design switching succeeds', true === gnn_apply_design_preset( 'monograph' ) );
 $check( 'Header design switching resets presentation and preserves identity, menus and page overrides',
 	84 === gnn_option( 'header_height' ) && 'classic' === gnn_option( 'header_structure' ) && '' === gnn_option( 'header_bg_dark' ) && '' === gnn_option( 'header_elements' ) &&
 	$custom['company_phone'] === gnn_option( 'company_phone' ) && $custom['logo_dark'] === gnn_option( 'logo_dark' ) && $menus === get_nav_menu_locations() &&

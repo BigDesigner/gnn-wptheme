@@ -691,7 +691,7 @@ function gnn_project_image( $id ) {
 	}
 	$name = get_post_meta( $id, '_gnn_project_illustration', true );
 	if ( in_array( $name, array( 'courtyard', 'urban', 'civic', 'interior' ), true ) ) {
-		return '<img src="' . esc_url( GNN_CONTENT_URL . '/assets/images/architecture/' . $name . '.svg' ) . '" alt="' . esc_attr( get_the_title( $id ) ) . '" loading="lazy" width="1600" height="1100">';
+		return '<img src="' . esc_url( GNN_CONTENT_URL . '/assets/images/monograph/' . $name . '.svg' ) . '" alt="' . esc_attr( get_the_title( $id ) ) . '" loading="lazy" width="1600" height="1100">';
 	}
 	return '';
 }

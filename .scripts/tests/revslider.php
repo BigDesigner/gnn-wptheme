@@ -60,7 +60,7 @@ try {
 	$check( 'SR08 none remains hidden without shortcode', ! gnn_front_hero_renders() && false === strpos( $html, 'gnn-hero__track' ) );
 	$set_options( array() );
 	add_shortcode( 'rev_slider', function () { return 'fixture'; } );
-	foreach ( array( 'page-templates/tpl-starter.php', 'page-templates/tpl-architecture.php' ) as $template ) {
+	foreach ( array( 'page-templates/tpl-starter.php', 'page-templates/tpl-monograph.php' ) as $template ) {
 		update_post_meta( $front, '_wp_page_template', $template );
 		$query( $front );
 		$check( 'SR09 delegated template excludes managed hero: ' . $template, ! gnn_revslider_active() && ! gnn_front_hero_renders() );

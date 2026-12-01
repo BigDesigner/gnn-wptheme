@@ -27,7 +27,7 @@ function gnn_demo_record( $type, $key, $title ) {
 			'posts_per_page' => 1,
 			'fields'         => 'ids',
 			'meta_key'       => '_gnn_demo',
-			'meta_value'     => 'architecture:' . $key,
+			'meta_value'     => 'monograph:' . $key,
 		)
 	); // phpcs:ignore WordPress.DB.SlowDBQuery
 	if ( $ids ) {
@@ -40,7 +40,7 @@ function gnn_demo_record( $type, $key, $title ) {
 			'post_title'     => $title,
 			'comment_status' => 'closed',
 			'meta_input'     => array(
-				'_gnn_demo'         => 'architecture:' . $key,
+				'_gnn_demo'         => 'monograph:' . $key,
 				'_gnn_demo_pending' => '1',
 			),
 		),
@@ -111,7 +111,7 @@ function gnn_demo_save( $id, $content, $elementor = false ) {
  * @param string $title Accessible image description.
  * @return int|WP_Error
  */
-function gnn_demo_media( $number, $title ) {
+function gnn_monograph_media( $number, $title ) {
 	$key = 'image-' . sprintf( '%02d', $number );
 	$ids = get_posts(
 		array(
@@ -120,28 +120,28 @@ function gnn_demo_media( $number, $title ) {
 			'posts_per_page' => 1,
 			'fields'         => 'ids',
 			'meta_key'       => '_gnn_demo',
-			'meta_value'     => 'architecture:' . $key,
+			'meta_value'     => 'monograph:' . $key,
 		)
 	); // phpcs:ignore WordPress.DB.SlowDBQuery
 	if ( $ids ) {
 		return (int) $ids[0];
 	}
-	$file = get_template_directory() . '/assets/images/demo/architecture/' . $key . '.jpg';
-	if ( ! is_readable( $file ) ) {
+	$photo = gnn_dp_media_file( 'monograph', $key );
+	if ( ! $photo ) {
 		return new WP_Error( 'gnn_demo_image', __( 'A demo image is missing. Reinstall the theme.', 'gnn' ) );
 	}
-	$bytes  = file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local bundled asset.
-	$upload = wp_upload_bits( 'gnn-architecture-' . $key . '.jpg', null, $bytes );
+	$bytes  = file_get_contents( $photo['path'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local bundled asset.
+	$upload = wp_upload_bits( 'gnn-monograph-' . $key . '.' . $photo['ext'], null, $bytes );
 	if ( $upload['error'] ) {
 		return new WP_Error( 'gnn_demo_upload', $upload['error'] );
 	}
 	$id = wp_insert_attachment(
 		array(
 			'post_title'     => $title,
-			'post_mime_type' => 'image/jpeg',
+			'post_mime_type' => $photo['mime'],
 			'post_status'    => 'inherit',
 			'meta_input'     => array(
-				'_gnn_demo'                => 'architecture:' . $key,
+				'_gnn_demo'                => 'monograph:' . $key,
 				'_wp_attachment_image_alt' => $title,
 			),
 		),
@@ -164,19 +164,19 @@ function gnn_demo_media( $number, $title ) {
  * @return string
  */
 function gnn_demo_image( $id ) {
-	return gnn_architecture_block(
+	return gnn_monograph_block(
 		'core/image',
 		array(
 			'id'        => $id,
 			'sizeSlug'  => 'large',
-			'className' => 'gnn-arch-image',
+			'className' => 'gnn-monograph-image',
 		),
-		'<figure class="wp-block-image gnn-arch-image">' . wp_get_attachment_image( $id, 'large' ) . '</figure>'
+		'<figure class="wp-block-image gnn-monograph-image">' . wp_get_attachment_image( $id, 'large' ) . '</figure>'
 	);
 }
 
 /**
- * Build a complete Architecture site. Call only after an explicit complete-site confirmation.
+ * Install a registered ready-made site. Call only after an explicit complete-site confirmation.
  * Existing customer content is never deleted or silently rewritten.
  *
  * @param string      $profile Selected profile.
@@ -191,21 +191,29 @@ function gnn_import_demo_site( $profile, $confirmed = false, $revision = null ) 
 	if ( ! gnn_content_ready() ) {
 		return gnn_content_required_error();
 	}
-	if ( gnn_dp_has( $profile ) ) {
-		return gnn_dp_import( $profile, $revision );
-	}
-	if ( 'architecture' !== $profile || ! gnn_starter_elementor_available() ) {
+	$demo = gnn_demo_get( (string) $profile );
+	if ( ! $demo || ! gnn_starter_elementor_available() ) {
 		return new WP_Error( 'gnn_demo_editor', __( 'This demo requires Elementor.', 'gnn' ) );
 	}
+	return $demo['install'] ? call_user_func( $demo['install'], $revision ) : gnn_dp_import( $profile, $revision );
+}
+
+/**
+ * Install the Monograph pages, galleries, slider and shared footer.
+ *
+ * @param string|null $revision Submitted configuration revision.
+ * @return array|WP_Error
+ */
+function gnn_import_monograph( $revision ) {
 	$lock = gnn_configuration_begin( 'complete-demo', null === $revision ? gnn_configuration_form_revision() : $revision );
 	if ( is_wp_error( $lock ) ) {
 		return $lock;
 	}
-	$completed = get_option( 'gnn_demo_architecture_complete', array() );
+	$completed = get_option( 'gnn_demo_monograph_complete', array() );
 	if ( $completed ) {
 		return $completed;
 	}
-	$pages = gnn_install_profile_pages( 'architecture', 'elementor' );
+	$pages = gnn_install_profile_pages( 'monograph', 'elementor' );
 	if ( is_wp_error( $pages ) ) {
 		return $pages;
 	}
@@ -235,7 +243,7 @@ function gnn_import_demo_site( $profile, $confirmed = false, $revision = null ) 
 		$result['projects'][ $key ] = $id;
 		$gallery                    = array();
 		foreach ( $project[2] as $index ) {
-			$media = gnn_demo_media( $index, $project[0] );
+			$media = gnn_monograph_media( $index, $project[0] );
 			if ( is_wp_error( $media ) ) {
 				return $media;
 			}
@@ -270,7 +278,7 @@ function gnn_import_demo_site( $profile, $confirmed = false, $revision = null ) 
 			update_post_meta( $id, '_gnn_project_location', __( 'Concept location', 'gnn' ) );
 			// Record changes below belong to this same import, before its new baseline.
 			update_post_meta( $id, '_gnn_starter_baseline', gnn_starter_fingerprint( $id ) );
-			$content = gnn_architecture_heading( __( 'The idea', 'gnn' ) ) . gnn_architecture_text( $project[1] ) . gnn_architecture_heading( __( 'Material and light', 'gnn' ) ) . gnn_architecture_text( __( 'Carefully placed openings bring natural light deep into the plan. Durable surfaces, tactile finishes and sheltered outdoor spaces support everyday use throughout the seasons.', 'gnn' ) );
+			$content = gnn_monograph_heading( __( 'The idea', 'gnn' ) ) . gnn_monograph_text( $project[1] ) . gnn_monograph_heading( __( 'Material and light', 'gnn' ) ) . gnn_monograph_text( __( 'Carefully placed openings bring natural light deep into the plan. Durable surfaces, tactile finishes and sheltered outdoor spaces support everyday use throughout the seasons.', 'gnn' ) );
 			$saved   = gnn_demo_save( $id, $content, true );
 			if ( is_wp_error( $saved ) ) {
 				return $saved;
@@ -278,7 +286,7 @@ function gnn_import_demo_site( $profile, $confirmed = false, $revision = null ) 
 		}
 	}
 	foreach ( range( 23, 28 ) as $index ) {
-		$media = gnn_demo_media( $index, __( 'Architecture studio: drawings, materials and places', 'gnn' ) );
+		$media = gnn_monograph_media( $index, __( 'Architecture studio: drawings, materials and places', 'gnn' ) );
 		if ( is_wp_error( $media ) ) {
 			return $media;
 		}
@@ -292,15 +300,15 @@ function gnn_import_demo_site( $profile, $confirmed = false, $revision = null ) 
 		update_post_meta( $album, '_gnn_gallery_ids', array_values( $result['media'] ) );
 		set_post_thumbnail( $album, $result['media'][23] );
 		update_post_meta( $album, '_gnn_starter_baseline', gnn_starter_fingerprint( $album ) );
-		$saved = gnn_demo_save( $album, gnn_architecture_text( __( 'Spaces, details and the work behind each project.', 'gnn' ) ) );
+		$saved = gnn_demo_save( $album, gnn_monograph_text( __( 'Spaces, details and the work behind each project.', 'gnn' ) ) );
 		if ( is_wp_error( $saved ) ) {
 			return $saved;
 		}
 	}
 	$result['albums'][] = $album;
-	$group              = term_exists( 'gnn-architecture-demo', 'gnn_slide_group' );
+	$group              = term_exists( 'gnn-monograph-demo', 'gnn_slide_group' );
 	if ( ! $group ) {
-		$group = wp_insert_term( __( 'Architecture highlights', 'gnn' ), 'gnn_slide_group', array( 'slug' => 'gnn-architecture-demo' ) );
+		$group = wp_insert_term( __( 'Monograph highlights', 'gnn' ), 'gnn_slide_group', array( 'slug' => 'gnn-monograph-demo' ) );
 	}
 	if ( is_wp_error( $group ) ) {
 		return $group;
@@ -362,7 +370,7 @@ function gnn_demo_finish( $result, $group ) {
 				)
 			);
 			update_post_meta( $id, '_gnn_starter_baseline', gnn_starter_fingerprint( $id ) );
-			$content = gnn_architecture_text( $article[2] ) . gnn_demo_image( $result['media'][ $article[1] ] ) . gnn_architecture_heading( __( 'A considered approach', 'gnn' ) ) . gnn_architecture_text( __( 'Every brief begins with listening. We study the place, discuss the ways it will be used and develop a clear sequence of design decisions. Drawings, models and material samples keep the conversation grounded in the experience of the finished building.', 'gnn' ) ) . gnn_architecture_button( __( 'Explore our projects', 'gnn' ), get_permalink( $pages['portfolio'] ) );
+			$content = gnn_monograph_text( $article[2] ) . gnn_demo_image( $result['media'][ $article[1] ] ) . gnn_monograph_heading( __( 'A considered approach', 'gnn' ) ) . gnn_monograph_text( __( 'Every brief begins with listening. We study the place, discuss the ways it will be used and develop a clear sequence of design decisions. Drawings, models and material samples keep the conversation grounded in the experience of the finished building.', 'gnn' ) ) . gnn_monograph_button( __( 'Explore our projects', 'gnn' ), get_permalink( $pages['portfolio'] ) );
 			$saved   = gnn_demo_save( $id, $content );
 			if ( is_wp_error( $saved ) ) {
 				return $saved;
@@ -374,21 +382,21 @@ function gnn_demo_finish( $result, $group ) {
 		if ( ! gnn_demo_writable( $id ) ) {
 			continue;
 		}
-		$content = 'news' === $key ? gnn_demo_page_content( $key, $pages, $result, $group ) : gnn_st_architecture_page( $key, $pages, $result, $group );
+		$content = 'news' === $key ? gnn_demo_page_content( $key, $pages, $result, $group ) : gnn_st_monograph_page( $key, $pages, $result, $group );
 		$saved   = gnn_demo_save( $id, $content, 'news' !== $key );
 		if ( is_wp_error( $saved ) ) {
 			return $saved;
 		}
 	}
-	$footer = gnn_demo_record( 'gnn_layout', 'footer', __( 'Architecture footer', 'gnn' ) );
+	$footer = gnn_demo_record( 'gnn_layout', 'footer', __( 'Monograph footer', 'gnn' ) );
 	if ( is_wp_error( $footer ) ) {
 		return $footer;
 	}
 	$links = '';
 	foreach ( array( 'studio', 'portfolio', 'services', 'contact', 'news' ) as $key ) {
-		$links .= gnn_architecture_button( get_the_title( $pages[ $key ] ), get_permalink( $pages[ $key ] ), 'gnn-arch-text-link' );
+		$links .= gnn_monograph_button( get_the_title( $pages[ $key ] ), get_permalink( $pages[ $key ] ), 'gnn-monograph-text-link' );
 	}
-	$content = gnn_architecture_group( 'gnn-architecture gnn-demo-footer', gnn_architecture_heading( __( 'Let’s shape your next space.', 'gnn' ), 2 ) . gnn_architecture_text( __( 'Architecture, interiors and places for everyday life.', 'gnn' ) ) . gnn_architecture_group( 'gnn-arch-services', $links ) );
+	$content = gnn_monograph_group( 'gnn-monograph gnn-demo-footer', gnn_monograph_heading( __( 'Let’s shape your next space.', 'gnn' ), 2 ) . gnn_monograph_text( __( 'Architecture, interiors and places for everyday life.', 'gnn' ) ) . gnn_monograph_group( 'gnn-monograph-services', $links ) );
 	$saved   = gnn_demo_save( $footer, $content, true );
 	if ( is_wp_error( $saved ) ) {
 		return $saved;
@@ -398,17 +406,17 @@ function gnn_demo_finish( $result, $group ) {
 			'taxonomy'   => 'nav_menu',
 			'hide_empty' => false,
 			'meta_key'   => '_gnn_demo',
-			'meta_value' => 'architecture:menu',
+			'meta_value' => 'monograph:menu',
 		)
 	); // phpcs:ignore WordPress.DB.SlowDBQuery
 	if ( is_wp_error( $menus ) ) {
 		return $menus;
 	}
-	$menu = $menus ? (int) $menus[0]->term_id : wp_create_nav_menu( __( 'Architecture navigation', 'gnn' ) );
+	$menu = $menus ? (int) $menus[0]->term_id : wp_create_nav_menu( __( 'Monograph navigation', 'gnn' ) );
 	if ( is_wp_error( $menu ) ) {
 		return $menu;
 	}
-	update_term_meta( $menu, '_gnn_demo', 'architecture:menu' );
+	update_term_meta( $menu, '_gnn_demo', 'monograph:menu' );
 	$existing = wp_get_nav_menu_items( $menu );
 	$linked   = $existing ? array_map( 'intval', wp_list_pluck( $existing, 'object_id' ) ) : array();
 	foreach ( array( 'home', 'studio', 'portfolio', 'services', 'gallery', 'news', 'contact' ) as $key ) {
@@ -430,7 +438,7 @@ function gnn_demo_finish( $result, $group ) {
 			return $item;
 		}
 	}
-	$preset = gnn_apply_design_preset( 'architecture' );
+	$preset = gnn_apply_design_preset( 'monograph' );
 	if ( is_wp_error( $preset ) ) {
 		return $preset;
 	}
@@ -452,12 +460,12 @@ function gnn_demo_finish( $result, $group ) {
 	$result['home']   = $pages['home'];
 	$result['menu']   = $menu;
 	$result['footer'] = $footer;
-	update_option( 'gnn_demo_architecture_complete', $result, false );
+	update_option( 'gnn_demo_monograph_complete', $result, false );
 	return $result;
 }
 
 /**
- * Editable Architecture pages using shared project, gallery and slider records.
+ * Editable Monograph pages using shared project, gallery and slider records.
  *
  * @param string $key Page key.
  * @param array  $pages Page IDs.
@@ -466,7 +474,7 @@ function gnn_demo_finish( $result, $group ) {
  * @return string
  */
 function gnn_demo_page_content( $key, $pages, $data, $group ) {
-	$cta = gnn_architecture_group( 'gnn-arch-callout', gnn_architecture_heading( __( 'A new place starts with a conversation.', 'gnn' ) ) . gnn_architecture_button( __( 'Start a project', 'gnn' ), get_permalink( $pages['contact'] ) ) );
+	$cta = gnn_monograph_group( 'gnn-monograph-callout', gnn_monograph_heading( __( 'A new place starts with a conversation.', 'gnn' ) ) . gnn_monograph_button( __( 'Start a project', 'gnn' ), get_permalink( $pages['contact'] ) ) );
 	if ( 'home' === $key ) {
 		$content  = gnn_module_block(
 			'slider',
@@ -475,17 +483,17 @@ function gnn_demo_page_content( $key, $pages, $data, $group ) {
 				'limit'    => 3,
 			)
 		);
-		$content .= gnn_architecture_group( 'gnn-arch-statement', gnn_architecture_text( __( 'Architecture / Interiors / Landscape', 'gnn' ), 'gnn-arch-eyebrow' ) . gnn_architecture_heading( __( 'Spaces for the way we live.', 'gnn' ), 1 ) . gnn_architecture_text( __( 'We connect thoughtful architecture with the life around it. From a private home to a shared neighbourhood, our work brings light, landscape and carefully chosen materials into balance.', 'gnn' ), 'gnn-arch-lead' ) . gnn_architecture_button( __( 'Meet the studio', 'gnn' ), get_permalink( $pages['studio'] ) ) );
-		$content .= gnn_architecture_group(
-			'gnn-arch-section',
-			gnn_architecture_heading( __( 'Selected projects', 'gnn' ) ) . gnn_module_block(
+		$content .= gnn_monograph_group( 'gnn-monograph-statement', gnn_monograph_text( __( 'Architecture / Interiors / Landscape', 'gnn' ), 'gnn-monograph-eyebrow' ) . gnn_monograph_heading( __( 'Spaces for the way we live.', 'gnn' ), 1 ) . gnn_monograph_text( __( 'We connect thoughtful architecture with the life around it. From a private home to a shared neighbourhood, our work brings light, landscape and carefully chosen materials into balance.', 'gnn' ), 'gnn-monograph-lead' ) . gnn_monograph_button( __( 'Meet the studio', 'gnn' ), get_permalink( $pages['studio'] ) ) );
+		$content .= gnn_monograph_group(
+			'gnn-monograph-section',
+			gnn_monograph_heading( __( 'Selected projects', 'gnn' ) ) . gnn_module_block(
 				'portfolio',
 				array(
 					'columns' => 2,
 					'limit'   => 3,
 					'filters' => false,
 				)
-			) . gnn_architecture_button(
+			) . gnn_monograph_button(
 				__(
 					'All projects',
 					'gnn'
@@ -493,15 +501,15 @@ function gnn_demo_page_content( $key, $pages, $data, $group ) {
 				get_permalink( $pages['portfolio'] )
 			)
 		);
-		$content .= gnn_architecture_group( 'gnn-arch-split', gnn_demo_image( $data['media'][23] ) . gnn_architecture_group( 'gnn-arch-copy', gnn_architecture_heading( __( 'From the first sketch to the final detail.', 'gnn' ) ) . gnn_architecture_text( __( 'Our studio works across architecture, interior design and landscape. We stay close to each project through research, design development and coordination on site.', 'gnn' ) ) . gnn_architecture_button( __( 'Our services', 'gnn' ), get_permalink( $pages['services'] ) ) ) );
-		$content .= gnn_architecture_services();
+		$content .= gnn_monograph_group( 'gnn-monograph-split', gnn_demo_image( $data['media'][23] ) . gnn_monograph_group( 'gnn-monograph-copy', gnn_monograph_heading( __( 'From the first sketch to the final detail.', 'gnn' ) ) . gnn_monograph_text( __( 'Our studio works across architecture, interior design and landscape. We stay close to each project through research, design development and coordination on site.', 'gnn' ) ) . gnn_monograph_button( __( 'Our services', 'gnn' ), get_permalink( $pages['services'] ) ) ) );
+		$content .= gnn_monograph_services();
 		$journal  = '';
 		foreach ( $data['posts'] as $post_id ) {
-			$journal .= gnn_architecture_group( 'gnn-arch-project', gnn_demo_image( get_post_thumbnail_id( $post_id ) ) . gnn_architecture_heading( get_the_title( $post_id ), 3 ) . gnn_architecture_text( get_the_excerpt( $post_id ) ) . gnn_architecture_button( __( 'Read story', 'gnn' ), get_permalink( $post_id ) ) );
+			$journal .= gnn_monograph_group( 'gnn-monograph-project', gnn_demo_image( get_post_thumbnail_id( $post_id ) ) . gnn_monograph_heading( get_the_title( $post_id ), 3 ) . gnn_monograph_text( get_the_excerpt( $post_id ) ) . gnn_monograph_button( __( 'Read story', 'gnn' ), get_permalink( $post_id ) ) );
 		}
-		$content .= gnn_architecture_group( 'gnn-arch-section', gnn_architecture_heading( __( 'From the journal', 'gnn' ) ) . gnn_architecture_group( 'gnn-arch-projects', $journal ) . gnn_architecture_button( __( 'All stories', 'gnn' ), get_permalink( $pages['news'] ) ) );
+		$content .= gnn_monograph_group( 'gnn-monograph-section', gnn_monograph_heading( __( 'From the journal', 'gnn' ) ) . gnn_monograph_group( 'gnn-monograph-projects', $journal ) . gnn_monograph_button( __( 'All stories', 'gnn' ), get_permalink( $pages['news'] ) ) );
 	} elseif ( 'portfolio' === $key ) {
-		$content = gnn_architecture_intro( $pages, __( 'A collection of places.', 'gnn' ), __( 'Residential architecture, interiors and shared spaces. Explore the projects by category.', 'gnn' ) ) . gnn_module_block(
+		$content = gnn_monograph_intro( $pages, __( 'A collection of places.', 'gnn' ), __( 'Residential architecture, interiors and shared spaces. Explore the projects by category.', 'gnn' ) ) . gnn_module_block(
 			'portfolio',
 			array(
 				'columns' => 2,
@@ -510,7 +518,7 @@ function gnn_demo_page_content( $key, $pages, $data, $group ) {
 			)
 		);
 	} elseif ( 'gallery' === $key ) {
-		$content = gnn_architecture_intro( $pages, __( 'In the details.', 'gnn' ), __( 'Materials, rooms and landscape from our projects and studio.', 'gnn' ) ) . gnn_module_block(
+		$content = gnn_monograph_intro( $pages, __( 'In the details.', 'gnn' ), __( 'Materials, rooms and landscape from our projects and studio.', 'gnn' ) ) . gnn_module_block(
 			'gallery',
 			array(
 				'columns' => 3,
@@ -520,28 +528,28 @@ function gnn_demo_page_content( $key, $pages, $data, $group ) {
 			)
 		);
 	} elseif ( 'studio' === $key ) {
-		$content  = gnn_architecture_intro( $pages, __( 'Curiosity. Clarity. Care.', 'gnn' ), __( 'We are a collaborative architecture studio interested in how places can support a better everyday life.', 'gnn' ) );
-		$content .= gnn_architecture_group( 'gnn-arch-split', gnn_demo_image( $data['media'][24] ) . gnn_architecture_group( 'gnn-arch-copy', gnn_architecture_heading( __( 'A shared design process.', 'gnn' ) ) . gnn_architecture_text( __( 'Architects, interior designers and project coordinators work together from the first conversation. Each project grows through close dialogue with its users and a careful reading of its surroundings.', 'gnn' ) ) ) );
-		$content .= gnn_architecture_group( 'gnn-arch-section', gnn_architecture_heading( __( 'How we work', 'gnn' ) ) . gnn_architecture_text( __( 'Listen to the brief. Understand the site. Test the possibilities. Develop the details. Follow the work through construction.', 'gnn' ) ) . gnn_architecture_heading( __( 'Our team', 'gnn' ) ) . gnn_architecture_text( __( 'Architecture and planning lead the spatial strategy; interior design develops materials and daily use; project coordination brings specialists and construction teams together.', 'gnn' ) ) );
+		$content  = gnn_monograph_intro( $pages, __( 'Curiosity. Clarity. Care.', 'gnn' ), __( 'We are a collaborative architecture studio interested in how places can support a better everyday life.', 'gnn' ) );
+		$content .= gnn_monograph_group( 'gnn-monograph-split', gnn_demo_image( $data['media'][24] ) . gnn_monograph_group( 'gnn-monograph-copy', gnn_monograph_heading( __( 'A shared design process.', 'gnn' ) ) . gnn_monograph_text( __( 'Architects, interior designers and project coordinators work together from the first conversation. Each project grows through close dialogue with its users and a careful reading of its surroundings.', 'gnn' ) ) ) );
+		$content .= gnn_monograph_group( 'gnn-monograph-section', gnn_monograph_heading( __( 'How we work', 'gnn' ) ) . gnn_monograph_text( __( 'Listen to the brief. Understand the site. Test the possibilities. Develop the details. Follow the work through construction.', 'gnn' ) ) . gnn_monograph_heading( __( 'Our team', 'gnn' ) ) . gnn_monograph_text( __( 'Architecture and planning lead the spatial strategy; interior design develops materials and daily use; project coordination brings specialists and construction teams together.', 'gnn' ) ) );
 	} elseif ( 'services' === $key ) {
-		$content = gnn_architecture_page_content( 'services', $pages );
-		$content = str_replace( get_template_directory_uri() . '/assets/images/architecture/detail.svg', wp_get_attachment_image_url( $data['media'][26], 'large' ), $content );
+		$content = gnn_monograph_page_content( 'services', $pages );
+		$content = str_replace( get_template_directory_uri() . '/assets/images/monograph/detail.svg', wp_get_attachment_image_url( $data['media'][26], 'large' ), $content );
 		return $content;
 	} elseif ( 'contact' === $key ) {
 		$email   = sanitize_email( gnn_option( 'company_email' ) );
 		$email   = $email ? $email : 'hello@example.com';
 		$phone   = (string) gnn_option( 'company_phone' );
 		$address = (string) gnn_option( 'company_address' );
-		$copy    = gnn_architecture_heading( __( 'Project enquiries', 'gnn' ) ) . gnn_architecture_text( __( 'Tell us about the place, the people who will use it and what you would like to create. We welcome conversations about new homes, shared buildings and interior spaces.', 'gnn' ) );
-		$copy   .= gnn_architecture_button( $email, 'mailto:' . $email );
+		$copy    = gnn_monograph_heading( __( 'Project enquiries', 'gnn' ) ) . gnn_monograph_text( __( 'Tell us about the place, the people who will use it and what you would like to create. We welcome conversations about new homes, shared buildings and interior spaces.', 'gnn' ) );
+		$copy   .= gnn_monograph_button( $email, 'mailto:' . $email );
 		if ( $phone ) {
-			$copy .= gnn_architecture_button( $phone, 'tel:' . preg_replace( '/[^0-9+]/', '', $phone ) );
+			$copy .= gnn_monograph_button( $phone, 'tel:' . preg_replace( '/[^0-9+]/', '', $phone ) );
 		}
-		$copy   .= gnn_architecture_heading( __( 'Visit the studio', 'gnn' ), 3 ) . gnn_architecture_text( $address ? $address : __( 'Studio visits by appointment.', 'gnn' ) );
-		$content = gnn_architecture_intro( $pages, __( 'Let’s talk about your project.', 'gnn' ), __( 'Every project begins with a conversation.', 'gnn' ) ) . gnn_architecture_group( 'gnn-arch-split', gnn_architecture_group( 'gnn-arch-copy', $copy ) . gnn_demo_image( $data['media'][23] ) );
-		return gnn_architecture_group( 'gnn-architecture', $content );
+		$copy   .= gnn_monograph_heading( __( 'Visit the studio', 'gnn' ), 3 ) . gnn_monograph_text( $address ? $address : __( 'Studio visits by appointment.', 'gnn' ) );
+		$content = gnn_monograph_intro( $pages, __( 'Let’s talk about your project.', 'gnn' ), __( 'Every project begins with a conversation.', 'gnn' ) ) . gnn_monograph_group( 'gnn-monograph-split', gnn_monograph_group( 'gnn-monograph-copy', $copy ) . gnn_demo_image( $data['media'][23] ) );
+		return gnn_monograph_group( 'gnn-monograph', $content );
 	} else {
 		return '';
 	}
-	return gnn_architecture_group( 'gnn-architecture', $content . $cta );
+	return gnn_monograph_group( 'gnn-monograph', $content . $cta );
 }

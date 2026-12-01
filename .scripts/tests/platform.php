@@ -49,15 +49,15 @@ wp_set_current_user( $designer );
 $check( 'P20 designer can edit layouts without raw script capability', current_user_can( 'edit_gnn_layouts' ) && ! current_user_can( 'unfiltered_html' ) && ! current_user_can( 'manage_options' ) );
 wp_set_current_user( 1 );
 $identity = gnn_option( 'company_name' ); $private = gnn_option( 'custom_js_head' );
-$check( 'P21 GNNpro preset can be applied', true === gnn_apply_design_preset( 'gnnpro' ) );
+$check( 'P21 GNN Advisory preset can be applied', true === gnn_apply_design_preset( 'advisory' ) );
 $check( 'P22 design preset preserves customer identity and code', $identity === gnn_option( 'company_name' ) && $private === gnn_option( 'custom_js_head' ) );
 $check( 'P23 design contract emits configured tokens', false !== strpos( gnn_design_css(), '--gnn-radius:3px' ) && false !== strpos( gnn_header_css(), '--gnn-header-height:' ) );
 $front = get_option( 'page_on_front' ); $menus = get_theme_mod( 'nav_menu_locations' );
-$first = gnn_install_starter( 'gnnpro' );
+$first = gnn_install_starter( 'advisory' );
 $check( 'P24 draft starter installation succeeds', is_array( $first ) && 5 === count( $first ) );
 $check( 'P25 starter preserves live homepage and menu assignments', $front === get_option( 'page_on_front' ) && $menus === get_theme_mod( 'nav_menu_locations' ) );
 $id = $first['about']; wp_update_post( array( 'ID' => $id, 'post_content' => 'CUSTOMER EDIT' ) );
-$second = gnn_install_starter( 'gnnpro' );
+$second = gnn_install_starter( 'advisory' );
 $check( 'P26 repeat starter preserves IDs and user edits', $second === $first && 'CUSTOMER EDIT' === get_post_field( 'post_content', $id ) );
 $check( 'P27 starter drafts are not auto-published', 'draft' === get_post_status( $first['contact'] ) || empty( get_post_meta( $first['contact'], '_gnn_starter', true ) ) );
 $region = wp_insert_post( array( 'post_type' => 'gnn_layout', 'post_status' => 'publish', 'post_title' => 'Reusable header', 'post_content' => '<!-- wp:paragraph --><p>NATIVE REGION</p><!-- /wp:paragraph -->' ) );
@@ -77,7 +77,7 @@ foreach ( gnn_starter_profiles() as $slug => $profile ) {
 }
 $options = (array) get_option( 'gnn_options' );
 $choices = gnn_platform_schema()['site_segment'][4];
-$expected = array( 'architecture', 'general', 'gnnagency', 'gnndefault', 'gnnonepage', 'gnnpro' );
+$expected = array( 'advisory', 'core', 'general', 'launch', 'monograph', 'studio' );
 $actual = array_keys( $choices );
 sort( $actual );
 $check( 'Site design offers the five retained designs and None', $expected === $actual && __( 'None', 'gnn' ) === $choices['general'] );
@@ -102,29 +102,25 @@ foreach ( $xpath->query( '//article[contains(@class,"gnn-profile-card")]' ) as $
 			&& is_readable( get_template_directory() . '/' . substr( $src, strlen( $uri ) ) );
 	}
 }
-ksort( $previews );
 $check(
-	'Ready-made sites lists five designs with bundled previews',
-	array_values( array_diff( $expected, array( 'general' ) ) ) === array_keys( $previews )
+	'Ready-made sites lists five designs in one ordered grid with bundled previews',
+	1 === $xpath->query( '//div[contains(@class,"gnn-ready-designs")]' )->length
+		&& array( 'core', 'advisory', 'studio', 'launch', 'monograph' ) === array_keys( $previews )
 		&& array( true, true, true, true, true ) === array_values( $previews )
 );
-$legacy = array(
-	'', 'general', 'professional', 'original', 'industrial', 'creative', 'pro', 'commerce', 'design',
-	'agency', 'clinic', 'education', 'event', 'fitness', 'hotel', 'legal', 'magazine',
-	'nonprofit', 'personal', 'photography', 'realestate', 'restaurant', 'saas', 'travel', 'wedding',
-);
+$unknown = array( '', 'general', 'retired-design', 'missing-profile', 'CORE', array() );
 $notices = array();
 set_error_handler( static function ( $severity, $message ) use ( &$notices ) {
 	$notices[] = $message;
 	return true;
 }, E_WARNING | E_NOTICE | E_USER_WARNING | E_USER_NOTICE | E_DEPRECATED | E_USER_DEPRECATED );
 try {
-	foreach ( $legacy as $value ) {
+	foreach ( $unknown as $value ) {
 		$notices = array();
 		$options['site_segment'] = $value;
 		update_option( 'gnn_options', $options );
 		$check(
-			'Legacy Site design uses the base theme: ' . var_export( $value, true ),
+			'Unknown or unset Site design uses the base theme: ' . var_export( $value, true ),
 			'' === gnn_starter_profile_key( $value ) && '' === gnn_site_profile()
 				&& array() === gnn_site_profile_body_class( array() )
 				&& $value === get_option( 'gnn_options' )['site_segment'] && ! $notices,
@@ -132,18 +128,25 @@ try {
 		);
 	}
 
-	$options['site_segment'] = 'commerce';
+	$options['site_segment'] = 'retired-design';
 	update_option( 'gnn_options', $options );
 	$original_post = $_POST;
 	$_POST['gnn_form_scope'] = 'design';
 	try {
 		gnn_configuration_rejection( null, true );
-		$updated = gnn_options_sanitize( array( 'site_segment' => 'general', 'company_phone' => 'Saved legacy settings' ) );
+		$updated = gnn_options_sanitize( array( 'site_segment' => 'retired-design', 'company_phone' => 'Saved site settings' ) );
 		$result = gnn_configuration_write( $updated, false );
 		$check(
-			'Saving settings with None displayed preserves a retired design value and saves other fields',
-			! is_wp_error( $result ) && 'Saved legacy settings' === gnn_option( 'company_phone' )
-				&& 'commerce' === get_option( 'gnn_options' )['site_segment'] && ! gnn_configuration_rejection()
+			'Saving settings normalizes an unknown design and saves other fields',
+			! is_wp_error( $result ) && 'Saved site settings' === gnn_option( 'company_phone' )
+				&& 'general' === get_option( 'gnn_options' )['site_segment'] && ! gnn_configuration_rejection()
+		);
+		$options['site_segment'] = 'missing-profile';
+		update_option( 'gnn_options', $options );
+		$updated = gnn_options_sanitize( array( 'company_phone' => 'Saved partial settings' ) );
+		$check(
+			'A partial settings save also normalizes an unknown stored design',
+			'general' === $updated['site_segment'] && 'Saved partial settings' === $updated['company_phone']
 		);
 	} finally {
 		$_POST = $original_post;
@@ -154,23 +157,23 @@ try {
 	$page = wp_insert_post( array(
 		'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Legacy page',
 		'post_content' => $content,
-		'meta_input' => array( '_gnn_starter' => 'clinic:home', '_wp_page_template' => 'page-templates/tpl-starter.php' ),
+		'meta_input' => array( '_gnn_starter' => 'retired-design:home', '_wp_page_template' => 'page-templates/tpl-starter.php' ),
 	) );
 	$GLOBALS['wp_query'] = new WP_Query( array( 'page_id' => $page ) );
 	ob_start();
 	require get_theme_file_path( get_page_template_slug( $page ) );
 	$html = ob_get_clean();
 	$check(
-		'Legacy clinic starter template renders saved content without a retired profile',
-		false !== strpos( $html, $content ) && ! wp_style_is( 'gnn-template-clinic' ) && ! wp_style_is( 'gnn-profile-commerce' )
-			&& false === strpos( $html, 'gnn-site-commerce' ) && ! $notices,
+		'Starter template with an unknown profile renders saved content without a retired profile',
+		false !== strpos( $html, $content ) && ! wp_style_is( 'gnn-template-retired-design' ) && ! wp_style_is( 'gnn-demo-retired-design' )
+			&& false === strpos( $html, 'gnn-site-retired-design' ) && ! $notices,
 		implode( "\n", $notices )
 	);
 	wp_reset_query();
 	wp_delete_post( $page, true );
 
 	if ( gnn_starter_elementor_available() ) {
-		$url = get_template_directory_uri() . '/assets/images/demo/pro/hero.jpg';
+		$url = get_template_directory_uri() . '/assets/images/demo/retired-design/hero.jpg';
 		$widget = Elementor\Plugin::instance()->elements_manager->create_element_instance(
 			array(
 				'id' => 'legacyimage',
@@ -183,7 +186,7 @@ try {
 		$widget->print_element();
 		$image_html = ob_get_clean();
 		$check(
-			'Retired Elementor image widgets render a working placeholder and retain their saved URL',
+			'Missing bundled Elementor images render a working placeholder and retain their saved URL',
 			false !== strpos( $image_html, '/assets/img/placeholder-cover.svg' )
 				&& false === strpos( $image_html, $url ) && $url === $widget->get_settings( 'image' )['url']
 		);

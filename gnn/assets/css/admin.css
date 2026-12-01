@@ -374,14 +374,6 @@
 /* Card groups and section navigation */
 .gnn-panel .gnn-section-bar,
 .gnn-panel .gnn-settings-group__title,
-.gnn-panel .gnn-design-grid-title {
-	margin: 0;
-	color: #1b2b3a;
-	font-size: 16px;
-	font-weight: 600;
-	line-height: 1.4;
-}
-
 .gnn-panel .gnn-section-bar {
 	margin: 24px 0 12px;
 }
@@ -1653,12 +1645,8 @@
 	max-width: 100%;
 }
 
-#gnn-theme-panel .gnn-choice-grid.gnn-ready-designs--featured {
+#gnn-theme-panel .gnn-choice-grid.gnn-ready-designs {
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-#gnn-theme-panel .gnn-choice-grid.gnn-ready-designs--other {
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
 }
 
 #gnn-theme-panel .gnn-ready-designs .gnn-profile-card {
@@ -1666,7 +1654,7 @@
 	flex-direction: column;
 	align-items: flex-start;
 	margin: 0;
-	padding: 14px;
+	padding: var(--gnn-card-padding);
 }
 
 #gnn-theme-panel .gnn-ready-designs .gnn-profile-preview {
@@ -1675,23 +1663,8 @@
 	max-height: none;
 	border-radius: var(--gnn-control-radius);
 	background: var(--gnn-surface);
-}
-
-#gnn-theme-panel .gnn-ready-designs--featured .gnn-profile-card {
-	padding: var(--gnn-card-padding);
-}
-
-#gnn-theme-panel .gnn-ready-designs--featured .gnn-profile-preview {
 	height: auto;
 	aspect-ratio: 16 / 9;
-}
-
-#gnn-theme-panel .gnn-ready-designs--other .gnn-profile-preview {
-	height: 120px;
-}
-
-.gnn-panel .gnn-design-grid-title {
-	margin: 0 0 14px;
 }
 
 .gnn-profile-description {
@@ -1751,7 +1724,7 @@
 }
 
 @container (max-width: 560px) {
-	#gnn-theme-panel .gnn-choice-grid.gnn-ready-designs--featured {
+	#gnn-theme-panel .gnn-choice-grid.gnn-ready-designs {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }

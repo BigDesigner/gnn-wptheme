@@ -1,6 +1,6 @@
 <?php
 /**
- * GNNagency creative studio demo.
+ * GNN Studio creative studio demo.
  *
  * @package GNN
  */
@@ -9,14 +9,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-add_action( 'gnn_register_demos', 'gnn_gnnagency_register' );
+add_action( 'gnn_register_demos', 'gnn_studio_register' );
 
 /** Register the agency site and its demo-specific integrations. */
-function gnn_gnnagency_register() {
-	$label       = __( 'GNNagency', 'gnn' );
+function gnn_studio_register() {
+	$label       = __( 'GNN Studio', 'gnn' );
 	$description = __( 'A bold portfolio website for creative studios, agencies and freelancers.', 'gnn' );
 	gnn_demo_register(
-		'gnnagency',
+		'studio',
 		array(
 			'label'       => $label,
 			'description' => $description,
@@ -51,19 +51,19 @@ function gnn_gnnagency_register() {
 					'show_toggle'      => 1,
 				),
 			),
-			'pages'       => 'gnn_gnnagency_pages',
-			'page'        => 'gnn_gnnagency_page',
-			'data'        => 'gnn_gnnagency_data',
-			'css'         => 'demos/gnnagency.css',
-			'preview'     => 'assets/images/demo/gnnagency/preview.jpg',
+			'pages'       => 'gnn_studio_pages',
+			'page'        => 'gnn_studio_page',
+			'data'        => 'gnn_studio_data',
+			'css'         => 'demos/studio.css',
+			'preview'     => 'assets/images/demo/studio/preview.jpg',
 		)
 	);
-	add_action( 'add_attachment', 'gnn_gnnagency_seed_alt' );
-	add_action( 'wp_after_insert_post', 'gnn_gnnagency_seed_journal_image', 10, 2 );
+	add_action( 'add_attachment', 'gnn_studio_seed_alt' );
+	add_action( 'wp_after_insert_post', 'gnn_studio_seed_journal_image', 10, 2 );
 }
 
 /** Primary navigation in page order. */
-function gnn_gnnagency_pages() {
+function gnn_studio_pages() {
 	return array(
 		'home'     => __( 'Home', 'gnn' ),
 		'work'     => __( 'Work', 'gnn' ),
@@ -75,7 +75,7 @@ function gnn_gnnagency_pages() {
 }
 
 /** Descriptions for the bundled assets, keyed by filename stem. */
-function gnn_gnnagency_images() {
+function gnn_studio_images() {
 	return array(
 		'hero'      => '',
 		'work-1'    => __( 'Smartphone displaying the cycling app interface', 'gnn' ),
@@ -93,9 +93,9 @@ function gnn_gnnagency_images() {
 }
 
 /** Seed data in the shared demo importer format. */
-function gnn_gnnagency_data() {
+function gnn_studio_data() {
 	return array(
-		'images'   => array_keys( gnn_gnnagency_images() ),
+		'images'   => array_keys( gnn_studio_images() ),
 		'projects' => array(
 			'work-1' => array( __( 'Switchback Index', 'gnn' ), __( 'An interface for city cyclists that keeps route changes and road closures legible at a glance.', 'gnn' ), __( 'Digital product', 'gnn' ), '2026' ),
 			'work-2' => array( __( 'Silt Assembly', 'gnn' ), __( 'A modular identity and print system for a programme of exhibitions about the materials beneath our feet.', 'gnn' ), __( 'Branding', 'gnn' ), '2026' ),
@@ -118,13 +118,13 @@ function gnn_gnnagency_data() {
  *
  * @param int $id New attachment ID.
  */
-function gnn_gnnagency_seed_alt( $id ) {
+function gnn_studio_seed_alt( $id ) {
 	$marker = (string) get_post_meta( $id, '_gnn_demo', true );
-	if ( 0 !== strpos( $marker, 'gnnagency:image-' ) ) {
+	if ( 0 !== strpos( $marker, 'studio:image-' ) ) {
 		return;
 	}
-	$images = gnn_gnnagency_images();
-	$name   = substr( $marker, strlen( 'gnnagency:image-' ) );
+	$images = gnn_studio_images();
+	$name   = substr( $marker, strlen( 'studio:image-' ) );
 	if ( isset( $images[ $name ] ) && ucfirst( str_replace( '-', ' ', $name ) ) === get_post_meta( $id, '_wp_attachment_image_alt', true ) ) {
 		update_post_meta( $id, '_wp_attachment_image_alt', $images[ $name ] );
 	}
@@ -136,12 +136,12 @@ function gnn_gnnagency_seed_alt( $id ) {
  * @param int     $id   Saved record ID.
  * @param WP_Post $post Saved record.
  */
-function gnn_gnnagency_seed_journal_image( $id, $post ) {
+function gnn_studio_seed_journal_image( $id, $post ) {
 	if ( 'post' !== $post->post_type || 'publish' !== $post->post_status || '1' !== get_post_meta( $id, '_gnn_demo_pending', true ) ) {
 		return;
 	}
 	$marker = (string) get_post_meta( $id, '_gnn_demo', true );
-	if ( ! preg_match( '/^gnnagency:journal-([0-2])$/D', $marker, $match ) || has_post_thumbnail( $id ) ) {
+	if ( ! preg_match( '/^studio:journal-([0-2])$/D', $marker, $match ) || has_post_thumbnail( $id ) ) {
 		return;
 	}
 	$image_ids = get_posts(
@@ -151,7 +151,7 @@ function gnn_gnnagency_seed_journal_image( $id, $post ) {
 			'posts_per_page' => 1,
 			'fields'         => 'ids',
 			'meta_key'       => '_gnn_demo',
-			'meta_value'     => 'gnnagency:image-journal-' . ( (int) $match[1] + 1 ),
+			'meta_value'     => 'studio:image-journal-' . ( (int) $match[1] + 1 ),
 		)
 	);
 	if ( $image_ids ) {
@@ -160,8 +160,8 @@ function gnn_gnnagency_seed_journal_image( $id, $post ) {
 }
 
 /** Render the live journal through WordPress's native Latest Posts block. */
-function gnn_gnnagency_journal_posts( $atts ) {
-	$atts = shortcode_atts( array( 'limit' => 3 ), $atts, 'gnnagency_journal' );
+function gnn_studio_journal_posts( $atts ) {
+	$atts = shortcode_atts( array( 'limit' => 3 ), $atts, 'gnn_studio_journal' );
 	return render_block(
 		array(
 			'blockName'    => 'core/latest-posts',
@@ -182,9 +182,9 @@ function gnn_gnnagency_journal_posts( $atts ) {
 }
 
 /** Use imported media when present so Elementor and WordPress can use attachment metadata. */
-function gnn_gnnagency_image( $name, $media, $class = '' ) {
-	$images = gnn_gnnagency_images();
-	$widget = gnn_st_img( 'gnnagency', $name, $images[ $name ], $class );
+function gnn_studio_image( $name, $media, $class = '' ) {
+	$images = gnn_studio_images();
+	$widget = gnn_st_img( 'studio', $name, $images[ $name ], $class );
 	$id     = (int) ( $media[ $name ] ?? 0 );
 	$url    = $id ? wp_get_attachment_image_url( $id, 'full' ) : false;
 	if ( $url ) {
@@ -196,45 +196,45 @@ function gnn_gnnagency_image( $name, $media, $class = '' ) {
 }
 
 /** Common section shell. */
-function gnn_gnnagency_band( $name, $children ) {
-	return gnn_st_band( 'gnn-gnnagency', $name, $children );
+function gnn_studio_band( $name, $children ) {
+	return gnn_st_band( 'gnn-studio', $name, $children );
 }
 
 /** Intro title and lead for an inner page. */
-function gnn_gnnagency_page_head( $key, $title, $lead ) {
-	$pages = gnn_gnnagency_pages();
-	$head  = gnn_st_page_head( 'gnn-gnnagency', $pages[ $key ], $title, $lead );
-	$head['settings']['css_classes'] .= ' gnn-gnnagency-pagehead-' . $key;
+function gnn_studio_page_head( $key, $title, $lead ) {
+	$pages = gnn_studio_pages();
+	$head  = gnn_st_page_head( 'gnn-studio', $pages[ $key ], $title, $lead );
+	$head['settings']['css_classes'] .= ' gnn-studio-pagehead-' . $key;
 	return $head;
 }
 
 /** Use the configured studio inbox, with a reserved sample address for clean installs. */
-function gnn_gnnagency_email() {
+function gnn_studio_email() {
 	$email = sanitize_email( (string) gnn_option( 'company_email' ) );
-	return $email ? $email : 'hello@gnnagency.example';
+	return $email ? $email : 'hello@studio.example';
 }
 
 /** An editable mail link used by the closing band and the Contact page. */
-function gnn_gnnagency_mail_link() {
-	$email = gnn_gnnagency_email();
-	return gnn_st_b( $email, 'mailto:' . $email, 'gnn-gnnagency-mail' );
+function gnn_studio_mail_link() {
+	$email = gnn_studio_email();
+	return gnn_st_b( $email, 'mailto:' . $email, 'gnn-studio-mail' );
 }
 
 /** Shared closing invitation with both email and project enquiry links. */
-function gnn_gnnagency_cta( $ids ) {
-	return gnn_gnnagency_band(
+function gnn_studio_cta( $ids ) {
+	return gnn_studio_band(
 		'cta',
 		array(
 			gnn_st_p( __( 'New projects', 'gnn' ), 'gnn-eyebrow' ),
 			gnn_st_h( __( 'Let’s talk.', 'gnn' ), 2 ),
-			gnn_gnnagency_mail_link(),
+			gnn_studio_mail_link(),
 			gnn_st_b( __( 'Plan a project', 'gnn' ), gnn_st_link( $ids, 'contact' ), 'gnn-link' ),
 		)
 	);
 }
 
 /** Capability copy shared by the home list and the Services detail blocks. */
-function gnn_gnnagency_capabilities() {
+function gnn_studio_capabilities() {
 	return array(
 		array(
 			__( 'Strategy', 'gnn' ),
@@ -260,25 +260,25 @@ function gnn_gnnagency_capabilities() {
 }
 
 /** A group of editorial rows, with optional sequence numbers. */
-function gnn_gnnagency_rows( $items, $numbered = false ) {
+function gnn_studio_rows( $items, $numbered = false ) {
 	$rows = array();
 	foreach ( $items as $index => $item ) {
 		$rows[] = gnn_st_c(
-			'gnn-gnnagency-row',
+			'gnn-studio-row',
 			array(
-				$numbered ? gnn_st_p( sprintf( '%02d', $index + 1 ), 'gnn-gnnagency-index' ) : null,
+				$numbered ? gnn_st_p( sprintf( '%02d', $index + 1 ), 'gnn-studio-index' ) : null,
 				gnn_st_h( $item[0], 3 ),
 				gnn_st_p( $item[1] ),
 			),
 			true
 		);
 	}
-	return gnn_st_c( 'gnn-gnnagency-rows' . ( $numbered ? ' gnn-gnnagency-rows-numbered' : '' ), $rows, true );
+	return gnn_st_c( 'gnn-studio-rows' . ( $numbered ? ' gnn-studio-rows-numbered' : '' ), $rows, true );
 }
 
 /** Four phases used on Home and Services. */
-function gnn_gnnagency_process( $eyebrow ) {
-	return gnn_gnnagency_band(
+function gnn_studio_process( $eyebrow ) {
+	return gnn_studio_band(
 		'process',
 		array(
 			gnn_st_head( $eyebrow, __( 'From brief to launch.', 'gnn' ) ),
@@ -289,25 +289,25 @@ function gnn_gnnagency_process( $eyebrow ) {
 					array( __( 'Design', 'gnn' ), __( 'Test the idea in actual layouts, prototypes and production samples.', 'gnn' ) ),
 					array( __( 'Deliver', 'gnn' ), __( 'Prepare the assets, test the rollout and walk your team through the handover.', 'gnn' ) ),
 				),
-				'gnn-cols-4 gnn-gnnagency-steps'
+				'gnn-cols-4 gnn-studio-steps'
 			),
 		)
 	);
 }
 
 /** Curated project cards with native widgets and links to the imported records. */
-function gnn_gnnagency_selected_work( $ids, $data ) {
-	$projects = gnn_gnnagency_data()['projects'];
+function gnn_studio_selected_work( $ids, $data ) {
+	$projects = gnn_studio_data()['projects'];
 	$cards    = array();
 	foreach ( $projects as $name => $project ) {
 		$id  = (int) ( $data['projects'][ $name ] ?? 0 );
 		$url = $id && 'publish' === get_post_status( $id ) ? get_permalink( $id ) : false;
 		$cards[] = gnn_st_c(
-			'gnn-gnnagency-project',
+			'gnn-studio-project',
 			array(
-				gnn_gnnagency_image( $name, $data['media'] ?? array(), 'gnn-gnnagency-project-image' ),
+				gnn_studio_image( $name, $data['media'] ?? array(), 'gnn-studio-project-image' ),
 				gnn_st_c(
-					'gnn-gnnagency-project-caption',
+					'gnn-studio-project-caption',
 					array(
 						gnn_st_p( $project[2] . ' / ' . $project[3], 'gnn-eyebrow' ),
 						gnn_st_h( $project[0], 3 ),
@@ -319,7 +319,7 @@ function gnn_gnnagency_selected_work( $ids, $data ) {
 			true
 		);
 	}
-	return gnn_gnnagency_band(
+	return gnn_studio_band(
 		'selected',
 		array(
 			gnn_st_c(
@@ -330,25 +330,25 @@ function gnn_gnnagency_selected_work( $ids, $data ) {
 				),
 				true
 			),
-			gnn_st_c( 'gnn-gnnagency-projects', $cards, true ),
+			gnn_st_c( 'gnn-studio-projects', $cards, true ),
 		)
 	);
 }
 
 /** Home composition. */
-function gnn_gnnagency_home( $ids, $data ) {
+function gnn_studio_home( $ids, $data ) {
 	return array(
 		gnn_st_c(
-			'gnn-gnnagency gnn-gnnagency-hero gnn-header-overlay-target',
+			'gnn-studio gnn-studio-hero gnn-header-overlay-target',
 			array(
-				gnn_gnnagency_image( 'hero', $data['media'] ?? array(), 'gnn-gnnagency-hero-image' ),
+				gnn_studio_image( 'hero', $data['media'] ?? array(), 'gnn-studio-hero-image' ),
 				gnn_st_c(
-					'gnn-wrap gnn-gnnagency-hero-copy',
+					'gnn-wrap gnn-studio-hero-copy',
 					array(
 						gnn_st_p( __( 'Independent creative studio', 'gnn' ), 'gnn-eyebrow' ),
 						gnn_st_h( __( 'Design in motion.', 'gnn' ), 1 ),
 						gnn_st_c(
-							'gnn-gnnagency-hero-note',
+							'gnn-studio-hero-note',
 							array(
 								gnn_st_p( __( 'We build identities, digital experiences and campaigns with a point of view.', 'gnn' ), 'gnn-lead' ),
 								gnn_st_b( __( 'Explore our work', 'gnn' ), gnn_st_link( $ids, 'work' ), 'gnn-btn-main' ),
@@ -360,21 +360,21 @@ function gnn_gnnagency_home( $ids, $data ) {
 				),
 			)
 		),
-		gnn_gnnagency_band( 'marquee', array( gnn_st_p( __( 'Strategy ✳ Identity ✳ Digital ✳ Campaigns ✳ Motion', 'gnn' ) ) ) ),
-		gnn_gnnagency_selected_work( $ids, $data ),
-		gnn_gnnagency_band(
+		gnn_studio_band( 'marquee', array( gnn_st_p( __( 'Strategy ✳ Identity ✳ Digital ✳ Campaigns ✳ Motion', 'gnn' ) ) ) ),
+		gnn_studio_selected_work( $ids, $data ),
+		gnn_studio_band(
 			'capabilities',
 			array(
 				gnn_st_head( '02 / ' . __( 'Capabilities', 'gnn' ), __( 'What we do.', 'gnn' ) ),
-				gnn_gnnagency_rows( gnn_gnnagency_capabilities(), true ),
+				gnn_studio_rows( gnn_studio_capabilities(), true ),
 				gnn_st_b( __( 'Explore our services', 'gnn' ), gnn_st_link( $ids, 'services' ), 'gnn-link' ),
 			)
 		),
-		gnn_gnnagency_process( '03 / ' . __( 'Process', 'gnn' ) ),
-		gnn_gnnagency_band(
+		gnn_studio_process( '03 / ' . __( 'Process', 'gnn' ) ),
+		gnn_studio_band(
 			'studio-band',
 			array(
-				gnn_gnnagency_image( 'studio-1', $data['media'] ?? array(), 'gnn-gnnagency-studio-image' ),
+				gnn_studio_image( 'studio-1', $data['media'] ?? array(), 'gnn-studio-studio-image' ),
 				gnn_st_c(
 					'gnn-copy',
 					array(
@@ -385,11 +385,11 @@ function gnn_gnnagency_home( $ids, $data ) {
 				),
 			)
 		),
-		gnn_gnnagency_band(
+		gnn_studio_band(
 			'recognition',
 			array(
 				gnn_st_head( '05 / ' . __( 'Recognition', 'gnn' ), __( 'On the record.', 'gnn' ) ),
-				gnn_gnnagency_rows(
+				gnn_studio_rows(
 					array(
 						array( __( 'Design annual', 'gnn' ), __( 'Shortlist, 2025', 'gnn' ) ),
 						array( __( 'Independent print review', 'gnn' ), __( 'Packaging selection, 2025', 'gnn' ) ),
@@ -398,7 +398,7 @@ function gnn_gnnagency_home( $ids, $data ) {
 				),
 			)
 		),
-		gnn_gnnagency_band(
+		gnn_studio_band(
 			'journal',
 			array(
 				gnn_st_c(
@@ -409,40 +409,40 @@ function gnn_gnnagency_home( $ids, $data ) {
 					),
 					true
 				),
-				gnn_st_w( 'shortcode', array( 'shortcode' => '[gnnagency_journal]' ) ),
+				gnn_st_w( 'shortcode', array( 'shortcode' => '[gnn_studio_journal]' ) ),
 			)
 		),
-		gnn_gnnagency_cta( $ids ),
+		gnn_studio_cta( $ids ),
 	);
 }
 
 /** Work archive with the theme's filterable live project collection. */
-function gnn_gnnagency_work( $ids ) {
+function gnn_studio_work( $ids ) {
 	return array(
-		gnn_gnnagency_page_head( 'work', __( 'Work out in the world.', 'gnn' ), __( 'Identities, digital products and campaigns made to be used, seen and remembered.', 'gnn' ) ),
-		gnn_gnnagency_band(
+		gnn_studio_page_head( 'work', __( 'Work out in the world.', 'gnn' ), __( 'Identities, digital products and campaigns made to be used, seen and remembered.', 'gnn' ) ),
+		gnn_studio_band(
 			'work',
 			array(
-				gnn_st_h( __( 'Project archive', 'gnn' ), 2, 'gnn-gnnagency-accessible' ),
+				gnn_st_h( __( 'Project archive', 'gnn' ), 2, 'gnn-studio-accessible' ),
 				gnn_st_mod( 'portfolio', array( 'columns' => 2, 'limit' => 12, 'filters' => 'yes' ) ),
 			)
 		),
-		gnn_gnnagency_cta( $ids ),
+		gnn_studio_cta( $ids ),
 	);
 }
 
 /** Services, deliverables and practical questions. */
-function gnn_gnnagency_services( $ids ) {
+function gnn_studio_services( $ids ) {
 	$blocks = array();
-	foreach ( gnn_gnnagency_capabilities() as $index => $capability ) {
+	foreach ( gnn_studio_capabilities() as $index => $capability ) {
 		$list = '';
 		foreach ( $capability[2] as $deliverable ) {
 			$list .= '<li>' . esc_html( $deliverable ) . '</li>';
 		}
 		$blocks[] = gnn_st_c(
-			'gnn-gnnagency-service',
+			'gnn-studio-service',
 			array(
-				gnn_st_p( sprintf( '%02d', $index + 1 ), 'gnn-gnnagency-index' ),
+				gnn_st_p( sprintf( '%02d', $index + 1 ), 'gnn-studio-index' ),
 				gnn_st_h( $capability[0], 3 ),
 				gnn_st_c(
 					'gnn-copy',
@@ -457,14 +457,14 @@ function gnn_gnnagency_services( $ids ) {
 		);
 	}
 	return array(
-		gnn_gnnagency_page_head( 'services', __( 'From idea to form.', 'gnn' ), __( 'Work with us on a single launch or build a design system your team can use for years.', 'gnn' ) ),
-		gnn_gnnagency_band( 'services', array_merge( array( gnn_st_head( '', __( 'Capabilities', 'gnn' ) ) ), $blocks ) ),
-		gnn_gnnagency_process( '02 / ' . __( 'Engagement', 'gnn' ) ),
-		gnn_gnnagency_band(
+		gnn_studio_page_head( 'services', __( 'From idea to form.', 'gnn' ), __( 'Work with us on a single launch or build a design system your team can use for years.', 'gnn' ) ),
+		gnn_studio_band( 'services', array_merge( array( gnn_st_head( '', __( 'Capabilities', 'gnn' ) ) ), $blocks ) ),
+		gnn_studio_process( '02 / ' . __( 'Engagement', 'gnn' ) ),
+		gnn_studio_band(
 			'faq',
 			array(
 				gnn_st_head( '03 / ' . __( 'Before we start', 'gnn' ), __( 'Common questions.', 'gnn' ) ),
-				gnn_gnnagency_rows(
+				gnn_studio_rows(
 					array(
 						array( __( 'How long does a project take?', 'gnn' ), __( 'An identity usually takes six to eight weeks. A combined identity and website typically takes twelve, depending on content and review time.', 'gnn' ) ),
 						array( __( 'Can you work with our existing brand?', 'gnn' ), __( 'Yes. Bring the guidelines and a few examples of where they work well. We will agree which parts of the system to keep and which to extend.', 'gnn' ) ),
@@ -474,30 +474,30 @@ function gnn_gnnagency_services( $ids ) {
 				),
 			)
 		),
-		gnn_gnnagency_cta( $ids ),
+		gnn_studio_cta( $ids ),
 	);
 }
 
 /** Studio manifesto, images, values and team. */
-function gnn_gnnagency_studio( $ids, $data ) {
+function gnn_studio_studio( $ids, $data ) {
 	$media = $data['media'] ?? array();
 	return array(
-		gnn_gnnagency_page_head( 'studio', __( 'Better in the room.', 'gnn' ), __( 'An independent studio bringing strategy, design and production to the same table.', 'gnn' ) ),
-		gnn_gnnagency_band(
+		gnn_studio_page_head( 'studio', __( 'Better in the room.', 'gnn' ), __( 'An independent studio bringing strategy, design and production to the same table.', 'gnn' ) ),
+		gnn_studio_band(
 			'manifesto',
 			array(
 				gnn_st_head( '01 / ' . __( 'Manifesto', 'gnn' ), __( 'An idea earns its place when people can use it.', 'gnn' ) ),
 				gnn_st_p( __( 'We take the work off the moodboard early. We put it on a screen, in someone’s hand or up on a wall, then look at what holds up.', 'gnn' ), 'gnn-lead' ),
 			)
 		),
-		gnn_gnnagency_band(
+		gnn_studio_band(
 			'studio-pair',
 			array(
-				gnn_gnnagency_image( 'studio-1', $media, 'gnn-gnnagency-studio-image' ),
-				gnn_gnnagency_image( 'studio-2', $media, 'gnn-gnnagency-studio-image' ),
+				gnn_studio_image( 'studio-1', $media, 'gnn-studio-studio-image' ),
+				gnn_studio_image( 'studio-2', $media, 'gnn-studio-studio-image' ),
 			)
 		),
-		gnn_gnnagency_band(
+		gnn_studio_band(
 			'values',
 			array(
 				gnn_st_head( '02 / ' . __( 'Values', 'gnn' ), __( 'How we work together.', 'gnn' ) ),
@@ -511,11 +511,11 @@ function gnn_gnnagency_studio( $ids, $data ) {
 				),
 			)
 		),
-		gnn_gnnagency_band(
+		gnn_studio_band(
 			'team',
 			array(
 				gnn_st_head( '03 / ' . __( 'Team', 'gnn' ), __( 'Around the table.', 'gnn' ) ),
-				gnn_gnnagency_rows(
+				gnn_studio_rows(
 					array(
 						array( __( 'Mara Bellfold', 'gnn' ), __( 'Creative director', 'gnn' ) ),
 						array( __( 'Ivo Fenmere', 'gnn' ), __( 'Brand strategist', 'gnn' ) ),
@@ -527,20 +527,20 @@ function gnn_gnnagency_studio( $ids, $data ) {
 				),
 			)
 		),
-		gnn_gnnagency_cta( $ids ),
+		gnn_studio_cta( $ids ),
 	);
 }
 
 /** Live index of articles. */
-function gnn_gnnagency_journal() {
+function gnn_studio_journal() {
 	return array(
-		gnn_gnnagency_page_head( 'journal', __( 'Notes in the margins.', 'gnn' ), __( 'Experiments, materials and decisions from the studio floor.', 'gnn' ) ),
-		gnn_gnnagency_band( 'journal', array( gnn_st_w( 'shortcode', array( 'shortcode' => '[gnnagency_journal limit="12"]' ) ) ) ),
+		gnn_studio_page_head( 'journal', __( 'Notes in the margins.', 'gnn' ), __( 'Experiments, materials and decisions from the studio floor.', 'gnn' ) ),
+		gnn_studio_band( 'journal', array( gnn_st_w( 'shortcode', array( 'shortcode' => '[gnn_studio_journal limit="12"]' ) ) ) ),
 	);
 }
 
 /** Contact details and an email-led enquiry area or an editor-provided form. */
-function gnn_gnnagency_contact() {
+function gnn_studio_contact() {
 	$details = gnn_st_contact();
 	// The email is already displayed above. Show only configured additional details.
 	$details['elements'] = array_values(
@@ -552,9 +552,9 @@ function gnn_gnnagency_contact() {
 		)
 	);
 	return array(
-		gnn_gnnagency_page_head( 'contact', __( 'Tell us what’s next.', 'gnn' ), __( 'For commissions, collaborations and questions about our work.', 'gnn' ) ),
-		gnn_gnnagency_band( 'contact-mail', array( gnn_gnnagency_mail_link() ) ),
-		gnn_gnnagency_band(
+		gnn_studio_page_head( 'contact', __( 'Tell us what’s next.', 'gnn' ), __( 'For commissions, collaborations and questions about our work.', 'gnn' ) ),
+		gnn_studio_band( 'contact-mail', array( gnn_studio_mail_link() ) ),
+		gnn_studio_band(
 			'contact',
 			array(
 				gnn_st_c(
@@ -567,11 +567,11 @@ function gnn_gnnagency_contact() {
 					true
 				),
 				gnn_st_c(
-					'gnn-copy gnn-gnnagency-enquiry',
+					'gnn-copy gnn-studio-enquiry',
 					array(
 						gnn_st_h( __( 'Project enquiries', 'gnn' ), 2 ),
 						gnn_st_p( __( 'Tell us what you’re making, when you need it and the budget range you have in mind. Share a brief if you have one.', 'gnn' ) ),
-						gnn_st_b( __( 'Email your brief', 'gnn' ), 'mailto:' . gnn_gnnagency_email(), 'gnn-link' ),
+						gnn_st_b( __( 'Email your brief', 'gnn' ), 'mailto:' . gnn_studio_email(), 'gnn-link' ),
 					),
 					true
 				),
@@ -587,9 +587,9 @@ function gnn_gnnagency_contact() {
  * @param array  $ids  Installed page IDs.
  * @param array  $data Imported records and media.
  */
-function gnn_gnnagency_page( $key, $ids, $data ) {
-	if ( ! isset( gnn_gnnagency_pages()[ $key ] ) ) {
+function gnn_studio_page( $key, $ids, $data ) {
+	if ( ! isset( gnn_studio_pages()[ $key ] ) ) {
 		return array();
 	}
-	return call_user_func( 'gnn_gnnagency_' . $key, $ids, $data );
+	return call_user_func( 'gnn_studio_' . $key, $ids, $data );
 }

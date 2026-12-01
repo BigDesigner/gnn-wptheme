@@ -27,7 +27,7 @@ function gnn_revslider_alias() {
 function gnn_revslider_active() {
 	return is_front_page()
 		&& 'page' === get_option( 'show_on_front' )
-		&& ! is_page_template( 'page-templates/tpl-architecture.php' )
+		&& ! is_page_template( 'page-templates/tpl-monograph.php' )
 		&& ! is_page_template( 'page-templates/tpl-starter.php' )
 		&& 'none' !== gnn_layout_value( 'hero_style' )
 		&& '' !== gnn_revslider_alias();

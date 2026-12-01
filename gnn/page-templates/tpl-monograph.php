@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: Architecture Showcase
+ * Template Name: Monograph Showcase
  * Template Post Type: page
  *
  * @package GNN
@@ -8,7 +8,7 @@
 
 get_header();
 ?>
-<main id="primary" class="gnn-architecture-page">
+<main id="primary" class="gnn-monograph-page">
 	<?php
 	while ( have_posts() ) :
 		the_post();

@@ -1165,7 +1165,7 @@ body.mobile-nav-open {
 }
 
 /* Navigation feedback for the four featured demos, including split and drawer menus. */
-:is(.gnn-site-gnndefault, .gnn-site-gnnpro, .gnn-site-gnnagency, .gnn-site-gnnonepage)
+:is(.gnn-site-core, .gnn-site-advisory, .gnn-site-studio, .gnn-site-launch)
 [data-gnn-header] :is(.main-navigation, .mobile-navigation) li > a:is(:hover, :focus-visible) {
 	background-color: color-mix(in srgb, currentColor 14%, transparent);
 	text-decoration: underline;

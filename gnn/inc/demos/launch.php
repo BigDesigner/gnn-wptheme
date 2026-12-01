@@ -1,6 +1,6 @@
 <?php
 /**
- * GNNonepage: flagship single-page product launch demo.
+ * GNN Launch: flagship single-page product launch demo.
  *
  * Calm home device family ("Olen Series 01") presented on one long,
  * anchor-linked landing page built with native Elementor Free containers
@@ -13,28 +13,28 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-add_action( 'gnn_register_demos', 'gnn_gnnonepage_register' );
+add_action( 'gnn_register_demos', 'gnn_launch_register' );
 
 /**
- * Register the GNNonepage demo definition.
+ * Register the GNN Launch demo definition.
  *
  * @return void
  */
-function gnn_gnnonepage_register() {
+function gnn_launch_register() {
 	gnn_demo_register(
-		'gnnonepage',
+		'launch',
 		array(
-			'label'       => __( 'GNNonepage', 'gnn' ),
+			'label'       => __( 'GNN Launch', 'gnn' ),
 			'description' => __( 'A single-page website for a product, launch or personal brand.', 'gnn' ),
 			'featured'    => true,
 			'order'       => 40,
-			'profile'     => gnn_gnnonepage_profile(),
-			'pages'       => 'gnn_gnnonepage_pages',
-			'page'        => 'gnn_gnnonepage_page',
-			'data'        => 'gnn_gnnonepage_data',
-			'css'         => 'demos/gnnonepage.css',
-			'js'          => 'demos/gnnonepage.js',
-			'preview'     => 'assets/images/demo/gnnonepage/preview.jpg',
+			'profile'     => gnn_launch_profile(),
+			'pages'       => 'gnn_launch_pages',
+			'page'        => 'gnn_launch_page',
+			'data'        => 'gnn_launch_data',
+			'css'         => 'demos/launch.css',
+			'js'          => 'demos/launch.js',
+			'preview'     => 'assets/images/demo/launch/preview.jpg',
 			'anchors'     => array(
 				'overview' => __( 'Overview', 'gnn' ),
 				'features' => __( 'Features', 'gnn' ),
@@ -49,13 +49,13 @@ function gnn_gnnonepage_register() {
 }
 
 /**
- * Design preset and theme options for GNNonepage.
+ * Design preset and theme options for GNN Launch.
  *
  * @return array
  */
-function gnn_gnnonepage_profile() {
+function gnn_launch_profile() {
 	return array(
-		'label'        => __( 'GNNonepage', 'gnn' ),
+		'label'        => __( 'GNN Launch', 'gnn' ),
 		'accent'       => '#7393ff',
 		'accent_light' => '#2546d6',
 		'accent_ink'   => '#070d1f',
@@ -92,7 +92,7 @@ function gnn_gnnonepage_profile() {
  *
  * @return array
  */
-function gnn_gnnonepage_pages() {
+function gnn_launch_pages() {
 	return array(
 		'home' => __( 'Home', 'gnn' ),
 	);
@@ -103,7 +103,7 @@ function gnn_gnnonepage_pages() {
  *
  * @return array
  */
-function gnn_gnnonepage_data() {
+function gnn_launch_data() {
 	return array(
 		'images'   => array(
 			'hero',
@@ -124,15 +124,15 @@ function gnn_gnnonepage_data() {
 }
 
 /**
- * Full-width GNNonepage band with optional anchor ID on the outer container.
+ * Full-width GNN Launch band with optional anchor ID on the outer container.
  *
  * @param string $name      Section suffix class.
  * @param array  $children  Child Elementor elements.
  * @param string $anchor_id Optional HTML id for anchor navigation.
  * @return array
  */
-function gnn_gnnonepage_band( $name, $children, $anchor_id = '' ) {
-	$band = gnn_st_band( 'gnn-gnnonepage', $name, $children );
+function gnn_launch_band( $name, $children, $anchor_id = '' ) {
+	$band = gnn_st_band( 'gnn-launch', $name, $children );
 	if ( '' !== $anchor_id ) {
 		$band['settings']['_element_id'] = $anchor_id;
 	}
@@ -148,15 +148,15 @@ function gnn_gnnonepage_band( $name, $children, $anchor_id = '' ) {
  * @param mixed  $group    Optional slide group ID.
  * @return array
  */
-function gnn_gnnonepage_page( $page_key, $page_ids = array(), $data = array(), $group = 0 ) {
+function gnn_launch_page( $page_key, $page_ids = array(), $data = array(), $group = 0 ) {
 	if ( 'home' !== $page_key ) {
 		return array();
 	}
-	return gnn_gnnonepage_home( $page_ids );
+	return gnn_launch_home( $page_ids );
 }
 
 /**
- * Build the GNNonepage single-page landing layout.
+ * Build the GNN Launch single-page landing layout.
  *
  * Sections in order:
  * 1. overview (hero)
@@ -174,21 +174,21 @@ function gnn_gnnonepage_page( $page_key, $page_ids = array(), $data = array(), $
  * @param array $page_ids Installed page IDs.
  * @return array
  */
-function gnn_gnnonepage_home( $page_ids ) {
-	$s = 'gnn-gnnonepage';
+function gnn_launch_home( $page_ids ) {
+	$s = 'gnn-launch';
 
 	// 1. Overview (Hero).
-	$hero = gnn_gnnonepage_band(
+	$hero = gnn_launch_band(
 		'hero',
 		array(
 			gnn_st_c(
-				'gnn-gnnonepage-hero-copy',
+				'gnn-launch-hero-copy',
 				array(
-					gnn_st_p( __( 'Olen Series 01 · Pre-orders open', 'gnn' ), 'gnn-gnnonepage-pill' ),
+					gnn_st_p( __( 'Olen Series 01 · Pre-orders open', 'gnn' ), 'gnn-launch-pill' ),
 					gnn_st_h( __( 'Calm devices for quieter rooms.', 'gnn' ), 1 ),
 					gnn_st_p( __( 'A coordinated family of home objects—humidifier, desk speaker, kettle and ambient hub—shaped to sit naturally in your living space without screens, status lights or visual noise.', 'gnn' ), 'gnn-lead' ),
 					gnn_st_c(
-						'gnn-actions gnn-gnnonepage-hero-actions',
+						'gnn-actions gnn-launch-hero-actions',
 						array(
 							gnn_st_b( __( 'Pre-order Series 01', 'gnn' ), '#pricing', 'gnn-btn-main' ),
 							gnn_st_b( __( 'Explore the family', 'gnn' ), '#features', 'gnn-btn-ghost' ),
@@ -199,12 +199,12 @@ function gnn_gnnonepage_home( $page_ids ) {
 				true
 			),
 			gnn_st_c(
-				'gnn-gnnonepage-hero-stage',
+				'gnn-launch-hero-stage',
 				array(
 					gnn_st_c(
-						'gnn-visual gnn-gnnonepage-hero-media',
+						'gnn-visual gnn-launch-hero-media',
 						array(
-							gnn_st_img( 'gnnonepage', 'hero', __( 'Olen Series 01 ambient hub resting against a soft ultramarine-to-white gradient', 'gnn' ) ),
+							gnn_st_img( 'launch', 'hero', __( 'Olen Series 01 ambient hub resting against a soft ultramarine-to-white gradient', 'gnn' ) ),
 						),
 						true
 					),
@@ -219,7 +219,7 @@ function gnn_gnnonepage_home( $page_ids ) {
 	$quotes_data = array(
 		array(
 			__( '“Quietly solved the visual clutter on our nightstand.”', 'gnn' ),
-			__( 'Monograph Daily', 'gnn' ),
+			__( 'Architecture Daily', 'gnn' ),
 		),
 		array(
 			__( '“Tactile hardware that refuses to beg for attention.”', 'gnn' ),
@@ -237,19 +237,19 @@ function gnn_gnnonepage_home( $page_ids ) {
 	$quotes      = array();
 	foreach ( $quotes_data as $item ) {
 		$quotes[] = gnn_st_c(
-			'gnn-gnnonepage-quote',
+			'gnn-launch-quote',
 			array(
-				gnn_st_p( $item[0], 'gnn-gnnonepage-quote-text' ),
-				gnn_st_p( $item[1], 'gnn-gnnonepage-quote-source' ),
+				gnn_st_p( $item[0], 'gnn-launch-quote-text' ),
+				gnn_st_p( $item[1], 'gnn-launch-quote-source' ),
 			),
 			true
 		);
 	}
-	$press = gnn_gnnonepage_band(
+	$press = gnn_launch_band(
 		'press',
 		array(
 			gnn_st_p( __( 'Early impressions', 'gnn' ), 'gnn-eyebrow' ),
-			gnn_st_c( 'gnn-gnnonepage-quotes', $quotes, true ),
+			gnn_st_c( 'gnn-launch-quotes', $quotes, true ),
 		)
 	);
 
@@ -280,17 +280,17 @@ function gnn_gnnonepage_home( $page_ids ) {
 	$feature_cards = array();
 	foreach ( $features_data as $feat ) {
 		$feature_cards[] = gnn_st_c(
-			'gnn-card gnn-gnnonepage-feature-card',
+			'gnn-card gnn-launch-feature-card',
 			array(
 				gnn_st_c(
-					'gnn-visual gnn-gnnonepage-feature-media',
+					'gnn-visual gnn-launch-feature-media',
 					array(
-						gnn_st_img( 'gnnonepage', $feat[0], $feat[1] ),
+						gnn_st_img( 'launch', $feat[0], $feat[1] ),
 					),
 					true
 				),
 				gnn_st_c(
-					'gnn-gnnonepage-feature-body',
+					'gnn-launch-feature-body',
 					array(
 						gnn_st_p( $feat[2], 'gnn-eyebrow' ),
 						gnn_st_h( $feat[3], 3 ),
@@ -302,16 +302,16 @@ function gnn_gnnonepage_home( $page_ids ) {
 			true
 		);
 	}
-	$features = gnn_gnnonepage_band(
+	$features = gnn_launch_band(
 		'features',
 		array(
 			gnn_st_head(
 				__( 'Craft & Form', 'gnn' ),
 				__( 'Built to stay out of the way.', 'gnn' ),
 				__( 'Three shared details connect every object in Series 01, from the bedside to the kitchen counter.', 'gnn' ),
-				'gnn-gnnonepage-head-center'
+				'gnn-launch-head-center'
 			),
-			gnn_st_c( 'gnn-cards gnn-cols-3 gnn-gnnonepage-feature-grid', $feature_cards, true ),
+			gnn_st_c( 'gnn-cards gnn-cols-3 gnn-launch-feature-grid', $feature_cards, true ),
 		),
 		'features'
 	);
@@ -353,22 +353,22 @@ function gnn_gnnonepage_home( $page_ids ) {
 			$specs[] = gnn_st_p( $spec, 'gnn-chip' );
 		}
 		$detail_rows[] = gnn_st_c(
-			'gnn-split gnn-gnnonepage-detail-row' . ( $row[6] ? ' gnn-gnnonepage-detail-row--flip' : '' ),
+			'gnn-split gnn-launch-detail-row' . ( $row[6] ? ' gnn-launch-detail-row--flip' : '' ),
 			array(
 				gnn_st_c(
-					'gnn-copy gnn-gnnonepage-detail-copy',
+					'gnn-copy gnn-launch-detail-copy',
 					array(
 						gnn_st_p( $row[2], 'gnn-eyebrow' ),
 						gnn_st_h( $row[3], 3 ),
 						gnn_st_p( $row[4] ),
-						gnn_st_c( 'gnn-chips gnn-gnnonepage-specs', $specs, true ),
+						gnn_st_c( 'gnn-chips gnn-launch-specs', $specs, true ),
 					),
 					true
 				),
 				gnn_st_c(
-					'gnn-visual gnn-gnnonepage-detail-media',
+					'gnn-visual gnn-launch-detail-media',
 					array(
-						gnn_st_img( 'gnnonepage', $row[0], $row[1] ),
+						gnn_st_img( 'launch', $row[0], $row[1] ),
 					),
 					true
 				),
@@ -376,7 +376,7 @@ function gnn_gnnonepage_home( $page_ids ) {
 			true
 		);
 	}
-	$details = gnn_gnnonepage_band(
+	$details = gnn_launch_band(
 		'details',
 		array(
 			gnn_st_head(
@@ -384,7 +384,7 @@ function gnn_gnnonepage_home( $page_ids ) {
 				__( 'One design language across three rooms.', 'gnn' ),
 				__( 'Each appliance works on its own, or links to the Olen Hub for shared morning and evening routines.', 'gnn' )
 			),
-			gnn_st_c( 'gnn-gnnonepage-detail-list', $detail_rows, true ),
+			gnn_st_c( 'gnn-launch-detail-list', $detail_rows, true ),
 		)
 	);
 
@@ -393,17 +393,17 @@ function gnn_gnnonepage_home( $page_ids ) {
 		$s . ' ' . $s . '-showcase',
 		array(
 			gnn_st_c(
-				'gnn-visual gnn-gnnonepage-showcase-bg',
+				'gnn-visual gnn-launch-showcase-bg',
 				array(
-					gnn_st_img( 'gnnonepage', 'showcase', __( 'Person relaxing on a sofa in a calm living room with a tablet on the side table', 'gnn' ) ),
+					gnn_st_img( 'launch', 'showcase', __( 'Person relaxing on a sofa in a calm living room with a tablet on the side table', 'gnn' ) ),
 				),
 				true
 			),
 			gnn_st_c(
-				'gnn-wrap gnn-gnnonepage-showcase-content',
+				'gnn-wrap gnn-launch-showcase-content',
 				array(
 					gnn_st_c(
-						'gnn-gnnonepage-showcase-copy',
+						'gnn-launch-showcase-copy',
 						array(
 							gnn_st_p( __( 'Evening mode', 'gnn' ), 'gnn-eyebrow' ),
 							gnn_st_h( __( 'Technology that settles into the room.', 'gnn' ), 2 ),
@@ -444,21 +444,21 @@ function gnn_gnnonepage_home( $page_ids ) {
 	$gallery_items = array();
 	foreach ( $gallery_data as $item ) {
 		$gallery_items[] = gnn_st_c(
-			'gnn-gnnonepage-gallery-item',
+			'gnn-launch-gallery-item',
 			array(
 				gnn_st_c(
-					'gnn-visual gnn-gnnonepage-gallery-media',
+					'gnn-visual gnn-launch-gallery-media',
 					array(
-						gnn_st_img( 'gnnonepage', $item[0], $item[1] ),
+						gnn_st_img( 'launch', $item[0], $item[1] ),
 					),
 					true
 				),
-				gnn_st_p( $item[2], 'gnn-gnnonepage-caption' ),
+				gnn_st_p( $item[2], 'gnn-launch-caption' ),
 			),
 			true
 		);
 	}
-	$gallery = gnn_gnnonepage_band(
+	$gallery = gnn_launch_band(
 		'gallery',
 		array(
 			gnn_st_head(
@@ -466,7 +466,7 @@ function gnn_gnnonepage_home( $page_ids ) {
 				__( 'In the rooms they were made for.', 'gnn' ),
 				__( 'From bedside and desk to the molded-pulp box they arrive in.', 'gnn' )
 			),
-			gnn_st_c( 'gnn-cards gnn-cols-4 gnn-gnnonepage-gallery-grid', $gallery_items, true ),
+			gnn_st_c( 'gnn-cards gnn-cols-4 gnn-launch-gallery-grid', $gallery_items, true ),
 		),
 		'gallery'
 	);
@@ -480,35 +480,35 @@ function gnn_gnnonepage_home( $page_ids ) {
 	$stats      = array();
 	foreach ( $stats_data as $stat ) {
 		$stats[] = gnn_st_c(
-			'gnn-gnnonepage-stat',
+			'gnn-launch-stat',
 			array(
-				gnn_st_p( $stat[0], 'gnn-gnnonepage-stat-value' ),
-				gnn_st_p( $stat[1], 'gnn-gnnonepage-stat-label' ),
+				gnn_st_p( $stat[0], 'gnn-launch-stat-value' ),
+				gnn_st_p( $stat[1], 'gnn-launch-stat-label' ),
 			),
 			true
 		);
 	}
-	$story = gnn_gnnonepage_band(
+	$story = gnn_launch_band(
 		'story',
 		array(
 			gnn_st_c(
-				'gnn-split gnn-gnnonepage-story-split',
+				'gnn-split gnn-launch-story-split',
 				array(
 					gnn_st_c(
-						'gnn-visual gnn-gnnonepage-story-media',
+						'gnn-visual gnn-launch-story-media',
 						array(
-							gnn_st_img( 'gnnonepage', 'about', __( 'Industrial designer holding a hand-shaped clay prototype in the studio', 'gnn' ) ),
+							gnn_st_img( 'launch', 'about', __( 'Industrial designer holding a hand-shaped clay prototype in the studio', 'gnn' ) ),
 						),
 						true
 					),
 					gnn_st_c(
-						'gnn-copy gnn-gnnonepage-story-copy',
+						'gnn-copy gnn-launch-story-copy',
 						array(
 							gnn_st_p( __( 'Maker story', 'gnn' ), 'gnn-eyebrow' ),
 							gnn_st_h( __( 'Shaped in clay before a circuit was drawn.', 'gnn' ), 2 ),
 							gnn_st_p( __( 'Olen started in a small industrial design studio tired of appliances that looked like server racks. We spent a year carving full-scale clay forms to get the weight, curve and finger feel right before choosing internal components.', 'gnn' ) ),
 							gnn_st_p( __( 'Every Series 01 enclosure opens with standard hex screws, carries replaceable gaskets and runs local firmware that continues working even if you never connect it to the internet.', 'gnn' ) ),
-							gnn_st_c( 'gnn-gnnonepage-stats', $stats, true ),
+							gnn_st_c( 'gnn-launch-stats', $stats, true ),
 						),
 						true
 					),
@@ -570,28 +570,28 @@ function gnn_gnnonepage_home( $page_ids ) {
 			$perks[] = gnn_st_p( $perk );
 		}
 		$plan_cards[] = gnn_st_c(
-			'gnn-card gnn-gnnonepage-plan' . ( $plan[6] ? ' is-featured' : '' ),
+			'gnn-card gnn-launch-plan' . ( $plan[6] ? ' is-featured' : '' ),
 			array(
-				'' !== $plan[0] ? gnn_st_p( $plan[0], 'gnn-gnnonepage-plan-badge' ) : null,
+				'' !== $plan[0] ? gnn_st_p( $plan[0], 'gnn-launch-plan-badge' ) : null,
 				gnn_st_h( $plan[1], 3 ),
-				gnn_st_p( $plan[2], 'gnn-gnnonepage-plan-price' ),
-				gnn_st_p( $plan[3], 'gnn-gnnonepage-plan-desc' ),
-				gnn_st_c( 'gnn-ticks gnn-gnnonepage-plan-perks', $perks, true ),
+				gnn_st_p( $plan[2], 'gnn-launch-plan-price' ),
+				gnn_st_p( $plan[3], 'gnn-launch-plan-desc' ),
+				gnn_st_c( 'gnn-ticks gnn-launch-plan-perks', $perks, true ),
 				gnn_st_b( $plan[5], '#contact', $plan[6] ? 'gnn-btn-main' : 'gnn-btn-ghost' ),
 			),
 			true
 		);
 	}
-	$pricing = gnn_gnnonepage_band(
+	$pricing = gnn_launch_band(
 		'pricing',
 		array(
 			gnn_st_head(
 				__( 'Pre-order', 'gnn' ),
 				__( 'Choose your starting set.', 'gnn' ),
 				__( 'Refundable at any time before dispatch. No subscriptions or hidden software fees.', 'gnn' ),
-				'gnn-gnnonepage-head-center'
+				'gnn-launch-head-center'
 			),
-			gnn_st_c( 'gnn-cards gnn-cols-3 gnn-gnnonepage-pricing-grid', $plan_cards, true ),
+			gnn_st_c( 'gnn-cards gnn-cols-3 gnn-launch-pricing-grid', $plan_cards, true ),
 		),
 		'pricing'
 	);
@@ -624,14 +624,14 @@ function gnn_gnnonepage_home( $page_ids ) {
 			'tab_content' => '<p>' . esc_html__( 'Yes. You can swap models, change voltage region or upgrade from a Single Object to a Room Pair any time before your batch locks for final assembly.', 'gnn' ) . '</p>',
 		),
 	);
-	$faq       = gnn_gnnonepage_band(
+	$faq       = gnn_launch_band(
 		'faq',
 		array(
 			gnn_st_head(
 				__( 'Questions', 'gnn' ),
 				__( 'Details before you order.', 'gnn' ),
 				'',
-				'gnn-gnnonepage-head-center'
+				'gnn-launch-head-center'
 			),
 			gnn_st_w(
 				'accordion',
@@ -640,18 +640,18 @@ function gnn_gnnonepage_home( $page_ids ) {
 					'title_html_tag' => 'h3',
 					'icon_align'     => 'right',
 				),
-				'gnn-gnnonepage-accordion'
+				'gnn-launch-accordion'
 			),
 		),
 		'faq'
 	);
 
 	// 10. Contact.
-	$contact = gnn_gnnonepage_band(
+	$contact = gnn_launch_band(
 		'contact',
 		array(
 			gnn_st_c(
-				'gnn-split gnn-gnnonepage-contact-split',
+				'gnn-split gnn-launch-contact-split',
 				array(
 					gnn_st_c(
 						'gnn-copy',
@@ -664,7 +664,7 @@ function gnn_gnnonepage_home( $page_ids ) {
 						true
 					),
 					gnn_st_c(
-						'gnn-card gnn-note gnn-gnnonepage-contact-card',
+						'gnn-card gnn-note gnn-launch-contact-card',
 						array(
 							gnn_st_h( __( 'Reserve or send a note', 'gnn' ), 3 ),
 							gnn_st_p( __( 'Add your reservation or contact form here with the form plugin you use.', 'gnn' ) ),
@@ -679,13 +679,13 @@ function gnn_gnnonepage_home( $page_ids ) {
 	);
 
 	// 11. Closing line.
-	$closing = gnn_gnnonepage_band(
+	$closing = gnn_launch_band(
 		'closing',
 		array(
 			gnn_st_c(
-				'gnn-gnnonepage-closing-inner',
+				'gnn-launch-closing-inner',
 				array(
-					gnn_st_p( __( 'Olen Series 01 — shipping Autumn 2026.', 'gnn' ), 'gnn-gnnonepage-closing-line' ),
+					gnn_st_p( __( 'Olen Series 01 — shipping Autumn 2026.', 'gnn' ), 'gnn-launch-closing-line' ),
 					gnn_st_b( __( 'Back to pre-order', 'gnn' ), '#pricing', 'gnn-btn-main' ),
 				),
 				true

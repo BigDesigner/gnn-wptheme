@@ -76,7 +76,7 @@ Yayımlanmış **Ortak Bloklar** kayıtlarını beş bölgeye (**Üst Bölüm**,
 - **Hero slider**: **Otomatik oynat**, **Otomatik oynatma aralığı (saniye)** (`2`–`30`), **Tam yükseklikte slider**, **Slider kaynağı** (*GNN Slider* veya *Slider Revolution*), **Slider Revolution takma adı**, **Vitrin yerleşimi** (*Ortalanmış*, *Sola hizalı*, *Kompakt bant*, *Tema slayt gösterisi yok*), **Slayt grubu**.
 - **Yükleme**: **Üstte yükleme ilerleme çubuğu**, **Tam ekran yükleme katmanı**.
 - **Elementor**: **Renk ve yazı tiplerini Elementor ile eşitle** — panel ayarlarını kaydettiğinizde Elementor’un aktif kit renklerini ve yazı tiplerini tek yönlü günceller (kapatıldığında Elementor’un önceki kit değerleri geri yüklenir).
-- **Site tasarımı**: aktif hazır tasarım profilini seçer (*Yok*, *GNNdefault*, *GNNpro*, *GNNagency*, *GNNonepage* veya *GNNarchitecture*).
+- **Site tasarımı**: aktif hazır tasarım profilini seçer (*Yok*, *GNN Core*, *GNN Advisory*, *GNN Studio*, *GNN Launch* veya *GNN Monograph*).
 
 #### Hazır siteler
 **Hazır site** (demo kurulumu ve **Demo paketi yükle**) ve **Sıfırdan başla** seçeneklerini sunar. Bkz. [03. İlk Site ve Hazır Siteler](03-first-site.md).

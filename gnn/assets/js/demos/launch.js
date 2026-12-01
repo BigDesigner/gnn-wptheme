@@ -1,16 +1,16 @@
 /**
- * GNNonepage progressive enhancement: active-section highlighting in the
+ * GNN Launch progressive enhancement: active-section highlighting in the
  * anchor menu using IntersectionObserver, and closing the mobile drawer
  * when an in-page anchor is chosen.
  */
 (function () {
 	'use strict';
 
-	if (!document.body || !document.body.classList.contains('gnn-site-gnnonepage')) {
+	if (!document.body || !document.body.classList.contains('gnn-site-launch')) {
 		return;
 	}
 
-	var stage = document.querySelector('.gnn-gnnonepage-hero-stage');
+	var stage = document.querySelector('.gnn-launch-hero-stage');
 	if (stage && !document.body.classList.contains('elementor-editor-active') && !document.body.classList.contains('elementor-editor-preview')) {
 		var turntable = document.createElement('div');
 		turntable.className = 'gnn-onepage-turntable';

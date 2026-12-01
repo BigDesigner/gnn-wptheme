@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GNN 2.16.1\n"
+"Project-Id-Version: GNN 2.17.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 05:17+0000\n"
-"PO-Revision-Date: 2026-12-01 05:17+0000\n"
+"POT-Creation-Date: 2026-12-01 05:37+0000\n"
+"PO-Revision-Date: 2026-12-01 05:37+0000\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -711,35 +711,14 @@ msgstr "Mimarlık / İç Mimarlık / Peyzaj"
 msgid "Architecture / Selected projects"
 msgstr "Mimarlık / Seçili projeler"
 
-msgid "Architecture Home"
-msgstr "Architecture Ana Sayfa"
-
-msgid "Architecture Showcase"
-msgstr "Mimarlık Vitrini"
+msgid "Architecture Daily"
+msgstr "Architecture Daily"
 
 msgid "Architecture and construction with a live two-column portfolio, gallery, studio and services."
 msgstr "Dinamik iki sütunlu portföy, galeri, stüdyo ve hizmetlerle mimarlık ve yapı tasarımı."
 
 msgid "Architecture and planning lead the spatial strategy; interior design develops materials and daily use; project coordination brings specialists and construction teams together."
 msgstr "Mimarlık ve planlama mekânı kurgular; iç mimarlık malzemeleri ve günlük kullanımı geliştirir; proje koordinasyonu uzmanları ve uygulama ekiplerini bir araya getirir."
-
-msgid "Architecture footer"
-msgstr "Mimarlık alt bölümü"
-
-msgid "Architecture gallery"
-msgstr "Mimarlık galerisi"
-
-msgid "Architecture highlights"
-msgstr "Öne çıkan projeler"
-
-msgid "Architecture navigation"
-msgstr "Mimarlık menüsü"
-
-msgid "Architecture portfolio — two columns"
-msgstr "Mimarlık portföyü — iki sütun"
-
-msgid "Architecture services"
-msgstr "Mimarlık hizmetleri"
 
 msgid "Architecture studio: drawings, materials and places"
 msgstr "Mimarlık stüdyosu: çizimler, malzemeler ve mekânlar"
@@ -2460,14 +2439,29 @@ msgstr "Uçtan uca güvenlik, tek sorumlu iş ortağı."
 msgid "Full: edge-to-edge bar. Floating: rounded bar with space around it."
 msgstr "Tam: kenardan kenara şerit. Yüzen: çevresinde boşluk olan yuvarlak köşeli şerit."
 
+msgid "GNN Advisory"
+msgstr "GNN Advisory"
+
+msgid "GNN Core"
+msgstr "GNN Core"
+
 msgid "GNN Display Options"
 msgstr "GNN Görüntü Seçenekleri"
+
+msgid "GNN Launch"
+msgstr "GNN Launch"
+
+msgid "GNN Monograph"
+msgstr "GNN Monograph"
 
 msgid "GNN Pill"
 msgstr "GNN Hap Buton"
 
 msgid "GNN Slider"
 msgstr "GNN Slider"
+
+msgid "GNN Studio"
+msgstr "GNN Studio"
 
 msgid "GNN Theme"
 msgstr "GNN Tema"
@@ -2477,21 +2471,6 @@ msgstr "GNN Tema Seçenekleri"
 
 msgid "GNN Theme Panel"
 msgstr "GNN Tema Paneli"
-
-msgid "GNNagency"
-msgstr "GNNagency"
-
-msgid "GNNarchitecture"
-msgstr "GNNarchitecture"
-
-msgid "GNNdefault"
-msgstr "GNNdefault"
-
-msgid "GNNonepage"
-msgstr "GNNonepage"
-
-msgid "GNNpro"
-msgstr "GNNpro"
 
 msgid "Gallery"
 msgstr "Galeri"
@@ -3465,8 +3444,29 @@ msgstr "Modüler yapı"
 msgid "Monday – Thursday"
 msgstr "Pazartesi – Perşembe"
 
-msgid "Monograph Daily"
-msgstr "Monograph Daily"
+msgid "Monograph Home"
+msgstr "Monograph Ana Sayfa"
+
+msgid "Monograph Showcase"
+msgstr "Monograph Vitrini"
+
+msgid "Monograph footer"
+msgstr "Monograph alt bölümü"
+
+msgid "Monograph gallery"
+msgstr "Monograph galerisi"
+
+msgid "Monograph highlights"
+msgstr "Monograph seçkisi"
+
+msgid "Monograph navigation"
+msgstr "Monograph menüsü"
+
+msgid "Monograph portfolio — two columns"
+msgstr "Monograph portföyü — iki sütun"
+
+msgid "Monograph services"
+msgstr "Monograph hizmetleri"
 
 msgid "Monthly"
 msgstr "Aylık"
@@ -3639,8 +3639,8 @@ msgstr "Kenar çubuğu yok"
 msgid "No theme slider"
 msgstr "Tema slayt gösterisi yok"
 
-msgid "No unused Architecture page path is available."
-msgstr "Architecture için kullanılabilir bir sayfa adresi bulunamadı."
+msgid "No unused Monograph page path is available."
+msgstr "Monograph için kullanılabilir bir sayfa adresi bulunamadı."
 
 msgid "No unused starter page path is available."
 msgstr "Kullanılmayan başlangıç sayfası yolu bulunamadı."
@@ -3854,9 +3854,6 @@ msgstr "Birlikte çalıştığımız kuruluşlar"
 
 msgid "Original proportions"
 msgstr "Orijinal oranlar"
-
-msgid "Other designs"
-msgstr "Diğer tasarımlar"
 
 msgid "Our approach"
 msgstr "Yaklaşımımız"
@@ -4557,8 +4554,8 @@ msgstr "Geri yükle"
 msgid "Restore panel settings, accent color, default mode and footer legal text. Site icon and update preferences are preserved. This cannot be undone."
 msgstr "Panel ayarlarını, vurgu rengini, varsayılan modu ve alt bilgi yasal metnini sıfırlar. Site simgesi ve güncelleme tercihleri korunur. Bu işlem geri alınamaz."
 
-msgid "Restore the Architecture starter home from Trash before adding missing pages."
-msgstr "Eksik sayfaları eklemeden önce Architecture ana sayfasını çöp kutusundan geri yükleyin."
+msgid "Restore the Monograph starter home from Trash before adding missing pages."
+msgstr "Eksik sayfaları eklemeden önce Monograph ana sayfasını çöp kutusundan geri yükleyin."
 
 msgid "Restore this configuration"
 msgstr "Bu yapılandırmayı geri yükle"

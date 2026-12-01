@@ -225,7 +225,7 @@ function gnn_dp_import( $profile, $revision ) {
 			}
 			update_post_meta( $id, '_gnn_project_year', $project[3] );
 			update_post_meta( $id, '_gnn_starter_baseline', gnn_starter_fingerprint( $id ) );
-			$saved = gnn_demo_save( $id, gnn_architecture_text( $project[1] ) );
+			$saved = gnn_demo_save( $id, gnn_monograph_text( $project[1] ) );
 			if ( is_wp_error( $saved ) ) {
 				return $saved;
 			}
@@ -247,7 +247,7 @@ function gnn_dp_import( $profile, $revision ) {
 				)
 			);
 			update_post_meta( $id, '_gnn_starter_baseline', gnn_starter_fingerprint( $id ) );
-			$saved = gnn_demo_save( $id, gnn_architecture_text( $article[1] ) );
+			$saved = gnn_demo_save( $id, gnn_monograph_text( $article[1] ) );
 			if ( is_wp_error( $saved ) ) {
 				return $saved;
 			}

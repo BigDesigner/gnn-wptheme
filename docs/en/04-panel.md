@@ -76,7 +76,7 @@ Assigns published **Reusable blocks** to five regions (**Header**, **Title bar**
 - **Hero slider**: **Autoplay**, **Autoplay interval (seconds)** (`2`–`30`), **Full-height slider**, **Slider source** (*GNN Slider* or *Slider Revolution*), **Slider Revolution alias**, **Hero layout** (*Centered*, *Left aligned*, *Compact banner*, *No theme slider*), **Slider group**.
 - **Loading**: **Top loading progress bar**, **Full-screen loading overlay**.
 - **Elementor**: **Sync colors and fonts with Elementor** — opt-in one-way sync that updates Elementor's active kit colors and fonts when you save panel settings (turning it off restores Elementor's previous kit values).
-- **Site design**: selects the active ready-made design profile (*None*, *GNNdefault*, *GNNpro*, *GNNagency*, *GNNonepage*, or *GNNarchitecture*).
+- **Site design**: selects the active ready-made design profile (*None*, *GNN Core*, *GNN Advisory*, *GNN Studio*, *GNN Launch*, or *GNN Monograph*).
 
 #### Ready-made sites
 Provides **Ready-made site** (demo installation and **Load demo package**) and **Start from scratch**. See [03. First Site and Ready-Made Sites](03-first-site.md).

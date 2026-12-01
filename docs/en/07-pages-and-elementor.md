@@ -15,7 +15,7 @@ When editing a page in WordPress, you can choose a page template and override la
 - **Right Sidebar** — main content on the left, **Sidebar** widget area on the right.
 - **Left Sidebar** — **Sidebar** widget area on the left, main content on the right.
 - **Blank Canvas (no header/footer)** — renders only page content without header or footer.
-- **Design Profile Showcase** / **Architecture Showcase** — canvas templates for starter pages.
+- **Design Profile Showcase** / **Monograph Showcase** — canvas templates for starter pages.
 
 ### GNN Display Options (Pages and Posts)
 

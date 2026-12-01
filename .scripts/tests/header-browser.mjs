@@ -434,12 +434,12 @@ export async function testHeaderBrowser({browser,server,php}) {
    assert.equal(await shell.evaluate(el=>parseFloat(getComputedStyle(el).marginBlockEnd)),0);
   });
   await record('Header Agency legacy overlay is inherited and explicit Off wins',async()=>{
-   const base={...testOptions,site_segment:'gnnagency',header_preset:'minimal',topbar_enable:0};
+   const base={...testOptions,site_segment:'studio',header_preset:'minimal',topbar_enable:0};
    await page.setViewportSize({width:1440,height:860});
    for(const overlay of ['',0]) {
     await writeSettings(php,{...base,header_overlay:overlay});
     await page.goto(server.serverUrl);
-    assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('gnn-site-gnnagency')),true);
+    assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('gnn-site-studio')),true);
     const margin=await shell.evaluate(el=>parseFloat(getComputedStyle(el).marginBlockEnd));
     if(overlay==='') assert.ok(margin<0);
     else assert.equal(margin,0);

@@ -1,7 +1,7 @@
 # 11. Frequently Asked Questions (FAQ)
 
 ### Do I need Elementor Pro to use the ready-made sites or widgets?
-No. All five ready-made sites (**GNNdefault**, **GNNpro**, **GNNagency**, **GNNonepage**, **GNNarchitecture**), the **Section library**, **Reusable blocks**, and all 6 GNN Elementor widgets work with **Elementor Free**. Elementor Pro Theme Builder locations are registered as an optional fallback if you use Elementor Pro.
+No. All five ready-made sites (**GNN Core**, **GNN Advisory**, **GNN Studio**, **GNN Launch**, **GNN Monograph**), the **Section library**, **Reusable blocks**, and all 6 GNN Elementor widgets work with **Elementor Free**. Elementor Pro Theme Builder locations are registered as an optional fallback if you use Elementor Pro.
 
 ### What is the difference between "Install demo site" and "Start from scratch"?
 - **Install demo site** (under **Ready-made sites → Ready-made site**) asks for one **Delete and apply** confirmation, permanently deletes all existing pages, posts, projects, albums, slides, menus, comments, orders, and media files, and installs the chosen demo.

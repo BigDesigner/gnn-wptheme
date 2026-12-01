@@ -74,7 +74,7 @@ try {
    }`,true);
   if(activation.trim()) console.log(activation.trim());
   console.log('QA suite:',suite);
-  const standalone=['theme-standalone','hardening','platform','compatibility','revslider','kitsync','content-plugin','sections'].includes(suite);
+  const standalone=['theme-standalone','hardening','platform','compatibility','revslider','kitsync','content-plugin','sections','demos'].includes(suite);
   const runSuite=`$suite=${JSON.stringify(suite)}; require '/gnn-qa/${suite.startsWith('header')?'header.php':standalone?suite+'.php':'wordpress.php'}';`;
   const text=suite==='header-no-woo' && plugins ? await withoutWoo(() => php(runSuite,true)) : await php(runSuite,standalone || suite==='reset' || suite.startsWith('header'));
   const marker=text.indexOf('GNN_QA_RESULT:');

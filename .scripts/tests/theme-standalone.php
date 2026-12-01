@@ -23,7 +23,7 @@ ob_start();
 gnn_content_plugin_notice();
 $notice = ob_get_clean();
 $check( 'S03 one dismissible plugin recommendation', 1 === substr_count( $notice, 'is-dismissible' ) && false !== strpos( $notice, 'GNN Content' ) );
-$attempt = gnn_demo_replace_start( 'architecture', true, gnn_configuration_revision() );
+$attempt = gnn_demo_replace_start( 'monograph', true, gnn_configuration_revision() );
 $check( 'S04 demo replacement stops before creating a deletion job', is_wp_error( $attempt ) && 'gnn_content_required' === $attempt->get_error_code() && ! get_option( 'gnn_wipe_job' ) );
 
 $front = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Standalone home', 'post_content' => 'Standalone front content [gnn_block id="123"]' ) );
@@ -35,7 +35,7 @@ set_post_type( $layout, 'gnn_layout' );
 $options = array(
 	'show_on_front' => 'page',
 	'page_on_front' => $front,
-	'gnn_demo_architecture_complete' => array( 'qa' => true ),
+	'gnn_demo_monograph_complete' => array( 'qa' => true ),
 	'gnn_options' => array_replace( (array) get_option( 'gnn_options', array() ), array( 'content_template' => $layout, 'header_template' => $layout, 'footer_template' => $layout ) ),
 );
 $prior = array();

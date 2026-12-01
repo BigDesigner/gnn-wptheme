@@ -1,6 +1,6 @@
 <?php
 /**
- * GNNdefault: flagship all-purpose business website demo.
+ * GNN Core: flagship all-purpose business website demo.
  * Warm neutrals, calm editorial rhythm, native Elementor Free containers and widgets.
  *
  * @package GNN
@@ -10,40 +10,40 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-add_action( 'gnn_register_demos', 'gnn_gnndefault_register' );
+add_action( 'gnn_register_demos', 'gnn_core_register' );
 
 /**
- * Register the GNNdefault demo definition.
+ * Register the GNN Core demo definition.
  *
  * @return void
  */
-function gnn_gnndefault_register() {
+function gnn_core_register() {
 	gnn_demo_register(
-		'gnndefault',
+		'core',
 		array(
-			'label'       => __( 'GNNdefault', 'gnn' ),
+			'label'       => __( 'GNN Core', 'gnn' ),
 			'description' => __( 'A versatile business website that suits almost any company or studio.', 'gnn' ),
 			'featured'    => true,
 			'order'       => 10,
-			'profile'     => gnn_gnndefault_profile(),
-			'pages'       => 'gnn_gnndefault_pages',
-			'page'        => 'gnn_gnndefault_page',
-			'data'        => 'gnn_gnndefault_data',
-			'css'         => 'demos/gnndefault.css',
+			'profile'     => gnn_core_profile(),
+			'pages'       => 'gnn_core_pages',
+			'page'        => 'gnn_core_page',
+			'data'        => 'gnn_core_data',
+			'css'         => 'demos/core.css',
 			'js'          => '',
-			'preview'     => 'assets/images/demo/gnndefault/preview.jpg',
+			'preview'     => 'assets/images/demo/core/preview.jpg',
 		)
 	);
 }
 
 /**
- * Design preset tokens and panel defaults for GNNdefault.
+ * Design preset tokens and panel defaults for GNN Core.
  *
  * @return array
  */
-function gnn_gnndefault_profile() {
+function gnn_core_profile() {
 	return array(
-		'label'        => __( 'GNNdefault', 'gnn' ),
+		'label'        => __( 'GNN Core', 'gnn' ),
 		'accent'       => '#9db497',
 		'accent_light' => '#4a5d47',
 		'accent_ink'   => '#151914',
@@ -81,7 +81,7 @@ function gnn_gnndefault_profile() {
  *
  * @return array
  */
-function gnn_gnndefault_pages() {
+function gnn_core_pages() {
 	return array(
 		'home'     => __( 'Home', 'gnn' ),
 		'about'    => __( 'About', 'gnn' ),
@@ -97,7 +97,7 @@ function gnn_gnndefault_pages() {
  *
  * @return array
  */
-function gnn_gnndefault_data() {
+function gnn_core_data() {
 	return array(
 		'images'   => array(
 			'hero',
@@ -151,7 +151,7 @@ function gnn_gnndefault_data() {
 }
 
 /**
- * Build Elementor elements for one GNNdefault page.
+ * Build Elementor elements for one GNN Core page.
  *
  * @param string $page_key Page key.
  * @param array  $page_ids Installed page IDs.
@@ -159,21 +159,21 @@ function gnn_gnndefault_data() {
  * @param mixed  $group    Optional slide group ID.
  * @return array
  */
-function gnn_gnndefault_page( $page_key, $page_ids, $data = array(), $group = 0 ) {
+function gnn_core_page( $page_key, $page_ids, $data = array(), $group = 0 ) {
 	unset( $group );
 	switch ( $page_key ) {
 		case 'home':
-			return gnn_gnndefault_page_home( $page_ids, $data );
+			return gnn_core_page_home( $page_ids, $data );
 		case 'about':
-			return gnn_gnndefault_page_about( $page_ids );
+			return gnn_core_page_about( $page_ids );
 		case 'services':
-			return gnn_gnndefault_page_services( $page_ids );
+			return gnn_core_page_services( $page_ids );
 		case 'work':
-			return gnn_gnndefault_page_work( $page_ids );
+			return gnn_core_page_work( $page_ids );
 		case 'news':
-			return gnn_gnndefault_page_news( $page_ids, $data );
+			return gnn_core_page_news( $page_ids, $data );
 		case 'contact':
-			return gnn_gnndefault_page_contact();
+			return gnn_core_page_contact();
 		default:
 			return array();
 	}
@@ -186,18 +186,18 @@ function gnn_gnndefault_page( $page_key, $page_ids, $data = array(), $group = 0 
  * @param string $attribution Role-based attribution.
  * @return array
  */
-function gnn_gnndefault_quote_band( $quote, $attribution ) {
-	$mark = '<svg class="gnn-gnndefault-quote-mark" width="36" height="28" viewBox="0 0 36 28" fill="none" aria-hidden="true"><path d="M14.4 0C6.4 3.2 1.6 9.8 1.6 18.2 1.6 24 5.2 28 10.2 28c4.4 0 7.8-3.4 7.8-7.6 0-4.2-3.1-7.3-7.1-7.4.6-4.4 3.1-7.8 6.9-10L14.4 0Zm18 0c-8 3.2-12.8 9.8-12.8 18.2 0 5.8 3.6 9.8 8.6 9.8 4.4 0 7.8-3.4 7.8-7.6 0-4.2-3.1-7.3-7.1-7.4.6-4.4 3.1-7.8 6.9-10L32.4 0Z" fill="currentColor"/></svg>';
+function gnn_core_quote_band( $quote, $attribution ) {
+	$mark = '<svg class="gnn-core-quote-mark" width="36" height="28" viewBox="0 0 36 28" fill="none" aria-hidden="true"><path d="M14.4 0C6.4 3.2 1.6 9.8 1.6 18.2 1.6 24 5.2 28 10.2 28c4.4 0 7.8-3.4 7.8-7.6 0-4.2-3.1-7.3-7.1-7.4.6-4.4 3.1-7.8 6.9-10L14.4 0Zm18 0c-8 3.2-12.8 9.8-12.8 18.2 0 5.8 3.6 9.8 8.6 9.8 4.4 0 7.8-3.4 7.8-7.6 0-4.2-3.1-7.3-7.1-7.4.6-4.4 3.1-7.8 6.9-10L32.4 0Z" fill="currentColor"/></svg>';
 	return gnn_st_band(
-		'gnn-gnndefault',
+		'gnn-core',
 		'quote',
 		array(
 			gnn_st_c(
-				'gnn-gnndefault-quote-inner',
+				'gnn-core-quote-inner',
 				array(
-					gnn_st_html( $mark, 'gnn-gnndefault-quote-icon' ),
-					gnn_st_p( $quote, 'gnn-gnndefault-quote-text' ),
-					gnn_st_p( $attribution, 'gnn-gnndefault-quote-attr' ),
+					gnn_st_html( $mark, 'gnn-core-quote-icon' ),
+					gnn_st_p( $quote, 'gnn-core-quote-text' ),
+					gnn_st_p( $attribution, 'gnn-core-quote-attr' ),
 				),
 				true
 			),
@@ -214,14 +214,14 @@ function gnn_gnndefault_quote_band( $quote, $attribution ) {
  * @param string $label Button label.
  * @return array
  */
-function gnn_gnndefault_cta_band( $ids, $title, $lead, $label = '' ) {
+function gnn_core_cta_band( $ids, $title, $lead, $label = '' ) {
 	$button = '' !== $label ? $label : __( 'Get in touch', 'gnn' );
 	return gnn_st_band(
-		'gnn-gnndefault',
+		'gnn-core',
 		'cta',
 		array(
 			gnn_st_c(
-				'gnn-gnndefault-cta-inner',
+				'gnn-core-cta-inner',
 				array(
 					gnn_st_p( __( 'Start a conversation', 'gnn' ), 'gnn-eyebrow' ),
 					gnn_st_h( $title, 2 ),
@@ -246,7 +246,7 @@ function gnn_gnndefault_cta_band( $ids, $title, $lead, $label = '' ) {
  * @param array $data Created sample records.
  * @return array
  */
-function gnn_gnndefault_news_grid( $data ) {
+function gnn_core_news_grid( $data ) {
 	$cards = array();
 	$posts = array_slice( (array) ( $data['posts'] ?? array() ), 0, 3 );
 	foreach ( $posts as $post_id ) {
@@ -257,10 +257,10 @@ function gnn_gnndefault_news_grid( $data ) {
 		$image_url = get_the_post_thumbnail_url( $post_id, 'large' );
 		$excerpt   = get_the_excerpt( $post_id );
 		$cards[]   = gnn_st_c(
-			'gnn-gnndefault-post',
+			'gnn-core-post',
 			array(
 				$image_url ? gnn_st_c(
-					'gnn-visual gnn-gnndefault-post-media',
+					'gnn-visual gnn-core-post-media',
 					array(
 						gnn_st_w(
 							'image',
@@ -279,7 +279,7 @@ function gnn_gnndefault_news_grid( $data ) {
 					true
 				) : null,
 				gnn_st_c(
-					'gnn-gnndefault-post-body',
+					'gnn-core-post-body',
 					array(
 						gnn_st_p( get_the_date( '', $post_id ), 'gnn-eyebrow' ),
 						gnn_st_h( get_the_title( $post_id ), 3 ),
@@ -298,19 +298,19 @@ function gnn_gnndefault_news_grid( $data ) {
 			__( 'Tablet displaying simple quarterly charts on a desk', 'gnn' ),
 			__( 'Two colleagues shaking hands after a meeting', 'gnn' ),
 		);
-		$articles = gnn_gnndefault_data()['articles'];
+		$articles = gnn_core_data()['articles'];
 		foreach ( $articles as $index => $article ) {
 			$img_name = 'news-' . ( $index + 1 );
 			$cards[]  = gnn_st_c(
-				'gnn-gnndefault-post',
+				'gnn-core-post',
 				array(
 					gnn_st_c(
-						'gnn-visual gnn-gnndefault-post-media',
-						array( gnn_st_img( 'gnndefault', $img_name, $alts[ $index ] ?? $article[0] ) ),
+						'gnn-visual gnn-core-post-media',
+						array( gnn_st_img( 'core', $img_name, $alts[ $index ] ?? $article[0] ) ),
 						true
 					),
 					gnn_st_c(
-						'gnn-gnndefault-post-body',
+						'gnn-core-post-body',
 						array(
 							gnn_st_p( __( 'Journal', 'gnn' ), 'gnn-eyebrow' ),
 							gnn_st_h( $article[0], 3 ),
@@ -323,7 +323,7 @@ function gnn_gnndefault_news_grid( $data ) {
 			);
 		}
 	}
-	return gnn_st_c( 'gnn-cards gnn-cols-3 gnn-gnndefault-posts', $cards, true );
+	return gnn_st_c( 'gnn-cards gnn-cols-3 gnn-core-posts', $cards, true );
 }
 
 /**
@@ -333,8 +333,8 @@ function gnn_gnndefault_news_grid( $data ) {
  * @param array $data Created sample records.
  * @return array
  */
-function gnn_gnndefault_page_home( $ids, $data ) {
-	$s       = 'gnn-gnndefault';
+function gnn_core_page_home( $ids, $data ) {
+	$s       = 'gnn-core';
 	$contact = gnn_st_link( $ids, 'contact' );
 	$services = array(
 		array(
@@ -359,11 +359,11 @@ function gnn_gnndefault_page_home( $ids, $data ) {
 	$service_cards = array();
 	foreach ( $services as $service ) {
 		$service_cards[] = gnn_st_c(
-			'gnn-card gnn-gnndefault-service-card',
+			'gnn-card gnn-core-service-card',
 			array(
-				gnn_st_c( 'gnn-visual gnn-gnndefault-service-media', array( gnn_st_img( 'gnndefault', $service[0], $service[1] ) ), true ),
+				gnn_st_c( 'gnn-visual gnn-core-service-media', array( gnn_st_img( 'core', $service[0], $service[1] ) ), true ),
 				gnn_st_c(
-					'gnn-gnndefault-service-body',
+					'gnn-core-service-body',
 					array(
 						gnn_st_h( $service[2], 3 ),
 						gnn_st_p( $service[3] ),
@@ -402,8 +402,8 @@ function gnn_gnndefault_page_home( $ids, $data ) {
 							true
 						),
 						gnn_st_c(
-							'gnn-visual gnn-gnndefault-hero-media',
-							array( gnn_st_img( 'gnndefault', 'hero', __( 'Bright studio workspace with a solid oak table and natural light', 'gnn' ) ) ),
+							'gnn-visual gnn-core-hero-media',
+							array( gnn_st_img( 'core', 'hero', __( 'Bright studio workspace with a solid oak table and natural light', 'gnn' ) ) ),
 							true
 						),
 					),
@@ -424,7 +424,7 @@ function gnn_gnndefault_page_home( $ids, $data ) {
 					),
 					true
 				),
-				gnn_st_c( 'gnn-cards gnn-cols-3 gnn-gnndefault-service-grid', $service_cards, true ),
+				gnn_st_c( 'gnn-cards gnn-cols-3 gnn-core-service-grid', $service_cards, true ),
 			)
 		),
 		// 3. Large intro statement.
@@ -433,7 +433,7 @@ function gnn_gnndefault_page_home( $ids, $data ) {
 			'statement',
 			array(
 				gnn_st_c(
-					'gnn-gnndefault-statement-inner',
+					'gnn-core-statement-inner',
 					array(
 						gnn_st_p( __( 'Our approach', 'gnn' ), 'gnn-eyebrow' ),
 						gnn_st_h( __( 'Good work is rarely loud. It is clear, well-proportioned and built to stay useful long after launch day.', 'gnn' ), 2 ),
@@ -450,12 +450,12 @@ function gnn_gnndefault_page_home( $ids, $data ) {
 			'features',
 			array(
 				gnn_st_c(
-					'gnn-gnndefault-feature-rows',
+					'gnn-core-feature-rows',
 					array(
 						gnn_st_c(
-							'gnn-split gnn-gnndefault-feature',
+							'gnn-split gnn-core-feature',
 							array(
-								gnn_st_c( 'gnn-visual gnn-gnndefault-feature-media', array( gnn_st_img( 'gnndefault', 'work-1', __( 'Stoneware product bottle displayed on a natural stone plinth', 'gnn' ) ) ), true ),
+								gnn_st_c( 'gnn-visual gnn-core-feature-media', array( gnn_st_img( 'core', 'work-1', __( 'Stoneware product bottle displayed on a natural stone plinth', 'gnn' ) ) ), true ),
 								gnn_st_c(
 									'gnn-copy',
 									array(
@@ -470,9 +470,9 @@ function gnn_gnndefault_page_home( $ids, $data ) {
 							true
 						),
 						gnn_st_c(
-							'gnn-split gnn-gnndefault-feature gnn-gnndefault-feature--reverse',
+							'gnn-split gnn-core-feature gnn-core-feature--reverse',
 							array(
-								gnn_st_c( 'gnn-visual gnn-gnndefault-feature-media', array( gnn_st_img( 'gnndefault', 'work-2', __( 'Calm boutique interior with warm wooden shelving', 'gnn' ) ) ), true ),
+								gnn_st_c( 'gnn-visual gnn-core-feature-media', array( gnn_st_img( 'core', 'work-2', __( 'Calm boutique interior with warm wooden shelving', 'gnn' ) ) ), true ),
 								gnn_st_c(
 									'gnn-copy',
 									array(
@@ -515,7 +515,7 @@ function gnn_gnndefault_page_home( $ids, $data ) {
 			)
 		),
 		// 6. Testimonial band.
-		gnn_gnndefault_quote_band(
+		gnn_core_quote_band(
 			__( '“They listened carefully, asked the right questions early and delivered a site our whole team enjoys updating. Enquiries improved within the first month.”', 'gnn' ),
 			__( 'Founder, design studio', 'gnn' )
 		),
@@ -531,7 +531,7 @@ function gnn_gnndefault_page_home( $ids, $data ) {
 						array( __( 'Design & refine', 'gnn' ), __( 'We share early layouts and working prototypes so feedback happens while changes are quick.', 'gnn' ) ),
 						array( __( 'Launch & handover', 'gnn' ), __( 'We publish, test across devices and leave concise notes so your team can run things confidently.', 'gnn' ) ),
 					),
-					'gnn-cols-3 gnn-gnndefault-steps'
+					'gnn-cols-3 gnn-core-steps'
 				),
 			)
 		),
@@ -548,11 +548,11 @@ function gnn_gnndefault_page_home( $ids, $data ) {
 					),
 					true
 				),
-				gnn_gnndefault_news_grid( $data ),
+				gnn_core_news_grid( $data ),
 			)
 		),
 		// 9. Warm closing CTA.
-		gnn_gnndefault_cta_band(
+		gnn_core_cta_band(
 			$ids,
 			__( 'Have a project in mind?', 'gnn' ),
 			__( 'Share a short outline of what you are planning. We reply within one working day.', 'gnn' )
@@ -566,8 +566,8 @@ function gnn_gnndefault_page_home( $ids, $data ) {
  * @param array $ids Installed page IDs.
  * @return array
  */
-function gnn_gnndefault_page_about( $ids ) {
-	$s     = 'gnn-gnndefault';
+function gnn_core_page_about( $ids ) {
+	$s     = 'gnn-core';
 	$stats = array(
 		array( '12', __( 'Years working with independent businesses', 'gnn' ) ),
 		array( '84', __( 'Completed brand and web projects', 'gnn' ) ),
@@ -576,10 +576,10 @@ function gnn_gnndefault_page_about( $ids ) {
 	$stat_cards = array();
 	foreach ( $stats as $stat ) {
 		$stat_cards[] = gnn_st_c(
-			'gnn-gnndefault-stat',
+			'gnn-core-stat',
 			array(
-				gnn_st_p( $stat[0], 'gnn-gnndefault-stat-num' ),
-				gnn_st_p( $stat[1], 'gnn-gnndefault-stat-label' ),
+				gnn_st_p( $stat[0], 'gnn-core-stat-num' ),
+				gnn_st_p( $stat[1], 'gnn-core-stat-label' ),
 			),
 			true
 		);
@@ -601,7 +601,7 @@ function gnn_gnndefault_page_about( $ids ) {
 				gnn_st_c(
 					'gnn-split',
 					array(
-						gnn_st_c( 'gnn-visual gnn-gnndefault-story-media', array( gnn_st_img( 'gnndefault', 'about', __( 'Three colleagues reviewing sketches together at a studio table', 'gnn' ) ) ), true ),
+						gnn_st_c( 'gnn-visual gnn-core-story-media', array( gnn_st_img( 'core', 'about', __( 'Three colleagues reviewing sketches together at a studio table', 'gnn' ) ) ), true ),
 						gnn_st_c(
 							'gnn-copy',
 							array(
@@ -622,7 +622,7 @@ function gnn_gnndefault_page_about( $ids ) {
 			$s,
 			'stats',
 			array(
-				gnn_st_c( 'gnn-cards gnn-cols-3 gnn-gnndefault-stats-grid', $stat_cards, true ),
+				gnn_st_c( 'gnn-cards gnn-cols-3 gnn-core-stats-grid', $stat_cards, true ),
 			)
 		),
 		// 4. Values (3).
@@ -637,17 +637,17 @@ function gnn_gnndefault_page_about( $ids ) {
 						array( __( 'Measured pace', 'gnn' ), __( 'Realistic schedules produce better work than rushed sprints and late surprises.', 'gnn' ) ),
 						array( __( 'Self-sufficiency', 'gnn' ), __( 'We build systems your team can edit and grow without calling us for every small change.', 'gnn' ) ),
 					),
-					'gnn-cols-3 gnn-gnndefault-values-grid'
+					'gnn-cols-3 gnn-core-values-grid'
 				),
 			)
 		),
 		// 5. Testimonial.
-		gnn_gnndefault_quote_band(
+		gnn_core_quote_band(
 			__( '“Working with them felt like adding two calm, experienced colleagues to our own team. Everything arrived on schedule and ready to use.”', 'gnn' ),
 			__( 'Operations director, independent retail group', 'gnn' )
 		),
 		// 6. CTA.
-		gnn_gnndefault_cta_band(
+		gnn_core_cta_band(
 			$ids,
 			__( 'Let’s see if we are a good fit.', 'gnn' ),
 			__( 'Tell us a little about your company and what you would like to improve next.', 'gnn' )
@@ -661,8 +661,8 @@ function gnn_gnndefault_page_about( $ids ) {
  * @param array $ids Installed page IDs.
  * @return array
  */
-function gnn_gnndefault_page_services( $ids ) {
-	$s       = 'gnn-gnndefault';
+function gnn_core_page_services( $ids ) {
+	$s       = 'gnn-core';
 	$contact = gnn_st_link( $ids, 'contact' );
 
 	$blocks_data = array(
@@ -711,19 +711,19 @@ function gnn_gnndefault_page_services( $ids ) {
 	foreach ( $blocks_data as $block ) {
 		$bullets = array();
 		foreach ( $block[5] as $bullet ) {
-			$bullets[] = gnn_st_p( $bullet, 'gnn-gnndefault-bullet' );
+			$bullets[] = gnn_st_p( $bullet, 'gnn-core-bullet' );
 		}
 		$service_blocks[] = gnn_st_c(
-			'gnn-split gnn-gnndefault-feature' . ( $block[6] ? ' gnn-gnndefault-feature--reverse' : '' ),
+			'gnn-split gnn-core-feature' . ( $block[6] ? ' gnn-core-feature--reverse' : '' ),
 			array(
-				gnn_st_c( 'gnn-visual gnn-gnndefault-feature-media', array( gnn_st_img( 'gnndefault', $block[1], $block[2] ) ), true ),
+				gnn_st_c( 'gnn-visual gnn-core-feature-media', array( gnn_st_img( 'core', $block[1], $block[2] ) ), true ),
 				gnn_st_c(
 					'gnn-copy',
 					array(
 						gnn_st_p( $block[0], 'gnn-num' ),
 						gnn_st_h( $block[3], 2 ),
 						gnn_st_p( $block[4] ),
-						gnn_st_c( 'gnn-gnndefault-checklist', $bullets, true ),
+						gnn_st_c( 'gnn-core-checklist', $bullets, true ),
 					),
 					true
 				),
@@ -772,15 +772,15 @@ function gnn_gnndefault_page_services( $ids ) {
 	foreach ( $plans_data as $plan ) {
 		$items = array();
 		foreach ( $plan[3] as $item ) {
-			$items[] = gnn_st_p( $item, 'gnn-gnndefault-bullet' );
+			$items[] = gnn_st_p( $item, 'gnn-core-bullet' );
 		}
 		$plan_cards[] = gnn_st_c(
-			'gnn-card gnn-gnndefault-plan' . ( $plan[4] ? ' is-featured' : '' ),
+			'gnn-card gnn-core-plan' . ( $plan[4] ? ' is-featured' : '' ),
 			array(
 				gnn_st_h( $plan[0], 3 ),
-				gnn_st_p( $plan[1], 'gnn-gnndefault-price' ),
+				gnn_st_p( $plan[1], 'gnn-core-price' ),
 				gnn_st_p( $plan[2] ),
-				gnn_st_c( 'gnn-gnndefault-checklist', $items, true ),
+				gnn_st_c( 'gnn-core-checklist', $items, true ),
 				gnn_st_b( __( 'Ask about this', 'gnn' ), $contact, $plan[4] ? 'gnn-btn-main' : 'gnn-btn-ghost' ),
 			),
 			true
@@ -809,7 +809,7 @@ function gnn_gnndefault_page_services( $ids ) {
 	$faq_cards = array();
 	foreach ( $faqs_data as $faq ) {
 		$faq_cards[] = gnn_st_c(
-			'gnn-gnndefault-faq-item',
+			'gnn-core-faq-item',
 			array(
 				gnn_st_h( $faq[0], 3 ),
 				gnn_st_p( $faq[1] ),
@@ -831,7 +831,7 @@ function gnn_gnndefault_page_services( $ids ) {
 			$s,
 			'serviceblocks',
 			array(
-				gnn_st_c( 'gnn-gnndefault-feature-rows', $service_blocks, true ),
+				gnn_st_c( 'gnn-core-feature-rows', $service_blocks, true ),
 			)
 		),
 		// 3. Pricing teaser (3 simple plans).
@@ -840,7 +840,7 @@ function gnn_gnndefault_page_services( $ids ) {
 			'pricing',
 			array(
 				gnn_st_head( __( 'Guide pricing', 'gnn' ), __( 'Simple ways to get started', 'gnn' ), __( 'Final quotes are tailored to your scope and agreed upfront.', 'gnn' ) ),
-				gnn_st_c( 'gnn-cards gnn-cols-3 gnn-gnndefault-plans', $plan_cards, true ),
+				gnn_st_c( 'gnn-cards gnn-cols-3 gnn-core-plans', $plan_cards, true ),
 			)
 		),
 		// 4. FAQ (4).
@@ -849,11 +849,11 @@ function gnn_gnndefault_page_services( $ids ) {
 			'faq',
 			array(
 				gnn_st_head( __( 'Common questions', 'gnn' ), __( 'Good to know before we begin', 'gnn' ) ),
-				gnn_st_c( 'gnn-cards gnn-cols-2 gnn-gnndefault-faq-grid', $faq_cards, true ),
+				gnn_st_c( 'gnn-cards gnn-cols-2 gnn-core-faq-grid', $faq_cards, true ),
 			)
 		),
 		// 5. CTA.
-		gnn_gnndefault_cta_band(
+		gnn_core_cta_band(
 			$ids,
 			__( 'Not sure which option fits best?', 'gnn' ),
 			__( 'Send a short note about your timeline and goals and we will suggest a sensible starting point.', 'gnn' )
@@ -867,8 +867,8 @@ function gnn_gnndefault_page_services( $ids ) {
  * @param array $ids Installed page IDs.
  * @return array
  */
-function gnn_gnndefault_page_work( $ids ) {
-	$s = 'gnn-gnndefault';
+function gnn_core_page_work( $ids ) {
+	$s = 'gnn-core';
 	return array(
 		// 1. Page header.
 		gnn_st_page_head(
@@ -893,7 +893,7 @@ function gnn_gnndefault_page_work( $ids ) {
 			)
 		),
 		// 3. CTA.
-		gnn_gnndefault_cta_band(
+		gnn_core_cta_band(
 			$ids,
 			__( 'Planning something similar?', 'gnn' ),
 			__( 'We would be glad to hear what you are building and how we might help.', 'gnn' )
@@ -908,8 +908,8 @@ function gnn_gnndefault_page_work( $ids ) {
  * @param array $data Created sample records.
  * @return array
  */
-function gnn_gnndefault_page_news( $ids, $data ) {
-	$s    = 'gnn-gnndefault';
+function gnn_core_page_news( $ids, $data ) {
+	$s    = 'gnn-core';
 	$blog = (int) get_option( 'page_for_posts' );
 	return array(
 		// 1. Page header.
@@ -924,16 +924,16 @@ function gnn_gnndefault_page_news( $ids, $data ) {
 			$s,
 			'news',
 			array(
-				gnn_gnndefault_news_grid( $data ),
+				gnn_core_news_grid( $data ),
 				$blog && 'publish' === get_post_status( $blog ) ? gnn_st_c(
-					'gnn-actions gnn-gnndefault-news-more',
+					'gnn-actions gnn-core-news-more',
 					array( gnn_st_b( __( 'Browse full archive', 'gnn' ), get_permalink( $blog ), 'gnn-btn-ghost' ) ),
 					true
 				) : null,
 			)
 		),
 		// 3. CTA.
-		gnn_gnndefault_cta_band(
+		gnn_core_cta_band(
 			$ids,
 			__( 'Want to talk through an idea?', 'gnn' ),
 			__( 'Reach out any time with a question or a brief.', 'gnn' )
@@ -946,8 +946,8 @@ function gnn_gnndefault_page_news( $ids, $data ) {
  *
  * @return array
  */
-function gnn_gnndefault_page_contact() {
-	$s     = 'gnn-gnndefault';
+function gnn_core_page_contact() {
+	$s     = 'gnn-core';
 	$hours = array(
 		array( __( 'Monday – Thursday', 'gnn' ), '09:00 – 18:00' ),
 		array( __( 'Friday', 'gnn' ), '09:00 – 16:00' ),
@@ -956,10 +956,10 @@ function gnn_gnndefault_page_contact() {
 	$hour_rows = array();
 	foreach ( $hours as $row ) {
 		$hour_rows[] = gnn_st_c(
-			'gnn-gnndefault-hour-row',
+			'gnn-core-hour-row',
 			array(
-				gnn_st_p( $row[0], 'gnn-gnndefault-hour-day' ),
-				gnn_st_p( $row[1], 'gnn-gnndefault-hour-time' ),
+				gnn_st_p( $row[0], 'gnn-core-hour-day' ),
+				gnn_st_p( $row[1], 'gnn-core-hour-time' ),
 			),
 			true
 		);
@@ -979,19 +979,19 @@ function gnn_gnndefault_page_contact() {
 			'contact',
 			array(
 				gnn_st_c(
-					'gnn-split gnn-gnndefault-contact-split',
+					'gnn-split gnn-core-contact-split',
 					array(
 						gnn_st_c(
-							'gnn-copy gnn-gnndefault-contact-info',
+							'gnn-copy gnn-core-contact-info',
 							array(
 								gnn_st_h( __( 'Studio details', 'gnn' ), 2 ),
 								gnn_st_p( __( 'Write or call directly. If you already have a timeline or budget range in mind, feel free to include it.', 'gnn' ) ),
 								gnn_st_contact(),
 								gnn_st_c(
-									'gnn-gnndefault-hours',
+									'gnn-core-hours',
 									array(
 										gnn_st_h( __( 'Opening hours', 'gnn' ), 3 ),
-										gnn_st_c( 'gnn-gnndefault-hours-list', $hour_rows, true ),
+										gnn_st_c( 'gnn-core-hours-list', $hour_rows, true ),
 									),
 									true
 								),
@@ -999,7 +999,7 @@ function gnn_gnndefault_page_contact() {
 							true
 						),
 						gnn_st_c(
-							'gnn-card gnn-note gnn-gnndefault-form-card',
+							'gnn-card gnn-note gnn-core-form-card',
 							array(
 								gnn_st_h( __( 'Send a message', 'gnn' ), 3 ),
 								gnn_st_p( __( 'Add your contact form here with the form plugin you use.', 'gnn' ) ),

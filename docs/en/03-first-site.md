@@ -34,11 +34,11 @@ Select **Ready-made site** to install one of the five built-in Elementor Free de
 
 | Design | Best for | Included pages and sample content |
 |---|---|---|
-| **GNNdefault** | Companies and studios | *Home*, *About*, *Services*, *Work*, *News*, *Contact*, 3 portfolio projects, 3 blog posts |
-| **GNNpro** | Consulting firms, professional services, and growing companies | *Home*, *About*, *Services*, *Case studies*, *Careers*, *Insights*, *Contact*, 4 portfolio projects, 3 blog posts |
-| **GNNagency** | Creative studios, agencies, and freelancers | *Home*, *Work*, *Services*, *Studio*, *Journal*, *Contact*, 6 portfolio projects, 3 blog posts |
-| **GNNonepage** | Products, launches, and personal brands | Single *Home* page with anchor-linked sections (*Overview*, *Features*, *Gallery*, *Story*, *Pricing*, *FAQ*, *Contact*) |
-| **GNNarchitecture** | Architecture practices, interior studios, and construction teams | *Home*, *Studio*, *Services*, *Projects*, *Gallery*, *Contact*, blog page, 3 projects with galleries, 1 album, 3 slides, 3 journal posts, shared footer |
+| **GNN Core** | Companies and studios | *Home*, *About*, *Services*, *Work*, *News*, *Contact*, 3 portfolio projects, 3 blog posts |
+| **GNN Advisory** | Consulting firms, professional services, and growing companies | *Home*, *About*, *Services*, *Case studies*, *Careers*, *Insights*, *Contact*, 4 portfolio projects, 3 blog posts |
+| **GNN Studio** | Creative studios, agencies, and freelancers | *Home*, *Work*, *Services*, *Studio*, *Journal*, *Contact*, 6 portfolio projects, 3 blog posts |
+| **GNN Launch** | Products, launches, and personal brands | Single *Home* page with anchor-linked sections (*Overview*, *Features*, *Gallery*, *Story*, *Pricing*, *FAQ*, *Contact*) |
+| **GNN Monograph** | Architecture practices, interior studios, and construction teams | *Home*, *Studio*, *Services*, *Projects*, *Gallery*, *Contact*, blog page, 3 projects with galleries, 1 album, 3 slides, 3 journal posts, shared footer |
 
 Portfolio projects, gallery albums, slides, and reusable blocks included in ready-made sites require the **GNN Content** plugin to be active.
 

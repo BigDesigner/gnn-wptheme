@@ -63,9 +63,9 @@ add_filter( 'gnn_content_needs_module_assets', 'gnn_content_theme_sidebar_assets
 /** Let the plugin register the theme's presentation shortcodes. */
 function gnn_content_theme_shortcodes( $shortcodes ) {
 	return $shortcodes + array(
-		'gnn_header_menu'   => 'gnn_header_shortcode',
-		'gnnagency_journal' => 'gnn_gnnagency_journal_posts',
-		'gnn_gnnpro_posts'  => 'gnn_gnnpro_render_posts',
+		'gnn_header_menu'    => 'gnn_header_shortcode',
+		'gnn_studio_journal' => 'gnn_studio_journal_posts',
+		'gnn_advisory_posts' => 'gnn_advisory_render_posts',
 	);
 }
 add_filter( 'gnn_content_shortcodes', 'gnn_content_theme_shortcodes' );

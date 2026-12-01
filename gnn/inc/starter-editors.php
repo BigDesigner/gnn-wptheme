@@ -25,29 +25,29 @@ function gnn_starter_attribute( $html, $name ) {
 }
 
 /**
- * Give new Architecture containers native, editable layout defaults.
+ * Give new Monograph containers native, editable layout defaults.
  *
  * @param array $settings Container settings.
  */
 function gnn_starter_container_layout( $settings ) {
 	$classes = explode( ' ', $settings['css_classes'] );
 	$grids   = array(
-		'gnn-arch-hero'         => 'minmax(0,.95fr) minmax(0,1.05fr)',
-		'gnn-arch-statement'    => 'minmax(0,.5fr) minmax(0,1fr)',
-		'gnn-arch-projects'     => 'repeat(2,minmax(0,1fr))',
-		'gnn-arch-services'     => 'repeat(2,minmax(0,1fr))',
-		'gnn-arch-service'      => '40px minmax(0,1fr)',
-		'gnn-arch-split'        => 'repeat(2,minmax(0,1fr))',
-		'gnn-arch-process'      => 'repeat(4,minmax(0,1fr))',
-		'gnn-arch-facts'        => 'repeat(3,minmax(0,1fr))',
-		'gnn-arch-section'      => 'minmax(0,1fr)',
-		'gnn-arch-copy'         => 'minmax(0,1fr)',
-		'gnn-arch-hero-copy'    => 'minmax(0,1fr)',
-		'gnn-arch-page-intro'   => 'minmax(0,1fr)',
-		'gnn-arch-callout'      => 'minmax(0,1fr)',
-		'gnn-arch-project'      => 'minmax(0,1fr)',
-		'gnn-arch-process-step' => 'minmax(0,1fr)',
-		'gnn-arch-fact'         => 'minmax(0,1fr)',
+		'gnn-monograph-hero'         => 'minmax(0,.95fr) minmax(0,1.05fr)',
+		'gnn-monograph-statement'    => 'minmax(0,.5fr) minmax(0,1fr)',
+		'gnn-monograph-projects'     => 'repeat(2,minmax(0,1fr))',
+		'gnn-monograph-services'     => 'repeat(2,minmax(0,1fr))',
+		'gnn-monograph-service'      => '40px minmax(0,1fr)',
+		'gnn-monograph-split'        => 'repeat(2,minmax(0,1fr))',
+		'gnn-monograph-process'      => 'repeat(4,minmax(0,1fr))',
+		'gnn-monograph-facts'        => 'repeat(3,minmax(0,1fr))',
+		'gnn-monograph-section'      => 'minmax(0,1fr)',
+		'gnn-monograph-copy'         => 'minmax(0,1fr)',
+		'gnn-monograph-hero-copy'    => 'minmax(0,1fr)',
+		'gnn-monograph-page-intro'   => 'minmax(0,1fr)',
+		'gnn-monograph-callout'      => 'minmax(0,1fr)',
+		'gnn-monograph-project'      => 'minmax(0,1fr)',
+		'gnn-monograph-process-step' => 'minmax(0,1fr)',
+		'gnn-monograph-fact'         => 'minmax(0,1fr)',
 	);
 	foreach ( $grids as $class => $columns ) {
 		if ( ! in_array( $class, $classes, true ) ) {
@@ -59,14 +59,14 @@ function gnn_starter_container_layout( $settings ) {
 		$settings['css_classes']   .= ' gnn-native-container';
 		$settings['container_type'] = 'grid';
 		$gaps                       = array(
-			'gnn-arch-statement' => array( 24, 70 ),
-			'gnn-arch-projects'  => array( 54, 32 ),
-			'gnn-arch-services'  => array( 0, 50 ),
-			'gnn-arch-service'   => array( 16, 16 ),
-			'gnn-arch-process'   => array( 28, 28 ),
-			'gnn-arch-facts'     => array( 30, 30 ),
-			'gnn-arch-section'   => array( 32, 32 ),
-			'gnn-arch-callout'   => array( 25, 25 ),
+			'gnn-monograph-statement' => array( 24, 70 ),
+			'gnn-monograph-projects'  => array( 54, 32 ),
+			'gnn-monograph-services'  => array( 0, 50 ),
+			'gnn-monograph-service'   => array( 16, 16 ),
+			'gnn-monograph-process'   => array( 28, 28 ),
+			'gnn-monograph-facts'     => array( 30, 30 ),
+			'gnn-monograph-section'   => array( 32, 32 ),
+			'gnn-monograph-callout'   => array( 25, 25 ),
 		);
 		$gap                        = $gaps[ $class ] ?? array( 24, 24 );
 		$settings['grid_gaps']      = array(
@@ -76,7 +76,7 @@ function gnn_starter_container_layout( $settings ) {
 			'isLinked' => $gap[0] === $gap[1],
 		);
 		$settings['flex_gap']       = $settings['grid_gaps'];
-		$padding                    = in_array( $class, array( 'gnn-arch-section', 'gnn-arch-statement' ), true ) ? 80 : ( 'gnn-arch-callout' === $class ? 60 : 0 );
+		$padding                    = in_array( $class, array( 'gnn-monograph-section', 'gnn-monograph-statement' ), true ) ? 80 : ( 'gnn-monograph-callout' === $class ? 60 : 0 );
 		$settings['padding']        = array(
 			'unit'     => 'px',
 			'top'      => (string) $padding,
@@ -92,7 +92,7 @@ function gnn_starter_container_layout( $settings ) {
 				'bottom' => (string) min( $padding, 40 ),
 			)
 		);
-		if ( 'gnn-arch-callout' === $class ) {
+		if ( 'gnn-monograph-callout' === $class ) {
 			$settings['margin'] = array(
 				'unit'     => 'px',
 				'top'      => '80',
@@ -102,7 +102,7 @@ function gnn_starter_container_layout( $settings ) {
 				'isLinked' => false,
 			);
 		}
-		if ( 'gnn-arch-hero' === $class ) {
+		if ( 'gnn-monograph-hero' === $class ) {
 			$settings['min_height']        = array(
 				'unit' => 'px',
 				'size' => 660,
@@ -124,13 +124,13 @@ function gnn_starter_container_layout( $settings ) {
 			'unit' => 'fr',
 			'size' => 1,
 		);
-		if ( 'gnn-arch-service' === $class ) {
+		if ( 'gnn-monograph-service' === $class ) {
 			$settings['grid_columns_grid_mobile'] = array(
 				'unit' => 'custom',
 				'size' => $columns,
 			);
 		}
-		if ( 'gnn-arch-process' === $class ) {
+		if ( 'gnn-monograph-process' === $class ) {
 			$settings['grid_columns_grid_tablet'] = array(
 				'unit' => 'fr',
 				'size' => 2,
@@ -178,7 +178,7 @@ function gnn_starter_elementor_elements( $blocks ) {
 			$element['elType']   = 'container';
 			$element['elements'] = $children;
 			$classes             = explode( ' ', $attrs['className'] ?? '' );
-			if ( count( $children ) > 1 && array_intersect( array( 'gnn-arch-statement', 'gnn-arch-service' ), $classes ) && class_exists( '\Elementor\Group_Control_Grid_Container' ) ) {
+			if ( count( $children ) > 1 && array_intersect( array( 'gnn-monograph-statement', 'gnn-monograph-service' ), $classes ) && class_exists( '\Elementor\Group_Control_Grid_Container' ) ) {
 				$copy                = array(
 					'id'       => substr( md5( wp_generate_uuid4() ), 0, 7 ),
 					'elType'   => 'container',
@@ -337,9 +337,9 @@ function gnn_install_profile_pages( $profile, $editor, $data = array(), $group =
 	$native = 'elementor' === $editor && gnn_st_has( $profile );
 	if ( $native ) {
 		$pages = gnn_st_pages( $profile );
-	} elseif ( 'architecture' === $profile ) {
+	} elseif ( 'monograph' === $profile ) {
 		$pages = array(
-			'home'      => __( 'Architecture Home', 'gnn' ),
+			'home'      => __( 'Monograph Home', 'gnn' ),
 			'studio'    => __( 'Studio', 'gnn' ),
 			'services'  => __( 'Services', 'gnn' ),
 			'portfolio' => __( 'Portfolio / 2 Columns', 'gnn' ),
@@ -391,9 +391,9 @@ function gnn_install_profile_pages( $profile, $editor, $data = array(), $group =
 		update_post_meta( $id, '_gnn_starter_pending', '1' );
 		update_post_meta( $id, '_gnn_starter_editor', $editor );
 		update_post_meta( $id, '_gnn_starter_root', $ids['home'] );
-		update_post_meta( $id, '_wp_page_template', 'page-templates/tpl-' . ( 'architecture' === $profile ? 'architecture' : 'starter' ) . '.php' );
-		if ( 'architecture' === $profile ) {
-			update_post_meta( $id, '_gnn_architecture_root', $ids['home'] );
+		update_post_meta( $id, '_wp_page_template', 'page-templates/tpl-' . ( 'monograph' === $profile ? 'monograph' : 'starter' ) . '.php' );
+		if ( 'monograph' === $profile ) {
+			update_post_meta( $id, '_gnn_monograph_root', $ids['home'] );
 		}
 	}
 	$links_changed = get_post_meta( $ids['home'], '_gnn_starter_pages', true ) !== $ids;
@@ -410,9 +410,9 @@ function gnn_install_profile_pages( $profile, $editor, $data = array(), $group =
 			if ( $native ) {
 				$elements = gnn_st_page( $profile, $key, $ids, $data, $group );
 			} else {
-				$content = 'architecture' === $profile ? gnn_architecture_page_content( $key, $ids ) : gnn_profile_page_content( $profile, $key, $ids );
-				if ( 'architecture' === $profile ) {
-					$content = gnn_starter_live_architecture( $content, 'home' === $key );
+				$content = 'monograph' === $profile ? gnn_monograph_page_content( $key, $ids ) : gnn_profile_page_content( $profile, $key, $ids );
+				if ( 'monograph' === $profile ) {
+					$content = gnn_starter_live_monograph( $content, 'home' === $key );
 				}
 			}
 			if ( 'elementor' === $editor ) {
@@ -438,8 +438,8 @@ function gnn_install_profile_pages( $profile, $editor, $data = array(), $group =
 		delete_post_meta( $id, '_gnn_starter_pending' );
 	}
 	update_post_meta( $ids['home'], '_gnn_starter_pages', $ids );
-	if ( 'architecture' === $profile ) {
-		update_post_meta( $ids['home'], '_gnn_architecture_pages', $ids );
+	if ( 'monograph' === $profile ) {
+		update_post_meta( $ids['home'], '_gnn_monograph_pages', $ids );
 	}
 	if ( $root_safe || ( $root_new && get_post_meta( $ids['home'], '_gnn_starter_baseline', true ) ) ) {
 		update_post_meta( $ids['home'], '_gnn_starter_baseline', gnn_starter_fingerprint( $ids['home'] ) );
@@ -449,13 +449,13 @@ function gnn_install_profile_pages( $profile, $editor, $data = array(), $group =
 // phpcs:enable WordPress.DB.SlowDBQuery
 
 /**
- * Replace only generated Architecture showcase sections with live query widgets.
+ * Replace only generated Monograph showcase sections with live query widgets.
  * Existing saved pages are never transformed.
  *
  * @param string $content Newly generated content.
  * @param bool   $home Selected-work limit.
  */
-function gnn_starter_live_architecture( $content, $home = false ) {
+function gnn_starter_live_monograph( $content, $home = false ) {
 	if ( ! function_exists( 'gnn_module_block' ) || ! post_type_exists( 'gnn_project' ) ) {
 		return $content;
 	}
@@ -463,10 +463,10 @@ function gnn_starter_live_architecture( $content, $home = false ) {
 		$result = array();
 		foreach ( $blocks as $block ) {
 			$class = $block['attrs']['className'] ?? '';
-			if ( 'gnn-arch-filters' === $class ) {
+			if ( 'gnn-monograph-filters' === $class ) {
 				continue;
 			}
-			if ( 'gnn-arch-projects' === $class || 'core/gallery' === $block['blockName'] ) {
+			if ( 'gnn-monograph-projects' === $class || 'core/gallery' === $block['blockName'] ) {
 				$module = 'core/gallery' === $block['blockName'] ? 'gallery' : 'portfolio';
 				$block  = parse_blocks(
 					gnn_module_block(

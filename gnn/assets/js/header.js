@@ -394,7 +394,7 @@
 		var masthead = shell.querySelector('#masthead');
 		var hero = shell.nextElementSibling;
 		var heroSelector = '.gnn-hero, .gnn-revslider, .gnn-header-overlay-target';
-		var floatingHeroSelector = '.gnn-dz-hero, .gnn-gnnonepage-hero';
+		var floatingHeroSelector = '.gnn-dz-hero, .gnn-launch-hero';
 		var wrappers = 'main, .gnn-page, article.page, .entry-content, .elementor, .wp-site-blocks';
 		while (hero && hero.matches(wrappers) && !hero.matches(heroSelector)) {
 			hero = Array.from(hero.children).find(function (child) {

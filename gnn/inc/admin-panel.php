@@ -191,10 +191,8 @@ function gnn_options_sanitize( $input ) {
 		}
 	}
 
-	// For a retired design, the form already displays None. Preserve the stored selection.
-	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Settings API checks the form nonce.
-	if ( 'design' === ( $_POST['gnn_form_scope'] ?? '' ) && 'general' === ( $scoped['site_segment'] ?? null ) && gnn_is_legacy_site_design( $saved['site_segment'] ?? null ) ) {
-		unset( $scoped['site_segment'] );
+	if ( ! isset( $scoped['site_segment'] ) && array_key_exists( 'site_segment', $saved ) ) {
+		$scoped['site_segment'] = gnn_starter_profile_key( $saved['site_segment'] ) ?: 'general';
 	}
 	$out = gnn_sanitize_platform_options( $out, $scoped );
 	if ( isset( $input['header_layout'] ) && in_array( $input['header_layout'], array( 'standard', 'centered' ), true ) && ( $saved['header_layout'] ?? 'standard' ) !== $input['header_layout'] ) {
@@ -559,10 +557,7 @@ function gnn_field_textarea( $key, $label, $value, $rows = 5, $hint = '' ) {
  * @param string   $hint    Optional description.
  */
 function gnn_field_select( $key, $label, $options, $hint = '' ) {
-	$current = (string) gnn_option( $key );
-	if ( 'site_segment' === $key ) {
-		$current = gnn_starter_profile_key( $current ) ?: 'general';
-	}
+	$current = 'site_segment' === $key ? ( gnn_site_profile() ?: 'general' ) : (string) gnn_option( $key );
 
 	$card_presets = array(
 		'header_layout'           => array(

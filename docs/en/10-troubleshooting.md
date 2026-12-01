@@ -53,7 +53,7 @@ Under **GNN → Theme settings → Ready-made sites → Ready-made site**, the *
 ## 6. Front-Page GNN Slider Does Not Appear
 
 1. Under **Settings → Reading**, verify that *Your homepage displays* is set to **A static page**.
-2. Check the front page's template: Elementor pages and **Architecture Showcase** / **Design Profile Showcase** templates control their hero inside page content. Inside Elementor, use the **GNN Slider** widget instead.
+2. Check the front page's template: Elementor pages and **Monograph Showcase** / **Design Profile Showcase** templates control their hero inside page content. Inside Elementor, use the **GNN Slider** widget instead.
 3. Under **GNN → Theme settings → General → Hero slider**, confirm **Hero layout** is not **No theme slider** and **Slider group** matches your slides (or *All slides*).
 4. Under **GNN → Slider** (requires the **GNN Content** plugin), make sure each slide is **Published** and has a non-empty **Title**.
 

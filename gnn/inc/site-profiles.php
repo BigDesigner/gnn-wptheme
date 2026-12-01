@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /** Normalised ready-made site key, or '' for a site without one. */
 function gnn_site_profile() {
-	return gnn_starter_profile_key( (string) gnn_option( 'site_segment' ) );
+	return gnn_starter_profile_key( gnn_option( 'site_segment' ) );
 }
 
 /**
@@ -46,10 +46,6 @@ function gnn_site_profile_assets() {
 	$uri = get_template_directory_uri() . '/assets/css/profiles/';
 	wp_enqueue_style( 'gnn-profile-common', $uri . 'common.css', array( 'gnn-design-system' ), GNN_VERSION );
 	foreach ( array_unique( $profiles ) as $key ) {
-		if ( 'architecture' === $key ) {
-			wp_enqueue_style( 'gnn-profile-' . $key, $uri . $key . '.css', array( 'gnn-profile-common' ), GNN_VERSION );
-			continue;
-		}
 		$demo = function_exists( 'gnn_demo_get' ) ? gnn_demo_get( (string) $key ) : null;
 		if ( ! $demo ) {
 			continue;
@@ -68,22 +64,22 @@ function gnn_site_profile_assets() {
 add_action( 'wp_enqueue_scripts', 'gnn_site_profile_assets', 17 );
 
 /**
- * Resolve retired bundled image URLs in saved Elementor documents at render time.
- * A completed old demo may still have its copy in the Media Library.
+ * Resolve missing bundled image URLs in saved Elementor documents at render time.
+ * An installed demo may still have its copy in the Media Library.
  *
  * @param string                  $html   Rendered widget markup.
  * @param Elementor\Widget_Base $widget Elementor widget.
  * @return string
  */
-function gnn_legacy_starter_image( $html, $widget ) {
+function gnn_missing_starter_image( $html, $widget ) {
 	if ( 'image' !== $widget->get_name() ) {
 		return $html;
 	}
 	$image  = $widget->get_settings_for_display( 'image' );
 	$url    = $image['url'] ?? '';
 	$prefix = get_template_directory_uri() . '/assets/images/demo/';
-	if ( ! is_string( $url ) || 0 !== strpos( $url, $prefix ) || ! preg_match( '~^([a-z]+)/([a-z0-9-]+)\.jpg$~D', substr( $url, strlen( $prefix ) ), $asset )
-		|| ! gnn_is_legacy_site_design( $asset[1] ) || is_readable( get_template_directory() . '/assets/images/demo/' . $asset[0] ) ) {
+	if ( ! is_string( $url ) || 0 !== strpos( $url, $prefix ) || ! preg_match( '~^([a-z0-9_-]+)/([a-z0-9_-]+)\.(?:jpg|webp|png)$~D', substr( $url, strlen( $prefix ) ), $asset )
+		|| is_readable( get_template_directory() . '/assets/images/demo/' . $asset[0] ) ) {
 		return $html;
 	}
 	static $resolved = array();
@@ -94,9 +90,12 @@ function gnn_legacy_starter_image( $html, $widget ) {
 				'post_status'    => 'inherit',
 				'posts_per_page' => 1,
 				'fields'         => 'ids',
-				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key,WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Bounded lookup for a retired asset, cached for the request.
+				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key,WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Bounded lookup for a missing asset, cached for the request.
 				'meta_key'       => '_gnn_demo',
-				'meta_value'     => $asset[1] . ':image-' . $asset[2],
+				'meta_value'     => 0 === strpos( $asset[2], 'image-' )
+					? array( $asset[1] . ':image-' . $asset[2], $asset[1] . ':' . $asset[2] )
+					: array( $asset[1] . ':image-' . $asset[2] ),
+				'meta_compare'   => 'IN',
 			)
 		);
 		$attachment = $ids ? wp_get_attachment_url( $ids[0] ) : false;
@@ -104,4 +103,4 @@ function gnn_legacy_starter_image( $html, $widget ) {
 	}
 	return str_replace( esc_url( $url ), esc_url( $resolved[ $url ] ), $html );
 }
-add_filter( 'elementor/widget/render_content', 'gnn_legacy_starter_image', 10, 2 );
+add_filter( 'elementor/widget/render_content', 'gnn_missing_starter_image', 10, 2 );

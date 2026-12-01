@@ -1,7 +1,7 @@
 <?php
 /**
- * GNNarchitecture: editorial Elementor Free page set with a monograph design language.
- * Sections are native containers and widgets; sample photographs are the bundled architecture set.
+ * GNN Monograph: editorial Elementor Free page set with a monograph design language.
+ * Sections are native containers and widgets; sample photographs are the bundled Monograph set.
  *
  * @package GNN
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Page keys and titles for new installs. Existing page records keep their own titles. */
-function gnn_st_pages_architecture() {
+function gnn_st_pages_monograph() {
 	return array(
 		'home'      => __( 'Home', 'gnn' ),
 		'studio'    => __( 'Studio', 'gnn' ),
@@ -28,7 +28,7 @@ function gnn_st_pages_architecture() {
  * @param array|null $set Data to store, or null to read.
  * @return array
  */
-function gnn_st_arch_ctx( $set = null ) {
+function gnn_st_monograph_ctx( $set = null ) {
 	static $ctx = array();
 	if ( null !== $set ) {
 		$ctx = $set;
@@ -43,8 +43,8 @@ function gnn_st_arch_ctx( $set = null ) {
  * @param string $alt Alternative text.
  * @param string $class Extra CSS classes.
  */
-function gnn_st_arch_img( $number, $alt, $class = '' ) {
-	return gnn_st_img( 'architecture', 'image-' . sprintf( '%02d', $number ), $alt, $class );
+function gnn_st_monograph_img( $number, $alt, $class = '' ) {
+	return gnn_st_img( 'monograph', 'image-' . sprintf( '%02d', $number ), $alt, $class );
 }
 
 /**
@@ -54,8 +54,8 @@ function gnn_st_arch_img( $number, $alt, $class = '' ) {
  * @param string $title Heading text.
  * @param string $lead Introductory text.
  */
-function gnn_st_arch_head( $label, $title, $lead ) {
-	return gnn_st_band( 'gnn-ar', 'pagehead', array( gnn_st_p( $label, 'gnn-eyebrow' ), gnn_st_h( $title, 1 ), gnn_st_p( $lead, 'gnn-lead' ) ) );
+function gnn_st_monograph_head( $label, $title, $lead ) {
+	return gnn_st_band( 'gnn-monograph-elementor', 'pagehead', array( gnn_st_p( $label, 'gnn-eyebrow' ), gnn_st_h( $title, 1 ), gnn_st_p( $lead, 'gnn-lead' ) ) );
 }
 
 /**
@@ -63,8 +63,8 @@ function gnn_st_arch_head( $label, $title, $lead ) {
  *
  * @param array $ids Installed page IDs.
  */
-function gnn_st_arch_cta( $ids ) {
-	return gnn_st_band( 'gnn-ar', 'cta', array( gnn_st_h( __( 'Let’s talk about your site.', 'gnn' ), 2 ), gnn_st_p( __( 'Every project begins with a conversation.', 'gnn' ), 'gnn-lead' ), gnn_st_b( __( 'Start a project', 'gnn' ), gnn_st_link( $ids, 'contact' ), 'gnn-btn-main' ) ) );
+function gnn_st_monograph_cta( $ids ) {
+	return gnn_st_band( 'gnn-monograph-elementor', 'cta', array( gnn_st_h( __( 'Let’s talk about your site.', 'gnn' ), 2 ), gnn_st_p( __( 'Every project begins with a conversation.', 'gnn' ), 'gnn-lead' ), gnn_st_b( __( 'Start a project', 'gnn' ), gnn_st_link( $ids, 'contact' ), 'gnn-btn-main' ) ) );
 }
 
 /**
@@ -72,22 +72,22 @@ function gnn_st_arch_cta( $ids ) {
  *
  * @param array $items Section items.
  */
-function gnn_st_arch_rows( $items ) {
+function gnn_st_monograph_rows( $items ) {
 	$rows = array();
 	foreach ( $items as $index => $item ) {
-		$rows[] = gnn_st_c( 'gnn-ar-row', array( gnn_st_p( sprintf( '%02d', $index + 1 ), 'gnn-num' ), gnn_st_h( $item[0], 3 ), gnn_st_p( $item[1] ) ), true );
+		$rows[] = gnn_st_c( 'gnn-monograph-elementor-row', array( gnn_st_p( sprintf( '%02d', $index + 1 ), 'gnn-num' ), gnn_st_h( $item[0], 3 ), gnn_st_p( $item[1] ) ), true );
 	}
-	return gnn_st_c( 'gnn-ar-rows', $rows, true );
+	return gnn_st_c( 'gnn-monograph-elementor-rows', $rows, true );
 }
 
 /** Three most recent journal entries, or neutral placeholders before any exist. */
-function gnn_st_arch_journal() {
-	$ctx   = gnn_st_arch_ctx();
+function gnn_st_monograph_journal() {
+	$ctx   = gnn_st_monograph_ctx();
 	$cards = array();
 	foreach ( array_slice( (array) ( $ctx['posts'] ?? array() ), 0, 3 ) as $post_id ) {
 		$image   = get_the_post_thumbnail_url( $post_id, 'large' );
 		$cards[] = gnn_st_c(
-			'gnn-ar-story',
+			'gnn-monograph-elementor-story',
 			array(
 				$image ? gnn_st_w(
 					'image',
@@ -110,20 +110,20 @@ function gnn_st_arch_journal() {
 	}
 	if ( ! $cards ) {
 		foreach ( array( 25, 26, 28 ) as $number ) {
-			$cards[] = gnn_st_c( 'gnn-ar-story', array( gnn_st_arch_img( $number, __( 'Architecture studio: drawings, materials and places', 'gnn' ) ), gnn_st_h( __( 'Add your first story', 'gnn' ), 3 ), gnn_st_p( __( 'Publish articles from Posts.', 'gnn' ) ) ), true );
+			$cards[] = gnn_st_c( 'gnn-monograph-elementor-story', array( gnn_st_monograph_img( $number, __( 'Architecture studio: drawings, materials and places', 'gnn' ) ), gnn_st_h( __( 'Add your first story', 'gnn' ), 3 ), gnn_st_p( __( 'Publish articles from Posts.', 'gnn' ) ) ), true );
 		}
 	}
-	return gnn_st_c( 'gnn-ar-stories', $cards, true );
+	return gnn_st_c( 'gnn-monograph-elementor-stories', $cards, true );
 }
 
 /**
- * Build the architecture home page.
+ * Build the Monograph home page.
  *
  * @param array $ids Installed page IDs.
  */
-function gnn_st_architecture_home( $ids ) {
-	$s     = 'gnn-ar';
-	$ctx   = gnn_st_arch_ctx();
+function gnn_st_monograph_home( $ids ) {
+	$s     = 'gnn-monograph-elementor';
+	$ctx   = gnn_st_monograph_ctx();
 	$group = (int) ( $ctx['group'] ?? 0 );
 	$hero  = $group
 		? gnn_st_mod(
@@ -132,9 +132,9 @@ function gnn_st_architecture_home( $ids ) {
 				'category' => $group,
 				'limit'    => 3,
 			),
-			'gnn-ar-slider'
+			'gnn-monograph-elementor-slider'
 		)
-		: gnn_st_c( 'gnn-ar-slider gnn-ar-static', array( gnn_st_arch_img( 18, __( 'Residential building with planted terraces', 'gnn' ) ), gnn_st_c( 'gnn-ar-static-copy', array( gnn_st_p( __( 'Architecture / Selected projects', 'gnn' ), 'gnn-eyebrow' ), gnn_st_h( __( 'Space. Light. Life.', 'gnn' ), 1 ) ), true ) ) );
+		: gnn_st_c( 'gnn-monograph-elementor-slider gnn-monograph-elementor-static', array( gnn_st_monograph_img( 18, __( 'Residential building with planted terraces', 'gnn' ) ), gnn_st_c( 'gnn-monograph-elementor-static-copy', array( gnn_st_p( __( 'Architecture / Selected projects', 'gnn' ), 'gnn-eyebrow' ), gnn_st_h( __( 'Space. Light. Life.', 'gnn' ), 1 ) ), true ) ) );
 	return array(
 		$hero,
 		gnn_st_band(
@@ -143,7 +143,7 @@ function gnn_st_architecture_home( $ids ) {
 			array(
 				gnn_st_p( '01 / ' . __( 'Studio', 'gnn' ), 'gnn-eyebrow' ),
 				gnn_st_c(
-					'gnn-ar-statement',
+					'gnn-monograph-elementor-statement',
 					array(
 						gnn_st_h( __( 'We design places that feel natural to live in.', 'gnn' ), 2 ),
 						gnn_st_p( __( 'Architecture, interiors and landscape, shaped by light, material and the way people use space.', 'gnn' ), 'gnn-lead' ),
@@ -190,13 +190,13 @@ function gnn_st_architecture_home( $ids ) {
 				gnn_st_c(
 					'gnn-split',
 					array(
-						gnn_st_c( 'gnn-visual', array( gnn_st_arch_img( 24, __( 'Studio drawings and material samples', 'gnn' ) ) ), true ),
+						gnn_st_c( 'gnn-visual', array( gnn_st_monograph_img( 24, __( 'Studio drawings and material samples', 'gnn' ) ) ), true ),
 						gnn_st_c(
 							'gnn-copy',
 							array(
 								gnn_st_p( '04 / ' . __( 'Approach', 'gnn' ), 'gnn-eyebrow' ),
 								gnn_st_h( __( 'From the first sketch to the final detail.', 'gnn' ), 2 ),
-								gnn_st_arch_rows(
+								gnn_st_monograph_rows(
 									array(
 										array( __( 'Listen', 'gnn' ), __( 'Understand the brief and the site.', 'gnn' ) ),
 										array( __( 'Test', 'gnn' ), __( 'Explore options with drawings and models.', 'gnn' ) ),
@@ -212,27 +212,27 @@ function gnn_st_architecture_home( $ids ) {
 				),
 			)
 		),
-		gnn_st_band( $s, 'journal', array( gnn_st_c( 'gnn-headrow', array( gnn_st_c( 'gnn-head', array( gnn_st_p( '05 / ' . __( 'Journal', 'gnn' ), 'gnn-eyebrow' ), gnn_st_h( __( 'From the studio', 'gnn' ), 2 ) ), true ) ), true ), gnn_st_arch_journal() ) ),
-		gnn_st_arch_cta( $ids ),
+		gnn_st_band( $s, 'journal', array( gnn_st_c( 'gnn-headrow', array( gnn_st_c( 'gnn-head', array( gnn_st_p( '05 / ' . __( 'Journal', 'gnn' ), 'gnn-eyebrow' ), gnn_st_h( __( 'From the studio', 'gnn' ), 2 ) ), true ) ), true ), gnn_st_monograph_journal() ) ),
+		gnn_st_monograph_cta( $ids ),
 	);
 }
 
 /**
- * Build the architecture studio page.
+ * Build the Monograph studio page.
  *
  * @param array $ids Installed page IDs.
  */
-function gnn_st_architecture_studio( $ids ) {
+function gnn_st_monograph_studio( $ids ) {
 	return array(
-		gnn_st_arch_head( __( 'Studio', 'gnn' ), __( 'Curiosity. Clarity. Care.', 'gnn' ), __( 'A collaborative studio interested in how places can support everyday life.', 'gnn' ) ),
+		gnn_st_monograph_head( __( 'Studio', 'gnn' ), __( 'Curiosity. Clarity. Care.', 'gnn' ), __( 'A collaborative studio interested in how places can support everyday life.', 'gnn' ) ),
 		gnn_st_band(
-			'gnn-ar',
+			'gnn-monograph-elementor',
 			'about',
 			array(
 				gnn_st_c(
 					'gnn-split',
 					array(
-						gnn_st_c( 'gnn-visual', array( gnn_st_arch_img( 24, __( 'Studio drawings and material samples', 'gnn' ) ) ), true ),
+						gnn_st_c( 'gnn-visual', array( gnn_st_monograph_img( 24, __( 'Studio drawings and material samples', 'gnn' ) ) ), true ),
 						gnn_st_c( 'gnn-copy', array( gnn_st_h( __( 'A shared design process.', 'gnn' ), 2 ), gnn_st_p( __( 'Architects, interior designers and project coordinators work together from the first conversation. Each project grows through close dialogue with its users and a careful reading of its surroundings.', 'gnn' ) ) ), true ),
 					),
 					true
@@ -240,7 +240,7 @@ function gnn_st_architecture_studio( $ids ) {
 			)
 		),
 		gnn_st_band(
-			'gnn-ar',
+			'gnn-monograph-elementor',
 			'disciplines',
 			array(
 				gnn_st_p( __( 'How we work', 'gnn' ), 'gnn-eyebrow' ),
@@ -254,23 +254,23 @@ function gnn_st_architecture_studio( $ids ) {
 				),
 			)
 		),
-		gnn_st_arch_cta( $ids ),
+		gnn_st_monograph_cta( $ids ),
 	);
 }
 
 /**
- * Build the architecture services page.
+ * Build the Monograph services page.
  *
  * @param array $ids Installed page IDs.
  */
-function gnn_st_architecture_services( $ids ) {
+function gnn_st_monograph_services( $ids ) {
 	return array(
-		gnn_st_arch_head( __( 'Services', 'gnn' ), __( 'Support from idea to handover.', 'gnn' ), __( 'Choose a single service or work with the studio from the first sketch to the keys.', 'gnn' ) ),
+		gnn_st_monograph_head( __( 'Services', 'gnn' ), __( 'Support from idea to handover.', 'gnn' ), __( 'Choose a single service or work with the studio from the first sketch to the keys.', 'gnn' ) ),
 		gnn_st_band(
-			'gnn-ar',
+			'gnn-monograph-elementor',
 			'services',
 			array(
-				gnn_st_arch_rows(
+				gnn_st_monograph_rows(
 					array(
 						array( __( 'Architecture', 'gnn' ), __( 'From the first sketch to the finished building.', 'gnn' ) ),
 						array( __( 'Interiors', 'gnn' ), __( 'Rooms planned around daily use, light and materials.', 'gnn' ) ),
@@ -280,20 +280,20 @@ function gnn_st_architecture_services( $ids ) {
 				),
 			)
 		),
-		gnn_st_arch_cta( $ids ),
+		gnn_st_monograph_cta( $ids ),
 	);
 }
 
 /**
- * Build the architecture portfolio page.
+ * Build the Monograph portfolio page.
  *
  * @param array $ids Installed page IDs.
  */
-function gnn_st_architecture_portfolio( $ids ) {
+function gnn_st_monograph_portfolio( $ids ) {
 	return array(
-		gnn_st_arch_head( __( 'Projects', 'gnn' ), __( 'A collection of places.', 'gnn' ), __( 'Residential architecture, interiors and shared spaces. Explore the projects by category.', 'gnn' ) ),
+		gnn_st_monograph_head( __( 'Projects', 'gnn' ), __( 'A collection of places.', 'gnn' ), __( 'Residential architecture, interiors and shared spaces. Explore the projects by category.', 'gnn' ) ),
 		gnn_st_band(
-			'gnn-ar',
+			'gnn-monograph-elementor',
 			'work',
 			array(
 				gnn_st_mod(
@@ -306,17 +306,17 @@ function gnn_st_architecture_portfolio( $ids ) {
 				),
 			)
 		),
-		gnn_st_arch_cta( $ids ),
+		gnn_st_monograph_cta( $ids ),
 	);
 }
 
 /**
- * Build the architecture gallery page.
+ * Build the Monograph gallery page.
  *
  * @param array $ids Installed page IDs.
  */
-function gnn_st_architecture_gallery( $ids ) {
-	$ctx      = gnn_st_arch_ctx();
+function gnn_st_monograph_gallery( $ids ) {
+	$ctx      = gnn_st_monograph_ctx();
 	$settings = array(
 		'columns' => 3,
 		'limit'   => 30,
@@ -326,29 +326,29 @@ function gnn_st_architecture_gallery( $ids ) {
 		$settings['record'] = (int) $ctx['albums'][0];
 	}
 	return array(
-		gnn_st_arch_head( __( 'Gallery', 'gnn' ), __( 'In the details.', 'gnn' ), __( 'Materials, rooms and landscape from our projects and studio.', 'gnn' ) ),
-		gnn_st_band( 'gnn-ar', 'gallery', array( gnn_st_mod( 'gallery', $settings ) ) ),
-		gnn_st_arch_cta( $ids ),
+		gnn_st_monograph_head( __( 'Gallery', 'gnn' ), __( 'In the details.', 'gnn' ), __( 'Materials, rooms and landscape from our projects and studio.', 'gnn' ) ),
+		gnn_st_band( 'gnn-monograph-elementor', 'gallery', array( gnn_st_mod( 'gallery', $settings ) ) ),
+		gnn_st_monograph_cta( $ids ),
 	);
 }
 
 /**
- * Build the architecture contact page.
+ * Build the Monograph contact page.
  *
  * @param array $ids Installed page IDs.
  */
-function gnn_st_architecture_contact( $ids ) {
+function gnn_st_monograph_contact( $ids ) {
 	return array(
-		gnn_st_arch_head( __( 'Contact', 'gnn' ), __( 'Let’s talk about your project.', 'gnn' ), __( 'Every project begins with a conversation.', 'gnn' ) ),
+		gnn_st_monograph_head( __( 'Contact', 'gnn' ), __( 'Let’s talk about your project.', 'gnn' ), __( 'Every project begins with a conversation.', 'gnn' ) ),
 		gnn_st_band(
-			'gnn-ar',
+			'gnn-monograph-elementor',
 			'contact',
 			array(
 				gnn_st_c(
 					'gnn-split',
 					array(
 						gnn_st_c( 'gnn-copy', array( gnn_st_h( __( 'Project enquiries', 'gnn' ), 2 ), gnn_st_p( __( 'Tell us about the place, the people who will use it and what you would like to create.', 'gnn' ) ), gnn_st_contact() ), true ),
-						gnn_st_c( 'gnn-visual', array( gnn_st_arch_img( 23, __( 'Architecture studio: drawings, materials and places', 'gnn' ) ) ), true ),
+						gnn_st_c( 'gnn-visual', array( gnn_st_monograph_img( 23, __( 'Architecture studio: drawings, materials and places', 'gnn' ) ) ), true ),
 					),
 					true
 				),
@@ -366,16 +366,23 @@ function gnn_st_architecture_contact( $ids ) {
  * @param int    $group Slide group ID.
  * @return array
  */
-function gnn_st_architecture_page( $key, $pages, $data, $group ) {
-	$previous = gnn_st_arch_ctx();
-	gnn_st_arch_ctx(
+function gnn_st_monograph_page( $key, $pages, $data, $group ) {
+	$previous = gnn_st_monograph_ctx();
+	gnn_st_monograph_ctx(
 		array(
 			'posts'  => $data['posts'] ?? array(),
 			'albums' => $data['albums'] ?? array(),
 			'group'  => $group,
 		)
 	);
-	$elements = gnn_st_page( 'architecture', $key, $pages );
-	gnn_st_arch_ctx( $previous );
-	return $elements;
+	$builder = 'gnn_st_monograph_' . $key;
+	if ( ! isset( gnn_st_pages_monograph()[ $key ] ) || ! is_callable( $builder ) ) {
+		gnn_st_monograph_ctx( $previous );
+		return array();
+	}
+	try {
+		return $builder( $pages );
+	} finally {
+		gnn_st_monograph_ctx( $previous );
+	}
 }

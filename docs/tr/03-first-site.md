@@ -34,11 +34,11 @@ Yerleşik beş Elementor Free tasarımından birini kurmak için **Hazır site**
 
 | Tasarım | Kullanım alanı | Kurulan sayfalar ve örnek içerikler |
 |---|---|---|
-| **GNNdefault** | Şirketler ve stüdyolar | *Ana Sayfa*, *Hakkımızda*, *Hizmetler*, *İşler*, *Haberler*, *İletişim*, 3 portföy projesi, 3 blog yazısı |
-| **GNNpro** | Danışmanlık firmaları, profesyonel hizmetler ve büyüyen şirketler | *Ana Sayfa*, *Hakkımızda*, *Hizmetler*, *Vaka çalışmaları*, *Kariyer*, *İçgörüler*, *İletişim*, 4 portföy projesi, 3 blog yazısı |
-| **GNNagency** | Yaratıcı stüdyolar, ajanslar ve serbest çalışanlar | *Ana Sayfa*, *İşler*, *Hizmetler*, *Stüdyo*, *Günlük*, *İletişim*, 6 portföy projesi, 3 blog yazısı |
-| **GNNonepage** | Ürünler, lansmanlar ve kişisel markalar | Çapa bağlantılı bölümlerden oluşan tek *Ana Sayfa* (*Genel Bakış*, *Özellikler*, *Galeri*, *Hikaye*, *Fiyatlandırma*, *SSS*, *İletişim*) |
-| **GNNarchitecture** | Mimarlık ofisleri, iç mekân stüdyoları ve yapı ekipleri | *Ana Sayfa*, *Stüdyo*, *Hizmetler*, *Projeler*, *Galeri*, *İletişim*, blog sayfası, galerili 3 proje, 1 albüm, 3 slayt, 3 blog yazısı, ortak alt bölüm |
+| **GNN Core** | Şirketler ve stüdyolar | *Ana Sayfa*, *Hakkımızda*, *Hizmetler*, *İşler*, *Haberler*, *İletişim*, 3 portföy projesi, 3 blog yazısı |
+| **GNN Advisory** | Danışmanlık firmaları, profesyonel hizmetler ve büyüyen şirketler | *Ana Sayfa*, *Hakkımızda*, *Hizmetler*, *Vaka çalışmaları*, *Kariyer*, *İçgörüler*, *İletişim*, 4 portföy projesi, 3 blog yazısı |
+| **GNN Studio** | Yaratıcı stüdyolar, ajanslar ve serbest çalışanlar | *Ana Sayfa*, *İşler*, *Hizmetler*, *Stüdyo*, *Günlük*, *İletişim*, 6 portföy projesi, 3 blog yazısı |
+| **GNN Launch** | Ürünler, lansmanlar ve kişisel markalar | Çapa bağlantılı bölümlerden oluşan tek *Ana Sayfa* (*Genel Bakış*, *Özellikler*, *Galeri*, *Hikaye*, *Fiyatlandırma*, *SSS*, *İletişim*) |
+| **GNN Monograph** | Mimarlık ofisleri, iç mekân stüdyoları ve yapı ekipleri | *Ana Sayfa*, *Stüdyo*, *Hizmetler*, *Projeler*, *Galeri*, *İletişim*, blog sayfası, galerili 3 proje, 1 albüm, 3 slayt, 3 blog yazısı, ortak alt bölüm |
 
 Hazır sitelerle gelen portföy projeleri, galeri albümleri, slaytlar ve ortak bloklar için **GNN Content** eklentisinin etkin olması gerekir.
 

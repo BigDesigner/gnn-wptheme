@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GNN_VERSION', '2.16.1' );
+define( 'GNN_VERSION', '2.17.0' );
 
 /**
  * Theme setup.
@@ -169,7 +169,7 @@ function gnn_front_hero_renders() {
 	if ( ! is_front_page() || 'page' !== get_option( 'show_on_front' ) ) {
 		return false;
 	}
-	if ( is_page_template( 'page-templates/tpl-architecture.php' ) || is_page_template( 'page-templates/tpl-starter.php' ) ) {
+	if ( is_page_template( 'page-templates/tpl-monograph.php' ) || is_page_template( 'page-templates/tpl-starter.php' ) ) {
 		return false;
 	}
 	if ( function_exists( 'gnn_revslider_active' ) && gnn_revslider_active() ) {
@@ -369,9 +369,9 @@ if ( is_array( $gnn_demo_files ) ) {
 	}
 }
 require get_template_directory() . '/inc/sections/registry.php';
-require get_template_directory() . '/inc/templates/architecture.php';
+require get_template_directory() . '/inc/templates/monograph.php';
 require get_template_directory() . '/inc/starters.php';
-require get_template_directory() . '/inc/architecture.php';
+require get_template_directory() . '/inc/monograph.php';
 require get_template_directory() . '/inc/starter-layouts.php';
 require get_template_directory() . '/inc/site-profiles.php';
 add_action( 'wp_enqueue_scripts', 'gnn_demo_site_styles', 18 );

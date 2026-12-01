@@ -1,0 +1,714 @@
+/* =====================================================================
+   GNN Core: calm, warm, refined all-purpose business website
+   ===================================================================== */
+
+/* ---------- Design tokens & vertical rhythm ---------- */
+.gnn-site-core,
+.elementor .e-con.gnn-st.gnn-core {
+	--core-space-xs: 12px;
+	--core-space-sm: 20px;
+	--core-space-md: clamp(28px, 3.5vw, 48px);
+	--core-space-lg: clamp(56px, 7vw, 104px);
+	--core-space-xl: clamp(72px, 9vw, 128px);
+	--core-radius: 14px;
+	--core-radius-lg: 16px;
+	--core-shadow-hover: 0 18px 42px -20px rgba(29, 28, 25, .16);
+	--core-cta-bg: #232720;
+	--core-cta-fg: #f7f4ef;
+	--core-cta-muted: #d5cfc4;
+	--core-cta-btn-bg: #f7f4ef;
+	--core-cta-btn-fg: #1d1c19;
+	--core-cta-btn-hover: #e7e1d6;
+	--core-ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+[data-theme="dark"] .gnn-site-core,
+[data-theme="dark"] .elementor .e-con.gnn-st.gnn-core {
+	--core-shadow-hover: 0 22px 48px -20px rgba(0, 0, 0, .5);
+}
+
+/* ---------- Site-wide header & footer polish ---------- */
+.gnn-site-core .site-title {
+	font-family: var(--font-heading);
+	font-weight: 600;
+	letter-spacing: -.02em;
+}
+
+.gnn-site-core [data-gnn-header] .main-navigation > ul.menu {
+	font-weight: 500;
+}
+
+.gnn-site-core [data-gnn-header] .main-navigation ul.menu > li > a {
+	position: relative;
+}
+
+.gnn-site-core [data-gnn-header] .main-navigation ul.menu > li > a::after {
+	content: '';
+	position: absolute;
+	inset-inline: 0;
+	bottom: 0;
+	height: 1.5px;
+	background: var(--gnn-header-row-accent, var(--gnn-header-accent-text));
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform .25s var(--core-ease);
+}
+
+.gnn-site-core [data-gnn-header] .main-navigation ul.menu > li:hover > a::after,
+.gnn-site-core [data-gnn-header] .main-navigation ul.menu > li.current-menu-item > a::after {
+	transform: scaleX(1);
+}
+
+.gnn-site-core .gnn-header-controls[data-gnn-header] .header-cta {
+	border-radius: 999px;
+	font-weight: 600;
+}
+
+.gnn-site-core .site-footer {
+	border-top: 1px solid var(--line);
+	background: var(--bg2);
+}
+
+/* ---------- Typography & base section rhythm ---------- */
+.elementor .e-con.gnn-st.gnn-core {
+	padding-block: var(--core-space-lg);
+}
+
+.elementor .e-con.gnn-st.gnn-core .gnn-wrap {
+	max-width: var(--gnn-container, 1240px);
+}
+
+.gnn-core h1 {
+	font-size: clamp(36px, 4.6vw, 60px);
+	line-height: 1.08;
+	font-weight: 500;
+	letter-spacing: -.025em;
+	max-width: 16ch;
+}
+
+.gnn-core h2 {
+	font-size: clamp(26px, 3vw, 42px);
+	line-height: 1.14;
+	font-weight: 500;
+	letter-spacing: -.02em;
+	max-width: 24ch;
+}
+
+.gnn-core h3 {
+	font-size: clamp(19px, 1.6vw, 22px);
+	line-height: 1.28;
+	font-weight: 600;
+	letter-spacing: -.01em;
+}
+
+.gnn-core .elementor-widget-text-editor,
+.gnn-core .elementor-widget-text-editor p {
+	line-height: 1.75;
+	max-width: 65ch;
+}
+
+.gnn-core .gnn-eyebrow p {
+	font: 600 12px/1.4 var(--font-body);
+	text-transform: uppercase;
+	letter-spacing: .14em;
+	color: var(--accent-text);
+}
+
+.gnn-core .gnn-lead p {
+	font-size: clamp(17px, 1.4vw, 19px);
+	line-height: 1.72;
+	max-width: 58ch;
+}
+
+.gnn-core .gnn-num p {
+	font: 600 13px/1 var(--font-heading);
+	letter-spacing: .08em;
+	color: var(--accent-text);
+}
+
+/* ---------- Buttons & links ---------- */
+.gnn-core .elementor-button {
+	border-radius: 999px;
+	font-weight: 600;
+	min-height: 46px;
+	padding: 13px 26px;
+	transition: background .25s var(--core-ease), color .25s var(--core-ease), border-color .25s var(--core-ease), transform .25s var(--core-ease), box-shadow .25s var(--core-ease);
+}
+
+.gnn-core .gnn-btn-main .elementor-button {
+	background: var(--accent);
+	color: var(--accent-ink);
+	border-color: var(--accent);
+}
+
+.gnn-core .gnn-btn-main .elementor-button:hover {
+	transform: translateY(-2px);
+	box-shadow: var(--core-shadow-hover);
+	filter: brightness(1.04);
+}
+
+.gnn-core .gnn-btn-ghost .elementor-button {
+	background: transparent;
+	color: var(--fg);
+	border-color: var(--line);
+}
+
+.gnn-core .gnn-btn-ghost .elementor-button:hover {
+	background: var(--bg2);
+	border-color: var(--fg);
+	color: var(--fg);
+}
+
+.gnn-core .gnn-link .elementor-button {
+	border-radius: 0;
+	padding: 8px 0;
+	min-height: 44px;
+	color: var(--accent-text);
+}
+
+.gnn-core .gnn-link .elementor-button:hover {
+	color: var(--fg);
+}
+
+/* ---------- Soft-radius visuals & hover motion ---------- */
+.gnn-core .gnn-visual {
+	border-radius: var(--core-radius-lg);
+	background: var(--bg3);
+}
+
+.gnn-core .gnn-visual img {
+	transition: transform .65s var(--core-ease);
+}
+
+.gnn-core .gnn-card {
+	border-radius: var(--core-radius);
+	background: var(--bg2);
+	border: 1px solid var(--line);
+	transition: transform .3s var(--core-ease), box-shadow .3s var(--core-ease), border-color .3s var(--core-ease);
+}
+
+/* ---------- Hero split ---------- */
+.elementor .e-con.gnn-st.gnn-core-hero {
+	padding-block: clamp(40px, 5vw, 76px) var(--core-space-lg);
+	background: var(--bg);
+}
+
+.gnn-core-hero .gnn-split {
+	grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+	gap: clamp(28px, 5vw, 68px);
+}
+
+.gnn-core-hero-media {
+	aspect-ratio: 16 / 10;
+	border-radius: var(--core-radius-lg);
+}
+
+.gnn-core-hero-media:hover img {
+	transform: scale(1.025);
+}
+
+/* ---------- What we do trio ---------- */
+.elementor .e-con.gnn-st.gnn-core-services {
+	background: var(--bg2);
+	border-block: 1px solid var(--line);
+}
+
+.elementor .e-con.gnn-st.gnn-core-service-card {
+	padding: 0;
+	overflow: hidden;
+	gap: 0;
+	background: var(--bg);
+}
+
+.elementor .e-con.gnn-st.gnn-core-service-card:hover {
+	transform: translateY(-4px);
+	box-shadow: var(--core-shadow-hover);
+}
+
+.gnn-core-service-media {
+	aspect-ratio: 4 / 3;
+	border-radius: 0;
+}
+
+.gnn-core-service-card:hover .gnn-core-service-media img {
+	transform: scale(1.04);
+}
+
+.elementor .e-con.gnn-st.gnn-core-service-body {
+	display: grid;
+	gap: 12px;
+	padding: clamp(20px, 2.4vw, 28px);
+	align-content: start;
+}
+
+/* ---------- Large intro statement ---------- */
+.elementor .e-con.gnn-st.gnn-core-statement {
+	padding-block: var(--core-space-xl);
+	background: var(--bg);
+}
+
+.elementor .e-con.gnn-st.gnn-core-statement-inner {
+	display: grid;
+	gap: var(--core-space-sm);
+	max-width: 820px;
+}
+
+.gnn-core-statement h2 {
+	font-size: clamp(28px, 3.6vw, 48px);
+	line-height: 1.18;
+	font-weight: 400;
+	max-width: 24ch;
+}
+
+/* ---------- Alternating image/text feature rows ---------- */
+.elementor .e-con.gnn-st.gnn-core-features,
+.elementor .e-con.gnn-st.gnn-core-serviceblocks {
+	background: var(--bg3);
+	border-block: 1px solid var(--line);
+}
+
+.elementor .e-con.gnn-st.gnn-core-feature-rows {
+	display: grid;
+	gap: clamp(48px, 6vw, 88px);
+}
+
+.gnn-core-feature-media {
+	aspect-ratio: 4 / 3;
+}
+
+.gnn-core-feature:hover .gnn-core-feature-media img {
+	transform: scale(1.03);
+}
+
+@media (min-width: 901px) {
+	.elementor .e-con.gnn-st.gnn-core-feature--reverse .gnn-core-feature-media {
+		order: 2;
+	}
+	.elementor .e-con.gnn-st.gnn-core-feature--reverse .gnn-copy {
+		order: 1;
+	}
+}
+
+/* ---------- Selected work & Work page portfolio module ---------- */
+.elementor .e-con.gnn-st.gnn-core-work {
+	background: var(--bg);
+}
+
+.gnn-core [data-gnn-collection="portfolio"] .gnn-module-project-image {
+	border-radius: var(--core-radius);
+	aspect-ratio: 4 / 3;
+}
+
+.gnn-core [data-gnn-collection="portfolio"] .gnn-module-project h3 {
+	font-weight: 600;
+	font-size: clamp(19px, 1.6vw, 22px);
+}
+
+.gnn-core [data-gnn-collection="portfolio"] .gnn-module-filters a {
+	padding: 8px 16px;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	font-size: 14px;
+	font-weight: 500;
+	min-height: 44px;
+	display: inline-flex;
+	align-items: center;
+	transition: background .2s var(--core-ease), border-color .2s var(--core-ease), color .2s var(--core-ease);
+}
+
+.gnn-core [data-gnn-collection="portfolio"] .gnn-module-filters a[aria-current] {
+	background: var(--accent);
+	color: var(--accent-ink);
+	border-color: var(--accent);
+}
+
+/* ---------- Testimonial / quote band ---------- */
+.elementor .e-con.gnn-st.gnn-core-quote {
+	background: var(--bg3);
+	border-block: 1px solid var(--line);
+	padding-block: var(--core-space-xl);
+}
+
+.elementor .e-con.gnn-st.gnn-core-quote-inner {
+	display: grid;
+	gap: 22px;
+	max-width: 780px;
+	margin-inline: auto;
+	text-align: center;
+	justify-items: center;
+}
+
+.gnn-core-quote-icon {
+	color: var(--accent-text);
+	width: auto !important;
+}
+
+.gnn-core-quote-mark {
+	display: block;
+}
+
+.gnn-core .gnn-core-quote-text p {
+	font-family: var(--font-heading);
+	font-size: clamp(22px, 2.6vw, 32px);
+	line-height: 1.38;
+	font-weight: 400;
+	color: var(--fg);
+	max-width: 34ch;
+}
+
+.gnn-core .gnn-core-quote-attr p {
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: .04em;
+	color: var(--fg2);
+}
+
+/* ---------- How we work (3 steps) ---------- */
+.elementor .e-con.gnn-st.gnn-core-process {
+	background: var(--bg);
+}
+
+.gnn-core-steps .gnn-card {
+	background: var(--bg2);
+	padding: clamp(24px, 2.8vw, 36px);
+}
+
+.gnn-core-steps .gnn-card:hover {
+	transform: translateY(-3px);
+	box-shadow: var(--core-shadow-hover);
+}
+
+.gnn-core-steps .gnn-num p {
+	display: inline-grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 999px;
+	background: var(--bg3);
+	color: var(--accent-text);
+	font-size: 13px;
+}
+
+/* ---------- Latest news & News page ---------- */
+.elementor .e-con.gnn-st.gnn-core-news {
+	background: var(--bg2);
+	border-top: 1px solid var(--line);
+}
+
+.elementor .e-con.gnn-st.gnn-core-post {
+	display: grid;
+	align-content: start;
+	gap: 0;
+	border-radius: var(--core-radius);
+	background: var(--bg);
+	border: 1px solid var(--line);
+	overflow: hidden;
+	transition: transform .3s var(--core-ease), box-shadow .3s var(--core-ease);
+}
+
+.elementor .e-con.gnn-st.gnn-core-post:hover {
+	transform: translateY(-4px);
+	box-shadow: var(--core-shadow-hover);
+}
+
+.gnn-core-post-media {
+	aspect-ratio: 16 / 10;
+	border-radius: 0;
+}
+
+.gnn-core-post:hover .gnn-core-post-media img {
+	transform: scale(1.04);
+}
+
+.elementor .e-con.gnn-st.gnn-core-post-body {
+	display: grid;
+	gap: 10px;
+	padding: clamp(20px, 2.4vw, 28px);
+	align-content: start;
+}
+
+.elementor .e-con.gnn-st.gnn-core-news-more {
+	margin-top: var(--core-space-md);
+}
+
+/* ---------- Warm closing CTA (always deep warm olive-charcoal) ---------- */
+.elementor .e-con.gnn-st.gnn-core-cta {
+	background: var(--core-cta-bg);
+	color: var(--core-cta-fg);
+	padding-block: var(--core-space-xl);
+}
+
+.elementor .e-con.gnn-st.gnn-core-cta-inner {
+	display: grid;
+	gap: 18px;
+	justify-items: start;
+	max-width: 680px;
+}
+
+.elementor .e-con.gnn-st.gnn-core-cta .gnn-eyebrow p {
+	color: #c5d6bf;
+}
+
+.elementor .e-con.gnn-st.gnn-core-cta h2,
+.elementor .e-con.gnn-st.gnn-core-cta .elementor-heading-title {
+	color: var(--core-cta-fg);
+}
+
+.elementor .e-con.gnn-st.gnn-core-cta .elementor-widget-text-editor,
+.elementor .e-con.gnn-st.gnn-core-cta .elementor-widget-text-editor p {
+	color: var(--core-cta-muted);
+}
+
+.elementor .e-con.gnn-st.gnn-core-cta .gnn-btn-main .elementor-button {
+	background: var(--core-cta-btn-bg);
+	color: var(--core-cta-btn-fg);
+	border-color: var(--core-cta-btn-bg);
+}
+
+.elementor .e-con.gnn-st.gnn-core-cta .gnn-btn-main .elementor-button:hover {
+	background: var(--core-cta-btn-hover);
+	border-color: var(--core-cta-btn-hover);
+	color: var(--core-cta-btn-fg);
+	filter: none;
+}
+
+.elementor .e-con.gnn-st.gnn-core-cta .elementor-button:focus-visible {
+	outline: 2px solid var(--core-cta-fg);
+	outline-offset: 3px;
+}
+
+/* ---------- Inner page header ---------- */
+.elementor .e-con.gnn-st.gnn-core-pagehead {
+	background: var(--bg3);
+	border-bottom: 1px solid var(--line);
+	padding-block: clamp(56px, 7vw, 96px) clamp(44px, 5vw, 72px);
+}
+
+.elementor .gnn-core-pagehead .e-con.gnn-st.gnn-wrap {
+	display: grid;
+	gap: 16px;
+}
+
+/* ---------- About page: story, stats & values ---------- */
+.elementor .e-con.gnn-st.gnn-core-story {
+	background: var(--bg);
+}
+
+.gnn-core-story-media {
+	aspect-ratio: 4 / 3;
+}
+
+.elementor .e-con.gnn-st.gnn-core-stats {
+	background: var(--bg2);
+	border-block: 1px solid var(--line);
+	padding-block: clamp(44px, 5vw, 72px);
+}
+
+.elementor .e-con.gnn-st.gnn-core-stat {
+	display: grid;
+	gap: 8px;
+	align-content: start;
+	padding: 8px 0;
+	border-top: 2px solid var(--accent);
+	padding-top: 20px;
+}
+
+.gnn-core .gnn-core-stat-num p {
+	font-family: var(--font-heading);
+	font-size: clamp(36px, 4.2vw, 54px);
+	line-height: 1.05;
+	font-weight: 500;
+	color: var(--fg);
+	letter-spacing: -.03em;
+}
+
+.gnn-core .gnn-core-stat-label p {
+	font-size: 15px;
+	color: var(--fg2);
+	max-width: 28ch;
+}
+
+.elementor .e-con.gnn-st.gnn-core-values {
+	background: var(--bg);
+}
+
+.gnn-core-values-grid .gnn-card:hover {
+	transform: translateY(-3px);
+	box-shadow: var(--core-shadow-hover);
+}
+
+/* ---------- Services page: checklists, pricing & FAQ ---------- */
+.elementor .e-con.gnn-st.gnn-core-checklist {
+	display: grid;
+	gap: 10px;
+}
+
+.gnn-core .gnn-core-bullet p {
+	position: relative;
+	padding-inline-start: 22px;
+	color: var(--fg);
+	font-size: 15px;
+	line-height: 1.55;
+}
+
+.gnn-core .gnn-core-bullet p::before {
+	content: '';
+	position: absolute;
+	inset-inline-start: 0;
+	top: .62em;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--accent-text);
+}
+
+.elementor .e-con.gnn-st.gnn-core-pricing {
+	background: var(--bg);
+}
+
+.elementor .e-con.gnn-st.gnn-core-plan {
+	gap: 16px;
+	padding: clamp(26px, 3vw, 38px);
+}
+
+.elementor .e-con.gnn-st.gnn-core-plan:hover {
+	transform: translateY(-4px);
+	box-shadow: var(--core-shadow-hover);
+}
+
+.elementor .e-con.gnn-st.gnn-core-plan.is-featured {
+	border-color: var(--accent);
+	box-shadow: inset 0 3px 0 0 var(--accent);
+}
+
+.gnn-core .gnn-core-price p {
+	font-family: var(--font-heading);
+	font-size: clamp(24px, 2.2vw, 30px);
+	line-height: 1.2;
+	font-weight: 500;
+	color: var(--fg);
+}
+
+.elementor .e-con.gnn-st.gnn-core-faq {
+	background: var(--bg2);
+	border-top: 1px solid var(--line);
+}
+
+.elementor .e-con.gnn-st.gnn-core-faq-item {
+	display: grid;
+	gap: 10px;
+	align-content: start;
+	padding-block: 22px;
+	border-top: 1px solid var(--line);
+}
+
+/* ---------- Contact page ---------- */
+.elementor .e-con.gnn-st.gnn-core-contact {
+	background: var(--bg);
+}
+
+.elementor .e-con.gnn-st.gnn-split.gnn-core-contact-split {
+	align-items: start;
+}
+
+.elementor .e-con.gnn-st.gnn-core-contact-info {
+	align-content: start;
+}
+
+.elementor .e-con.gnn-st.gnn-core-hours {
+	display: grid;
+	gap: 12px;
+	margin-top: 12px;
+	padding-top: 24px;
+	border-top: 1px solid var(--line);
+}
+
+.elementor .e-con.gnn-st.gnn-core-hours-list {
+	display: grid;
+	gap: 0;
+}
+
+.elementor .e-con.gnn-st.gnn-core-hour-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: baseline;
+	gap: 16px;
+	padding-block: 10px;
+	border-bottom: 1px solid var(--line);
+}
+
+.elementor .e-con.gnn-st.gnn-core-hour-row > .elementor-widget {
+	width: auto;
+}
+
+.gnn-core .gnn-core-hour-day p {
+	color: var(--fg);
+	font-weight: 500;
+	line-height: 1.45;
+}
+
+.gnn-core .gnn-core-hour-time p {
+	color: var(--fg2);
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+	white-space: nowrap;
+	line-height: 1.45;
+}
+
+.elementor .e-con.gnn-st.gnn-core-form-card {
+	gap: 16px;
+	padding: clamp(32px, 3.8vw, 48px);
+	border-radius: var(--core-radius-lg);
+	border-top: 3px solid var(--accent);
+	min-height: 260px;
+	align-content: start;
+}
+
+/* ---------- Responsive adjustments (1024, 768, 390) ---------- */
+@media (max-width: 1024px) {
+	.gnn-core-hero .gnn-split {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 900px) {
+	.gnn-core-hero .gnn-split {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.gnn-core-hero-media {
+		aspect-ratio: 16 / 9;
+	}
+}
+
+@media (max-width: 600px) {
+	.gnn-core-hero-media {
+		aspect-ratio: 4 / 3;
+	}
+	.gnn-core .gnn-actions .elementor-button {
+		width: 100%;
+	}
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+	.gnn-site-core [data-gnn-header] .main-navigation ul.menu > li > a::after,
+	.gnn-core .elementor-button,
+	.gnn-core .gnn-visual img,
+	.gnn-core .gnn-card,
+	.gnn-core .gnn-core-post,
+	.gnn-core [data-gnn-collection="portfolio"] .gnn-module-filters a {
+		transition: none;
+	}
+	.gnn-core .gnn-btn-main .elementor-button:hover,
+	.gnn-core .gnn-core-service-card:hover,
+	.gnn-core .gnn-core-steps .gnn-card:hover,
+	.gnn-core .gnn-core-values-grid .gnn-card:hover,
+	.gnn-core .gnn-core-plan:hover,
+	.gnn-core .gnn-core-post:hover,
+	.gnn-core .gnn-visual:hover img,
+	.gnn-core .gnn-core-service-card:hover .gnn-core-service-media img,
+	.gnn-core .gnn-core-feature:hover .gnn-core-feature-media img,
+	.gnn-core .gnn-core-post:hover .gnn-core-post-media img {
+		transform: none;
+	}
+}

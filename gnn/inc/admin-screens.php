@@ -134,33 +134,7 @@ function gnn_setup_wizard_content() {
 	if ( ! $ready ) {
 		gnn_plugin_cards();
 	}
-	$featured = array_filter(
-		$profiles,
-		static function ( $profile ) {
-			return true === ( $profile['featured'] ?? false );
-		}
-	);
-	if ( $featured ) {
-		$positions = array_flip( array_keys( $profiles ) );
-		uksort(
-			$profiles,
-			static function ( $first, $second ) use ( $profiles, $positions ) {
-				$first_order  = $profiles[ $first ]['order'] ?? null;
-				$second_order = $profiles[ $second ]['order'] ?? null;
-				$by_order     = ( is_int( $first_order ) ? $first_order : PHP_INT_MAX ) <=> ( is_int( $second_order ) ? $second_order : PHP_INT_MAX );
-				return 0 === $by_order ? $positions[ $first ] <=> $positions[ $second ] : $by_order;
-			}
-		);
-		$featured = array_slice( array_intersect_key( $profiles, $featured ), 0, 4, true );
-		$profiles = array_diff_key( $profiles, $featured );
-		gnn_ready_design_grid( $featured, $ready, 'featured' );
-	}
-	if ( $profiles ) {
-		if ( $featured ) {
-			echo '<h2 class="gnn-design-grid-title">' . esc_html__( 'Other designs', 'gnn' ) . '</h2>';
-		}
-		gnn_ready_design_grid( $profiles, $ready, $featured ? 'other' : '' );
-	}
+	gnn_ready_design_grid( $profiles, $ready );
 	gnn_demo_confirmation();
 }
 
@@ -169,10 +143,9 @@ function gnn_setup_wizard_content() {
  *
  * @param array  $profiles Profiles to display.
  * @param bool   $ready    Whether Elementor is available.
- * @param string $variant Grid layout.
  */
-function gnn_ready_design_grid( $profiles, $ready, $variant ) {
-	echo '<div class="gnn-choice-grid gnn-ready-designs' . ( $variant ? ' gnn-ready-designs--' . esc_attr( $variant ) : '' ) . '">';
+function gnn_ready_design_grid( $profiles, $ready ) {
+	echo '<div class="gnn-choice-grid gnn-ready-designs">';
 	foreach ( $profiles as $slug => $item ) {
 		$preview_url = get_theme_file_uri( 'assets/img/placeholder-cover.svg' );
 		$custom_preview = $item['preview'] ?? '';
@@ -183,7 +156,7 @@ function gnn_ready_design_grid( $profiles, $ready, $variant ) {
 			}
 		}
 		echo '<article class="gnn-settings-card gnn-profile-card"><img class="gnn-profile-preview" src="' . esc_url( $preview_url ) . '" alt="" width="1600" height="1100"><h2>' . esc_html( $item['label'] ) . '</h2>';
-		if ( 'featured' === $variant && ! empty( $item['description'] ) ) {
+		if ( ! empty( $item['description'] ) ) {
 			echo '<p class="gnn-profile-description">' . esc_html( $item['description'] ) . '</p>';
 		}
 		echo '<div class="gnn-profile-action">';

@@ -1,7 +1,7 @@
 # 11. Sıkça Sorulan Sorular (SSS)
 
 ### Hazır siteler veya bileşenler için Elementor Pro gerekli mi?
-Hayır. Beş hazır sitenin tamamı (**GNNdefault**, **GNNpro**, **GNNagency**, **GNNonepage**, **GNNarchitecture**), **Bölüm Kütüphanesi**, **Ortak Bloklar** ve 6 GNN Elementor bileşeni **Elementor Free** ile çalışır. Elementor Pro kullanırsanız Theme Builder konumları isteğe bağlı yedek olarak kayıtlıdır.
+Hayır. Beş hazır sitenin tamamı (**GNN Core**, **GNN Advisory**, **GNN Studio**, **GNN Launch**, **GNN Monograph**), **Bölüm Kütüphanesi**, **Ortak Bloklar** ve 6 GNN Elementor bileşeni **Elementor Free** ile çalışır. Elementor Pro kullanırsanız Theme Builder konumları isteğe bağlı yedek olarak kayıtlıdır.
 
 ### "Demo siteyi yükle" ile "Sıfırdan başla" arasındaki fark nedir?
 - **Demo siteyi yükle** (**Hazır siteler → Hazır site** altında) tek bir **Sil ve uygula** onayı ister; mevcut tüm sayfaları, yazıları, projeleri, albümleri, slaytları, menüleri, yorumları, siparişleri ve medya dosyalarını kalıcı olarak siler ve seçilen demoyu kurar.

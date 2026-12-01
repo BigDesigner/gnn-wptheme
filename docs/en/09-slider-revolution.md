@@ -20,7 +20,7 @@ On a static front page using the default front-page template, you can replace th
 - When **Slider source** is **Slider Revolution**, the plugin is active, and a valid alias is set, the static front page renders `[rev_slider alias="your-alias"]`.
 - If the plugin is deactivated or the alias is empty, the front page falls back to **GNN Slider**.
 - If **Hero layout** is **No theme slider**, neither slider renders in the theme hero slot.
-- Ready-made Elementor pages (and **Architecture Showcase** / **Design Profile Showcase** templates) build their hero inside page content instead of the theme hero slot. Use Option 2 for Elementor pages.
+- Ready-made Elementor pages (and **Monograph Showcase** / **Design Profile Showcase** templates) build their hero inside page content instead of the theme hero slot. Use Option 2 for Elementor pages.
 
 ---
 

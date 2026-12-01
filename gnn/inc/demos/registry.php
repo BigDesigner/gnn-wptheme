@@ -19,10 +19,10 @@
  * - `gnn_demo_get( string $key ): ?array` — single normalised demo entry or `null`.
  *
  * `$args` contract (missing optional keys are normalised to the defaults below):
- * - `label`       (string, translated, required)   — Display name, e.g. `__( 'GNNpro', 'gnn' )`.
+ * - `label`       (string, translated, required)   — Display name, e.g. `__( 'GNN Advisory', 'gnn' )`.
  * - `description` (string, translated, required)   — One-sentence summary.
- * - `featured`    (bool, default `false`)          — Whether highlighted in the gallery.
- * - `order`       (int, default `100`)             — Sort order (classic designs use 200-230).
+ * - `featured`    (bool, default `false`)          — Featured status supplied by the demo.
+ * - `order`       (int, default `100`)             — Sort order.
  * - `profile`     (array, required)                — Design preset values
  *                                                    (accent, accent_light, header, radius, font,
  *                                                    heading_font, mode, light[6], dark[6], options[],
@@ -32,9 +32,11 @@
  * - `page`        (callable, required)             — `function( string $page_key, array $page_ids, array $data, $group ): array`
  *                                                    returning Elementor elements built with `gnn/inc/templates/common.php` helpers.
  * - `data`        (callable, default empty arrays) — Returns `array( 'images' => [], 'projects' => [], 'articles' => [] )`.
- * - `css`         (string, default `''`)           — Stylesheet path relative to `gnn/assets/css/`, e.g. `demos/gnnpro.css`.
- * - `js`          (string, default `''`)           — Script path relative to `gnn/assets/js/`, e.g. `demos/gnnagency.js`.
- * - `preview`     (string, default `''`)           — Theme-relative gallery preview image path, e.g. `assets/images/demo/gnnpro/preview.jpg`.
+ * - `install`     (callable, optional)             — Custom full installer accepting the settings revision.
+ * - `prepare_media` (callable, optional)           — Prepares each bundled image in its own job step.
+ * - `css`         (string, default `''`)           — Stylesheet path relative to `gnn/assets/css/`, e.g. `demos/advisory.css`.
+ * - `js`          (string, default `''`)           — Script path relative to `gnn/assets/js/`, e.g. `demos/studio.js`.
+ * - `preview`     (string, default `''`)           — Theme-relative gallery preview image path, e.g. `assets/images/demo/advisory/preview.jpg`.
  * - `anchors`     (array, default `array()`)       — One-page menu anchors `array( section_id => translated label )`.
  *                                                    When non-empty, primary menu links use `home_url( '/#section_id' )`.
  *
@@ -76,7 +78,7 @@ function gnn_demo_store( ?string $key = null, ?array $args = null ): array {
 /**
  * Register a ready-made site (demo) definition.
  *
- * @param string $key  Unique demo key (e.g. `gnnpro`).
+ * @param string $key  Unique demo key (e.g. `advisory`).
  * @param array  $args Demo definition matching the registry contract.
  * @return void
  */
@@ -95,18 +97,20 @@ function gnn_demo_register( string $key, array $args ): void {
 		return;
 	}
 	$normalised = array(
-		'label'       => $args['label'],
-		'description' => $args['description'],
-		'featured'    => isset( $args['featured'] ) ? (bool) $args['featured'] : false,
-		'order'       => isset( $args['order'] ) ? (int) $args['order'] : 100,
-		'profile'     => $args['profile'],
-		'pages'       => $args['pages'],
-		'page'        => $args['page'],
-		'data'        => isset( $args['data'] ) && is_callable( $args['data'] ) ? $args['data'] : 'gnn_demo_empty_data',
-		'css'         => isset( $args['css'] ) && is_string( $args['css'] ) ? ltrim( $args['css'], '/' ) : '',
-		'js'          => isset( $args['js'] ) && is_string( $args['js'] ) ? ltrim( $args['js'], '/' ) : '',
-		'preview'     => isset( $args['preview'] ) && is_string( $args['preview'] ) ? ltrim( $args['preview'], '/' ) : '',
-		'anchors'     => isset( $args['anchors'] ) && is_array( $args['anchors'] ) ? $args['anchors'] : array(),
+		'label'         => $args['label'],
+		'description'   => $args['description'],
+		'featured'      => isset( $args['featured'] ) ? (bool) $args['featured'] : false,
+		'order'         => isset( $args['order'] ) ? (int) $args['order'] : 100,
+		'profile'       => $args['profile'],
+		'pages'         => $args['pages'],
+		'page'          => $args['page'],
+		'data'          => isset( $args['data'] ) && is_callable( $args['data'] ) ? $args['data'] : 'gnn_demo_empty_data',
+		'install'       => isset( $args['install'] ) && is_callable( $args['install'] ) ? $args['install'] : null,
+		'prepare_media' => isset( $args['prepare_media'] ) && is_callable( $args['prepare_media'] ) ? $args['prepare_media'] : null,
+		'css'           => isset( $args['css'] ) && is_string( $args['css'] ) ? ltrim( $args['css'], '/' ) : '',
+		'js'            => isset( $args['js'] ) && is_string( $args['js'] ) ? ltrim( $args['js'], '/' ) : '',
+		'preview'       => isset( $args['preview'] ) && is_string( $args['preview'] ) ? ltrim( $args['preview'], '/' ) : '',
+		'anchors'       => isset( $args['anchors'] ) && is_array( $args['anchors'] ) ? $args['anchors'] : array(),
 	);
 	gnn_demo_store( $key, $normalised );
 }

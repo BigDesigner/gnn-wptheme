@@ -10,58 +10,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /** Small, distinct profiles rather than copied commercial demo sites. */
 function gnn_starter_profiles() {
-	$profiles = array(
-		'architecture' => array(
-			'label'        => __( 'GNNarchitecture', 'gnn' ),
-			'accent'       => '#855c40',
-			'header'       => 'minimal',
-			'radius'       => 2,
-			'font'         => 'manrope',
-			'heading_font' => 'space',
-			'options'      => array(
-				'header_structure' => 'classic',
-				'header_surface'   => 'solid',
-				'header_shape'     => 'full',
-				'header_width'     => 'wide',
-				'header_behavior'  => 'sticky',
-				'header_overlay'   => 0,
-				'header_height'    => 84,
-			),
-			'heading'      => __( 'Space. Light. Life.', 'gnn' ),
-			'preview'      => 'assets/images/demo/architecture/image-18.jpg',
-			'description'  => __( 'Architecture and construction with a live two-column portfolio, gallery, studio and services.', 'gnn' ),
-			'featured'     => false,
-			'order'        => 230,
-		),
-	);
-	if ( function_exists( 'gnn_demo_registry' ) ) {
-		foreach ( gnn_demo_registry() as $key => $demo ) {
-			if ( isset( $profiles[ $key ] ) ) {
-				continue;
-			}
-			$profiles[ $key ] = array_merge(
-				$demo['profile'],
-				array(
-					'label'       => $demo['label'],
-					'description' => $demo['description'],
-					'featured'    => $demo['featured'],
-					'order'       => $demo['order'],
-					'preview'     => $demo['preview'],
-				)
-			);
-		}
+	$profiles = array();
+	foreach ( gnn_demo_registry() as $key => $demo ) {
+		$profiles[ $key ] = array_merge(
+			$demo['profile'],
+			array(
+				'label'       => $demo['label'],
+				'description' => $demo['description'],
+				'featured'    => $demo['featured'],
+				'order'       => $demo['order'],
+				'preview'     => $demo['preview'],
+			)
+		);
 	}
-	uksort(
-		$profiles,
-		static function ( $a, $b ) use ( $profiles ) {
-			$order_a = (int) ( $profiles[ $a ]['order'] ?? 100 );
-			$order_b = (int) ( $profiles[ $b ]['order'] ?? 100 );
-			if ( $order_a !== $order_b ) {
-				return $order_a <=> $order_b;
-			}
-			return strcmp( (string) $a, (string) $b );
-		}
-	);
 	return apply_filters( 'gnn_starter_profiles', $profiles );
 }
 
@@ -71,7 +32,7 @@ function gnn_starter_profiles() {
  * @param string $name Stored profile key.
  */
 function gnn_starter_profile_key( $name ) {
-	return 'architecture' === $name || gnn_dp_has( $name ) ? $name : '';
+	return is_string( $name ) && isset( gnn_demo_registry()[ $name ] ) ? $name : '';
 }
 
 /**
@@ -110,7 +71,7 @@ function gnn_apply_design_preset( $name, $reset = false ) {
 			'heading_font'        => $profile['heading_font'] ?? $profile['font'],
 			'hero_style'          => 'none',
 			'container_width'     => 1440,
-			'heading_size'        => 'architecture' === $name ? 100 : 80,
+			'heading_size'        => 'monograph' === $name ? 100 : 80,
 			'heading_mobile_size' => 42,
 			'accent_light'        => $profile['accent_light'] ?? $profile['accent'],
 			'accent_ink_light'    => '#ffffff',
@@ -244,8 +205,8 @@ function gnn_install_starter( $name, $editor = 'gutenberg' ) {
 	$started = gnn_configuration_begin( 'starter', gnn_configuration_form_revision() );
 	if ( is_wp_error( $started ) ) {
 		return $started; }
-	if ( 'architecture' === $name && 'gutenberg' === $editor ) {
-		return gnn_install_architecture_starter(); }
+	if ( 'monograph' === $name && 'gutenberg' === $editor ) {
+		return gnn_install_monograph_starter(); }
 	return gnn_install_profile_pages( $name, $editor );
 }
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * GNNpro flagship consulting demo.
+ * GNN Advisory flagship consulting demo.
  *
  * @package GNN
  */
@@ -10,17 +10,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Register the demo and its live posts adapter. */
-function gnn_gnnpro_register(): void {
+function gnn_advisory_register(): void {
 	$description = __( 'A corporate website for consulting firms, professional services and growing companies.', 'gnn' );
 	gnn_demo_register(
-		'gnnpro',
+		'advisory',
 		array(
-			'label'       => __( 'GNNpro', 'gnn' ),
+			'label'       => __( 'GNN Advisory', 'gnn' ),
 			'description' => $description,
 			'featured'    => true,
 			'order'       => 20,
 			'profile'     => array(
-				'label'        => __( 'GNNpro', 'gnn' ),
+				'label'        => __( 'GNN Advisory', 'gnn' ),
 				'accent'       => '#80b9ec',
 				'accent_light' => '#285f98',
 				'accent_ink'   => '#0b1929',
@@ -49,19 +49,19 @@ function gnn_gnnpro_register(): void {
 				'heading'      => __( 'Make the hard decisions count.', 'gnn' ),
 				'description'  => $description,
 			),
-			'pages'       => 'gnn_gnnpro_pages',
-			'page'        => 'gnn_gnnpro_page',
-			'data'        => 'gnn_gnnpro_data',
-			'css'         => 'demos/gnnpro.css',
-			'preview'     => 'assets/images/demo/gnnpro/preview.jpg',
+			'pages'       => 'gnn_advisory_pages',
+			'page'        => 'gnn_advisory_page',
+			'data'        => 'gnn_advisory_data',
+			'css'         => 'demos/advisory.css',
+			'preview'     => 'assets/images/demo/advisory/preview.jpg',
 		)
 	);
-	add_action( 'add_attachment', 'gnn_gnnpro_seed_image_alt' );
+	add_action( 'add_attachment', 'gnn_advisory_seed_image_alt' );
 }
-add_action( 'gnn_register_demos', 'gnn_gnnpro_register' );
+add_action( 'gnn_register_demos', 'gnn_advisory_register' );
 
 /** Page titles in primary menu order. */
-function gnn_gnnpro_pages(): array {
+function gnn_advisory_pages(): array {
 	return array(
 		'home'     => __( 'Home', 'gnn' ),
 		'about'    => __( 'About', 'gnn' ),
@@ -74,7 +74,7 @@ function gnn_gnnpro_pages(): array {
 }
 
 /** Descriptions for both bundled widgets and imported featured images. */
-function gnn_gnnpro_image_descriptions(): array {
+function gnn_advisory_image_descriptions(): array {
 	return array(
 		'hero'     => __( 'People crossing a glass atrium in an office tower', 'gnn' ),
 		'about'    => __( 'The leadership team meeting around a conference table', 'gnn' ),
@@ -98,24 +98,24 @@ function gnn_gnnpro_image_descriptions(): array {
  *
  * @param int $id Attachment ID.
  */
-function gnn_gnnpro_seed_image_alt( int $id ): void {
+function gnn_advisory_seed_image_alt( int $id ): void {
 	$marker = get_post_meta( $id, '_gnn_demo', true );
-	$prefix = 'gnnpro:image-';
+	$prefix = 'advisory:image-';
 	if ( ! is_string( $marker ) || 0 !== strpos( $marker, $prefix ) ) {
 		return;
 	}
 
 	$name         = substr( $marker, strlen( $prefix ) );
-	$descriptions = gnn_gnnpro_image_descriptions();
+	$descriptions = gnn_advisory_image_descriptions();
 	if ( isset( $descriptions[ $name ] ) ) {
 		update_post_meta( $id, '_wp_attachment_image_alt', $descriptions[ $name ] );
 	}
 }
 
 /** Sample records in the shared demo importer format. */
-function gnn_gnnpro_data(): array {
+function gnn_advisory_data(): array {
 	return array(
-		'images'   => array_keys( gnn_gnnpro_image_descriptions() ),
+		'images'   => array_keys( gnn_advisory_image_descriptions() ),
 		'projects' => array(
 			'case-1' => array(
 				__( 'A faster close for a regional lender', 'gnn' ),
@@ -166,8 +166,8 @@ function gnn_gnnpro_data(): array {
  * @param array|string $attributes Shortcode attributes.
  * @return string
  */
-function gnn_gnnpro_render_posts( $attributes ): string {
-	$attributes = shortcode_atts( array( 'limit' => 3 ), $attributes, 'gnn_gnnpro_posts' );
+function gnn_advisory_render_posts( $attributes ): string {
+	$attributes = shortcode_atts( array( 'limit' => 3 ), $attributes, 'gnn_advisory_posts' );
 	return render_block(
 		array(
 			'blockName'    => 'core/latest-posts',
@@ -194,69 +194,69 @@ function gnn_gnnpro_render_posts( $attributes ): string {
  * @param array  $data Created demo records.
  * @return array
  */
-function gnn_gnnpro_page( string $key, array $ids, array $data ): array {
+function gnn_advisory_page( string $key, array $ids, array $data ): array {
 	switch ( $key ) {
 		case 'home':
-			return gnn_gnnpro_home( $ids, $data );
+			return gnn_advisory_home( $ids, $data );
 		case 'about':
-			return gnn_gnnpro_about( $ids );
+			return gnn_advisory_about( $ids );
 		case 'services':
-			return gnn_gnnpro_services( $ids );
+			return gnn_advisory_services( $ids );
 		case 'cases':
-			return gnn_gnnpro_cases( $ids );
+			return gnn_advisory_cases( $ids );
 		case 'careers':
-			return gnn_gnnpro_careers( $ids );
+			return gnn_advisory_careers( $ids );
 		case 'news':
-			return gnn_gnnpro_news( $ids );
+			return gnn_advisory_news( $ids );
 		case 'contact':
-			return gnn_gnnpro_contact();
+			return gnn_advisory_contact();
 	}
 	return array();
 }
 
 /** Add a named photo to an editable image widget. */
-function gnn_gnnpro_image( string $name, string $class = '' ): array {
-	$descriptions = gnn_gnnpro_image_descriptions();
-	return gnn_st_img( 'gnnpro', $name, $descriptions[ $name ], 'gnn-gnnpro-image ' . $class );
+function gnn_advisory_image( string $name, string $class = '' ): array {
+	$descriptions = gnn_advisory_image_descriptions();
+	return gnn_st_img( 'advisory', $name, $descriptions[ $name ], 'gnn-advisory-image ' . $class );
 }
 
 /** Add a demo band with a centred wrapper. */
-function gnn_gnnpro_band( string $name, array $children ): array {
-	return gnn_st_band( 'gnn-gnnpro', $name, $children );
+function gnn_advisory_band( string $name, array $children ): array {
+	return gnn_st_band( 'gnn-advisory', $name, $children );
 }
 
 /** Build an inner page opening with a page-specific class. */
-function gnn_gnnpro_pagehead( string $key, string $title, string $lead ): array {
-	$labels = gnn_gnnpro_pages();
-	$head   = gnn_st_page_head( 'gnn-gnnpro', $labels[ $key ], $title, $lead );
-	$head['settings']['css_classes'] .= ' gnn-gnnpro-pagehead-' . $key;
+function gnn_advisory_pagehead( string $key, string $title, string $lead ): array {
+	$labels = gnn_advisory_pages();
+	$head   = gnn_st_page_head( 'gnn-advisory', $labels[ $key ], $title, $lead );
+	$head['settings']['css_classes'] .= ' gnn-advisory-pagehead-' . $key;
 	return $head;
 }
 
 /** Closing call to action for advisory pages. */
-function gnn_gnnpro_cta( array $ids, string $title, string $text ): array {
-	return gnn_st_cta( 'gnn-gnnpro', $title, __( 'Book a consultation', 'gnn' ), gnn_st_link( $ids, 'contact' ), $text );
+function gnn_advisory_cta( array $ids, string $title, string $text ): array {
+	return gnn_st_cta( 'gnn-advisory', $title, __( 'Book a consultation', 'gnn' ), gnn_st_link( $ids, 'contact' ), $text );
 }
 
 /** Native heading and text cards with optional first-column metadata. */
-function gnn_gnnpro_cards( array $items, string $class ): array {
+function gnn_advisory_cards( array $items, string $class ): array {
 	$cards = array();
 	foreach ( $items as $item ) {
 		$cards[] = gnn_st_c(
-			'gnn-gnnpro-card',
+			'gnn-advisory-card',
 			array(
-				isset( $item[2] ) ? gnn_st_p( $item[2], 'gnn-gnnpro-card-meta' ) : null,
+				isset( $item[2] ) ? gnn_st_p( $item[2], 'gnn-advisory-card-meta' ) : null,
 				gnn_st_h( $item[0], 3 ),
 				gnn_st_p( $item[1] ),
 			),
 			true
 		);
 	}
-	return gnn_st_c( 'gnn-gnnpro-grid ' . $class, $cards, true );
+	return gnn_st_c( 'gnn-advisory-grid ' . $class, $cards, true );
 }
 
 /** Six disciplines used for the service overview and full service rows. */
-function gnn_gnnpro_disciplines(): array {
+function gnn_advisory_disciplines(): array {
 	return array(
 		array(
 			__( 'Strategy and growth', 'gnn' ),
@@ -304,7 +304,7 @@ function gnn_gnnpro_disciplines(): array {
 }
 
 /** Leadership portraits and the firm's operating philosophy. */
-function gnn_gnnpro_leadership(): array {
+function gnn_advisory_leadership(): array {
 	$leaders = array(
 		array( 'leader-1', __( 'Elias Varen', 'gnn' ), __( 'Managing partner', 'gnn' ), __( 'Leads strategy and operating model work for complex service organisations.', 'gnn' ) ),
 		array( 'leader-2', __( 'Nolan Merrow', 'gnn' ), __( 'Partner, transformation', 'gnn' ), __( 'Oversees delivery programmes and helps teams build the skills to run them.', 'gnn' ) ),
@@ -312,29 +312,29 @@ function gnn_gnnpro_leadership(): array {
 	$people  = array();
 	foreach ( $leaders as $leader ) {
 		$people[] = gnn_st_c(
-			'gnn-gnnpro-person',
+			'gnn-advisory-person',
 			array(
-				gnn_gnnpro_image( $leader[0], 'gnn-gnnpro-portrait' ),
+				gnn_advisory_image( $leader[0], 'gnn-advisory-portrait' ),
 				gnn_st_h( $leader[1], 3 ),
-				gnn_st_p( $leader[2], 'gnn-gnnpro-card-meta' ),
+				gnn_st_p( $leader[2], 'gnn-advisory-card-meta' ),
 				gnn_st_p( $leader[3] ),
 			),
 			true
 		);
 	}
 
-	return gnn_gnnpro_band(
+	return gnn_advisory_band(
 		'leadership',
 		array(
 			gnn_st_head( __( 'Leadership', 'gnn' ), __( 'Meet the people who lead the work.', 'gnn' ) ),
 			gnn_st_c(
-				'gnn-gnnpro-leadership-layout',
+				'gnn-advisory-leadership-layout',
 				array(
-					gnn_st_c( 'gnn-gnnpro-people', $people, true ),
+					gnn_st_c( 'gnn-advisory-people', $people, true ),
 					gnn_st_c(
-						'gnn-gnnpro-statement',
+						'gnn-advisory-statement',
 						array(
-							gnn_gnnpro_image( 'facade', 'gnn-gnnpro-facade' ),
+							gnn_advisory_image( 'facade', 'gnn-advisory-facade' ),
 							gnn_st_h( __( 'A partner stays with every engagement.', 'gnn' ), 3 ),
 							gnn_st_p( __( 'We share the evidence behind each decision and leave your team with the tools to keep improving after handover.', 'gnn' ) ),
 						),
@@ -348,20 +348,20 @@ function gnn_gnnpro_leadership(): array {
 }
 
 /** Show the current posts through a Free Elementor Shortcode widget. */
-function gnn_gnnpro_posts( int $limit ): array {
-	return gnn_st_w( 'shortcode', array( 'shortcode' => sprintf( '[gnn_gnnpro_posts limit="%d"]', $limit ) ), 'gnn-gnnpro-posts' );
+function gnn_advisory_posts( int $limit ): array {
+	return gnn_st_w( 'shortcode', array( 'shortcode' => sprintf( '[gnn_advisory_posts limit="%d"]', $limit ) ), 'gnn-advisory-posts' );
 }
 
 /** Build the Home page. */
-function gnn_gnnpro_home( array $ids, array $data ): array {
+function gnn_advisory_home( array $ids, array $data ): array {
 	$contact = gnn_st_link( $ids, 'contact' );
 	$sectors = array();
 	foreach ( array( __( 'Financial services', 'gnn' ), __( 'Healthcare', 'gnn' ), __( 'Technology', 'gnn' ), __( 'Manufacturing', 'gnn' ) ) as $sector ) {
-		$sectors[] = gnn_st_p( $sector, 'gnn-gnnpro-sector' );
+		$sectors[] = gnn_st_p( $sector, 'gnn-advisory-sector' );
 	}
 
 	$services = array();
-	foreach ( gnn_gnnpro_disciplines() as $service ) {
+	foreach ( gnn_advisory_disciplines() as $service ) {
 		$services[] = array_slice( $service, 0, 2 );
 	}
 
@@ -372,15 +372,15 @@ function gnn_gnnpro_home( array $ids, array $data ): array {
 		array( __( '32', 'gnn' ), __( 'Specialist advisers', 'gnn' ) ),
 		array( __( '78%', 'gnn' ), __( 'Repeat client engagements', 'gnn' ) ),
 	) as $stat ) {
-		$stats[] = gnn_st_c( 'gnn-gnnpro-stat', array( gnn_st_p( $stat[0], 'gnn-gnnpro-figure' ), gnn_st_p( $stat[1] ) ), true );
+		$stats[] = gnn_st_c( 'gnn-advisory-stat', array( gnn_st_p( $stat[0], 'gnn-advisory-figure' ), gnn_st_p( $stat[1] ) ), true );
 	}
 
 	return array(
-		gnn_gnnpro_band(
+		gnn_advisory_band(
 			'hero',
 			array(
 				gnn_st_c(
-					'gnn-copy gnn-gnnpro-hero-copy',
+					'gnn-copy gnn-advisory-hero-copy',
 					array(
 						gnn_st_p( __( 'Strategy and operations consulting', 'gnn' ), 'gnn-eyebrow' ),
 						gnn_st_h( __( 'Make the hard decisions count.', 'gnn' ), 1 ),
@@ -397,13 +397,13 @@ function gnn_gnnpro_home( array $ids, array $data ): array {
 					true
 				),
 				gnn_st_c(
-					'gnn-gnnpro-hero-visual',
+					'gnn-advisory-hero-visual',
 					array(
-						gnn_gnnpro_image( 'hero', 'gnn-gnnpro-hero-photo' ),
+						gnn_advisory_image( 'hero', 'gnn-advisory-hero-photo' ),
 						gnn_st_c(
-							'gnn-gnnpro-chip',
+							'gnn-advisory-chip',
 							array(
-								gnn_st_p( __( '32%', 'gnn' ), 'gnn-gnnpro-figure' ),
+								gnn_st_p( __( '32%', 'gnn' ), 'gnn-advisory-figure' ),
 								gnn_st_p( __( 'Shorter referral-to-triage time across four hospitals', 'gnn' ) ),
 							),
 							true
@@ -413,22 +413,22 @@ function gnn_gnnpro_home( array $ids, array $data ): array {
 				),
 			)
 		),
-		gnn_gnnpro_band( 'sectors', array_merge( array( gnn_st_h( __( 'Sectors we serve', 'gnn' ), 2 ) ), $sectors ) ),
-		gnn_gnnpro_band(
+		gnn_advisory_band( 'sectors', array_merge( array( gnn_st_h( __( 'Sectors we serve', 'gnn' ), 2 ) ), $sectors ) ),
+		gnn_advisory_band(
 			'services',
 			array(
 				gnn_sec_content_header( __( 'Services', 'gnn' ), __( 'From board decisions to frontline results.', 'gnn' ), '', __( 'View all services', 'gnn' ), gnn_st_link( $ids, 'services' ) ),
-				gnn_gnnpro_cards( $services, 'gnn-gnnpro-grid-three' ),
+				gnn_advisory_cards( $services, 'gnn-advisory-grid-three' ),
 			)
 		),
-		gnn_gnnpro_band(
+		gnn_advisory_band(
 			'stats',
 			array(
 				gnn_st_h( __( 'Our work in numbers', 'gnn' ), 2 ),
-				gnn_st_c( 'gnn-gnnpro-stats-grid', $stats, true ),
+				gnn_st_c( 'gnn-advisory-stats-grid', $stats, true ),
 			)
 		),
-		gnn_gnnpro_band(
+		gnn_advisory_band(
 			'featured',
 			array(
 				gnn_sec_content_header( __( 'Selected work', 'gnn' ), __( 'What changed for our clients.', 'gnn' ), '', __( 'View all case studies', 'gnn' ), gnn_st_link( $ids, 'cases' ) ),
@@ -443,7 +443,7 @@ function gnn_gnnpro_home( array $ids, array $data ): array {
 				),
 			)
 		),
-		gnn_gnnpro_band(
+		gnn_advisory_band(
 			'process',
 			array(
 				gnn_st_head( __( 'How we work', 'gnn' ), __( 'Four steps, with a decision at each.', 'gnn' ) ),
@@ -454,33 +454,33 @@ function gnn_gnnpro_home( array $ids, array $data ): array {
 						array( __( 'Deliver', 'gnn' ), __( 'Run the work with your teams and review progress against the baseline.', 'gnn' ) ),
 						array( __( 'Transfer', 'gnn' ), __( 'Confirm the results and hand over ownership, tools and routines.', 'gnn' ) ),
 					),
-					'gnn-cols-4 gnn-gnnpro-steps'
+					'gnn-cols-4 gnn-advisory-steps'
 				),
 			)
 		),
-		gnn_gnnpro_leadership(),
-		gnn_gnnpro_band(
+		gnn_advisory_leadership(),
+		gnn_advisory_band(
 			'insights',
 			array(
 				gnn_sec_content_header( __( 'Insights', 'gnn' ), __( 'Notes from the work.', 'gnn' ), '', __( 'Read all insights', 'gnn' ), gnn_st_link( $ids, 'news' ) ),
-				gnn_gnnpro_posts( 3 ),
+				gnn_advisory_posts( 3 ),
 			)
 		),
-		gnn_gnnpro_cta( $ids, __( 'What are you working through?', 'gnn' ), __( 'Tell us what your team needs to decide or deliver. We can help you frame the first step.', 'gnn' ) ),
+		gnn_advisory_cta( $ids, __( 'What are you working through?', 'gnn' ), __( 'Tell us what your team needs to decide or deliver. We can help you frame the first step.', 'gnn' ) ),
 	);
 }
 
 /** Build the About page. */
-function gnn_gnnpro_about( array $ids ): array {
+function gnn_advisory_about( array $ids ): array {
 	return array(
-		gnn_gnnpro_pagehead( 'about', __( 'Independent advice. Shared responsibility.', 'gnn' ), __( 'We are a partner-led firm built for the work between choosing a direction and making it happen.', 'gnn' ) ),
-		gnn_gnnpro_band(
+		gnn_advisory_pagehead( 'about', __( 'Independent advice. Shared responsibility.', 'gnn' ), __( 'We are a partner-led firm built for the work between choosing a direction and making it happen.', 'gnn' ) ),
+		gnn_advisory_band(
 			'story',
 			array(
 				gnn_st_c(
-					'gnn-gnnpro-split',
+					'gnn-advisory-split',
 					array(
-						gnn_gnnpro_image( 'about' ),
+						gnn_advisory_image( 'about' ),
 						gnn_st_c(
 							'gnn-copy',
 							array(
@@ -495,56 +495,56 @@ function gnn_gnnpro_about( array $ids ): array {
 				),
 			)
 		),
-		gnn_gnnpro_band(
+		gnn_advisory_band(
 			'values',
 			array(
 				gnn_st_head( '', __( 'What we hold ourselves to.', 'gnn' ) ),
-				gnn_gnnpro_cards(
+				gnn_advisory_cards(
 					array(
 						array( __( 'Independent judgement', 'gnn' ), __( 'We disclose conflicts and show the trade-offs behind our recommendations.', 'gnn' ) ),
 						array( __( 'Evidence in the open', 'gnn' ), __( 'We share the baseline, assumptions and source data with the teams who use them.', 'gnn' ) ),
 						array( __( 'Direct communication', 'gnn' ), __( 'We name difficult decisions early and explain the options in plain language.', 'gnn' ) ),
 						array( __( 'Ownership through handover', 'gnn' ), __( 'We agree who will run the work and test the handover with them before we leave.', 'gnn' ) ),
 					),
-					'gnn-gnnpro-grid-four'
+					'gnn-advisory-grid-four'
 				),
 			)
 		),
-		gnn_gnnpro_band(
+		gnn_advisory_band(
 			'timeline',
 			array(
 				gnn_st_head( __( 'Firm history', 'gnn' ), __( 'A decade of working alongside clients.', 'gnn' ) ),
-				gnn_gnnpro_cards(
+				gnn_advisory_cards(
 					array(
 						array( __( 'The firm opens', 'gnn' ), __( 'The founding partners start an independent practice in London.', 'gnn' ), __( '2016', 'gnn' ) ),
 						array( __( 'Healthcare practice', 'gnn' ), __( 'The firm takes on its first multi-site patient flow programme.', 'gnn' ), __( '2019', 'gnn' ) ),
 						array( __( 'Data practice', 'gnn' ), __( 'A dedicated analytics team makes measurement part of every delivery plan.', 'gnn' ), __( '2022', 'gnn' ) ),
 						array( __( 'A second office', 'gnn' ), __( 'The Manchester team opens a base for clients across northern England.', 'gnn' ), __( '2025', 'gnn' ) ),
 					),
-					'gnn-gnnpro-grid-four'
+					'gnn-advisory-grid-four'
 				),
 			)
 		),
-		gnn_gnnpro_leadership(),
-		gnn_gnnpro_cta( $ids, __( 'Meet the team behind your project.', 'gnn' ), __( 'Discuss your priorities with a partner who would be involved in the work.', 'gnn' ) ),
+		gnn_advisory_leadership(),
+		gnn_advisory_cta( $ids, __( 'Meet the team behind your project.', 'gnn' ), __( 'Discuss your priorities with a partner who would be involved in the work.', 'gnn' ) ),
 	);
 }
 
 /** Build the Services page and the editable FAQ. */
-function gnn_gnnpro_services( array $ids ): array {
+function gnn_advisory_services( array $ids ): array {
 	$rows = array();
-	foreach ( gnn_gnnpro_disciplines() as $index => $service ) {
+	foreach ( gnn_advisory_disciplines() as $index => $service ) {
 		$rows[] = gnn_st_c(
-			'gnn-gnnpro-split gnn-gnnpro-service-row',
+			'gnn-advisory-split gnn-advisory-service-row',
 			array(
-				gnn_gnnpro_image( $service[2] ),
+				gnn_advisory_image( $service[2] ),
 				gnn_st_c(
 					'gnn-copy',
 					array(
-						gnn_st_p( sprintf( '%02d', $index + 1 ), 'gnn-gnnpro-card-meta' ),
+						gnn_st_p( sprintf( '%02d', $index + 1 ), 'gnn-advisory-card-meta' ),
 						gnn_st_h( $service[0], 2 ),
 						gnn_st_p( $service[3] ),
-						gnn_st_p( $service[4], 'gnn-gnnpro-deliverable' ),
+						gnn_st_p( $service[4], 'gnn-advisory-deliverable' ),
 					),
 					true
 				),
@@ -569,23 +569,23 @@ function gnn_gnnpro_services( array $ids ): array {
 	}
 
 	return array(
-		gnn_gnnpro_pagehead( 'services', __( 'Advice built for decisions and delivery.', 'gnn' ), __( 'Bring us a strategic choice, a process that keeps slowing down, or a programme that needs direction.', 'gnn' ) ),
-		gnn_gnnpro_band( 'detail', $rows ),
-		gnn_gnnpro_band(
+		gnn_advisory_pagehead( 'services', __( 'Advice built for decisions and delivery.', 'gnn' ), __( 'Bring us a strategic choice, a process that keeps slowing down, or a programme that needs direction.', 'gnn' ) ),
+		gnn_advisory_band( 'detail', $rows ),
+		gnn_advisory_band(
 			'models',
 			array(
 				gnn_st_head( __( 'Engagement models', 'gnn' ), __( 'Choose the support your team needs.', 'gnn' ) ),
-				gnn_gnnpro_cards(
+				gnn_advisory_cards(
 					array(
 						array( __( 'Focused assessment', 'gnn' ), __( 'Use a two-to-four-week review to establish a baseline and decide where to act.', 'gnn' ) ),
 						array( __( 'Joint delivery team', 'gnn' ), __( 'Plan and deliver a defined programme together, with milestones and a joint handover.', 'gnn' ) ),
 						array( __( 'Ongoing advisory', 'gnn' ), __( 'Reserve regular time with a partner to test decisions and review outcomes.', 'gnn' ) ),
 					),
-					'gnn-gnnpro-grid-three'
+					'gnn-advisory-grid-three'
 				),
 			)
 		),
-		gnn_gnnpro_band(
+		gnn_advisory_band(
 			'faq',
 			array(
 				gnn_st_head( '', __( 'Questions before we start', 'gnn' ) ),
@@ -597,19 +597,19 @@ function gnn_gnnpro_services( array $ids ): array {
 						'selected_icon'        => array( 'value' => '', 'library' => '' ),
 						'selected_active_icon' => array( 'value' => '', 'library' => '' ),
 					),
-					'gnn-gnnpro-toggle'
+					'gnn-advisory-toggle'
 				),
 			)
 		),
-		gnn_gnnpro_cta( $ids, __( 'Scope the work with us.', 'gnn' ), __( 'Share what is changing and when you need to decide. We can recommend a starting point.', 'gnn' ) ),
+		gnn_advisory_cta( $ids, __( 'Scope the work with us.', 'gnn' ), __( 'Share what is changing and when you need to decide. We can recommend a starting point.', 'gnn' ) ),
 	);
 }
 
 /** Build the filterable Case studies page. */
-function gnn_gnnpro_cases( array $ids ): array {
+function gnn_advisory_cases( array $ids ): array {
 	return array(
-		gnn_gnnpro_pagehead( 'cases', __( 'What changed, and how we measured it.', 'gnn' ), __( 'See how clients in four sectors improved the way they operate, from shortening a financial close to moving critical workloads.', 'gnn' ) ),
-		gnn_gnnpro_band(
+		gnn_advisory_pagehead( 'cases', __( 'What changed, and how we measured it.', 'gnn' ), __( 'See how clients in four sectors improved the way they operate, from shortening a financial close to moving critical workloads.', 'gnn' ) ),
+		gnn_advisory_band(
 			'cases',
 			array(
 				gnn_st_h( __( 'Explore the projects', 'gnn' ), 2 ),
@@ -623,12 +623,12 @@ function gnn_gnnpro_cases( array $ids ): array {
 				),
 			)
 		),
-		gnn_gnnpro_cta( $ids, __( 'Working on a similar challenge?', 'gnn' ), __( 'We can help you define the baseline and identify where a first change could make a measurable difference.', 'gnn' ) ),
+		gnn_advisory_cta( $ids, __( 'Working on a similar challenge?', 'gnn' ), __( 'We can help you define the baseline and identify where a first change could make a measurable difference.', 'gnn' ) ),
 	);
 }
 
 /** Build the Careers page. */
-function gnn_gnnpro_careers( array $ids ): array {
+function gnn_advisory_careers( array $ids ): array {
 	$contact = gnn_st_link( $ids, 'contact' );
 	$roles   = array();
 	foreach ( array(
@@ -638,7 +638,7 @@ function gnn_gnnpro_careers( array $ids ): array {
 		array( __( 'Programme analyst', 'gnn' ), __( 'Transformation', 'gnn' ), __( 'Manchester, hybrid', 'gnn' ) ),
 	) as $role ) {
 		$roles[] = gnn_st_c(
-			'gnn-gnnpro-role',
+			'gnn-advisory-role',
 			array(
 				gnn_st_h( $role[0], 3 ),
 				gnn_st_p( $role[1] ),
@@ -651,14 +651,14 @@ function gnn_gnnpro_careers( array $ids ): array {
 	}
 
 	return array(
-		gnn_gnnpro_pagehead( 'careers', __( 'Do work you can see through.', 'gnn' ), __( 'Join advisers who stay close to clients, share what they learn and take responsibility for what changes.', 'gnn' ) ),
-		gnn_gnnpro_band(
+		gnn_advisory_pagehead( 'careers', __( 'Do work you can see through.', 'gnn' ), __( 'Join advisers who stay close to clients, share what they learn and take responsibility for what changes.', 'gnn' ) ),
+		gnn_advisory_band(
 			'culture',
 			array(
 				gnn_st_c(
-					'gnn-gnnpro-split',
+					'gnn-advisory-split',
 					array(
-						gnn_gnnpro_image( 'careers' ),
+						gnn_advisory_image( 'careers' ),
 						gnn_st_c(
 							'gnn-copy',
 							array(
@@ -673,11 +673,11 @@ function gnn_gnnpro_careers( array $ids ): array {
 				),
 			)
 		),
-		gnn_gnnpro_band(
+		gnn_advisory_band(
 			'benefits',
 			array(
 				gnn_st_head( '', __( 'How we support your work.', 'gnn' ) ),
-				gnn_gnnpro_cards(
+				gnn_advisory_cards(
 					array(
 						array( __( 'Hybrid working', 'gnn' ), __( 'Plan office, client and home days with your team around the work you need to do together.', 'gnn' ) ),
 						array( __( 'Learning budget', 'gnn' ), __( 'Use an annual allowance and protected time for training and qualifications.', 'gnn' ) ),
@@ -686,18 +686,18 @@ function gnn_gnnpro_careers( array $ids ): array {
 						array( __( 'Family leave', 'gnn' ), __( 'Use enhanced parental leave and agree a gradual return with your manager.', 'gnn' ) ),
 						array( __( 'Pension and wellbeing', 'gnn' ), __( 'Receive employer pension contributions and access to confidential wellbeing support.', 'gnn' ) ),
 					),
-					'gnn-gnnpro-grid-three'
+					'gnn-advisory-grid-three'
 				),
 			)
 		),
-		gnn_gnnpro_band(
+		gnn_advisory_band(
 			'roles',
 			array(
 				gnn_st_head( '', __( 'Open roles', 'gnn' ) ),
-				gnn_st_c( 'gnn-gnnpro-role-list', $roles, true ),
+				gnn_st_c( 'gnn-advisory-role-list', $roles, true ),
 			)
 		),
-		gnn_gnnpro_band(
+		gnn_advisory_band(
 			'careers-cta',
 			array(
 				gnn_st_h( __( 'Interested in working with us?', 'gnn' ), 2 ),
@@ -709,25 +709,25 @@ function gnn_gnnpro_careers( array $ids ): array {
 }
 
 /** Build the Insights page. */
-function gnn_gnnpro_news( array $ids ): array {
+function gnn_advisory_news( array $ids ): array {
 	return array(
-		gnn_gnnpro_pagehead( 'news', __( 'Field notes on better decisions.', 'gnn' ), __( 'Practical ways to set a baseline, organise change and make progress visible to the people doing the work.', 'gnn' ) ),
-		gnn_gnnpro_band( 'news', array( gnn_st_h( __( 'Latest articles', 'gnn' ), 2 ), gnn_gnnpro_posts( 12 ) ) ),
-		gnn_gnnpro_cta( $ids, __( 'Put an idea to work.', 'gnn' ), __( 'Tell us where you want to apply it and what could get in the way.', 'gnn' ) ),
+		gnn_advisory_pagehead( 'news', __( 'Field notes on better decisions.', 'gnn' ), __( 'Practical ways to set a baseline, organise change and make progress visible to the people doing the work.', 'gnn' ) ),
+		gnn_advisory_band( 'news', array( gnn_st_h( __( 'Latest articles', 'gnn' ), 2 ), gnn_advisory_posts( 12 ) ) ),
+		gnn_advisory_cta( $ids, __( 'Put an idea to work.', 'gnn' ), __( 'Tell us where you want to apply it and what could get in the way.', 'gnn' ) ),
 	);
 }
 
 /** Build Contact using the theme's contact details and a form placement area. */
-function gnn_gnnpro_contact(): array {
+function gnn_advisory_contact(): array {
 	$email = sanitize_email( (string) gnn_option( 'company_email' ) );
 
 	return array(
-		gnn_gnnpro_pagehead( 'contact', __( 'Tell us what you need to move forward.', 'gnn' ), __( 'For project enquiries, share the decision or delivery problem, who is involved and any timing constraints.', 'gnn' ) ),
-		gnn_gnnpro_band(
+		gnn_advisory_pagehead( 'contact', __( 'Tell us what you need to move forward.', 'gnn' ), __( 'For project enquiries, share the decision or delivery problem, who is involved and any timing constraints.', 'gnn' ) ),
+		gnn_advisory_band(
 			'contact',
 			array(
 				gnn_st_c(
-					'gnn-gnnpro-contact-layout',
+					'gnn-advisory-contact-layout',
 					array(
 						gnn_st_c(
 							'gnn-copy',
@@ -739,7 +739,7 @@ function gnn_gnnpro_contact(): array {
 							true
 						),
 						gnn_st_c(
-							'gnn-copy gnn-gnnpro-form',
+							'gnn-copy gnn-advisory-form',
 							array(
 								gnn_st_h( __( 'Send a message', 'gnn' ), 2 ),
 								gnn_st_p( __( 'Add your contact form here with the form plugin you use.', 'gnn' ) ),
@@ -750,16 +750,16 @@ function gnn_gnnpro_contact(): array {
 					true
 				),
 				gnn_st_head( '', __( 'Our offices', 'gnn' ) ),
-				gnn_gnnpro_cards(
+				gnn_advisory_cards(
 					array(
 						array( __( 'London', 'gnn' ), __( 'Our main office supports clients in London and southern England. Meetings by appointment.', 'gnn' ) ),
 						array( __( 'Manchester', 'gnn' ), __( 'Our northern office supports clients across the region. Meetings by appointment.', 'gnn' ) ),
 					),
-					'gnn-gnnpro-grid-two'
+					'gnn-advisory-grid-two'
 				),
 			)
 		),
-		gnn_gnnpro_band(
+		gnn_advisory_band(
 			'map',
 			array(
 				gnn_st_c(
@@ -772,10 +772,10 @@ function gnn_gnnpro_contact(): array {
 					true
 				),
 				gnn_st_c(
-					'gnn-gnnpro-map-graphic',
+					'gnn-advisory-map-graphic',
 					array(
-						gnn_st_p( __( 'Manchester', 'gnn' ), 'gnn-gnnpro-map-pin gnn-gnnpro-map-north' ),
-						gnn_st_p( __( 'London', 'gnn' ), 'gnn-gnnpro-map-pin gnn-gnnpro-map-south' ),
+						gnn_st_p( __( 'Manchester', 'gnn' ), 'gnn-advisory-map-pin gnn-advisory-map-north' ),
+						gnn_st_p( __( 'London', 'gnn' ), 'gnn-advisory-map-pin gnn-advisory-map-south' ),
 					),
 					true
 				),

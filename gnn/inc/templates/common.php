@@ -16,21 +16,13 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param string $profile Design key.
  */
 function gnn_st_pages( $profile ) {
-	switch ( $profile ) {
-		case 'architecture':
-			return gnn_st_pages_architecture();
-		default:
-			$demo = function_exists( 'gnn_demo_get' ) ? gnn_demo_get( (string) $profile ) : null;
-			if ( $demo && is_callable( $demo['pages'] ) ) {
-				$pages = call_user_func( $demo['pages'] );
-				return is_array( $pages ) ? $pages : array();
-			}
-			return array();
-	}
+	$demo  = gnn_demo_get( (string) $profile );
+	$pages = $demo ? call_user_func( $demo['pages'] ) : array();
+	return is_array( $pages ) ? $pages : array();
 }
 
 /**
- * Whether a design has a bundled one-step demo with its own sample records (not Architecture).
+ * Whether a design is registered for complete installation.
  *
  * @param string $profile Design key.
  */
@@ -352,10 +344,6 @@ function gnn_st_page_head( $scope, $eyebrow, $title, $lead ) {
  * @return array
  */
 function gnn_st_page( $profile, $key, $ids, $data = array(), $group = 0 ) {
-	$fn = 'gnn_st_' . $profile . '_' . $key;
-	if ( function_exists( $fn ) ) {
-		return $fn( $ids );
-	}
 	$demo = function_exists( 'gnn_demo_get' ) ? gnn_demo_get( (string) $profile ) : null;
 	if ( $demo && is_callable( $demo['page'] ) ) {
 		$elements = call_user_func( $demo['page'], (string) $key, (array) $ids, (array) $data, $group );

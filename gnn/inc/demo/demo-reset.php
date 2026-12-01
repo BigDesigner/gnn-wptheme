@@ -111,7 +111,7 @@ function gnn_demo_replace_start( $profile, $confirmed, $revision ) {
 		if ( is_wp_error( $validated ) ) {
 			return $validated;
 		}
-	} elseif ( ( 'architecture' !== $profile && ! gnn_dp_has( $profile ) ) || ! gnn_starter_elementor_available() ) {
+	} elseif ( ! gnn_dp_has( $profile ) || ! gnn_starter_elementor_available() ) {
 		return new WP_Error( 'gnn_demo_editor', __( 'This demo requires Elementor.', 'gnn' ) );
 	}
 	foreach ( array( 'publish_pages', 'edit_pages', 'edit_posts', 'upload_files' ) as $capability ) {
@@ -121,11 +121,6 @@ function gnn_demo_replace_start( $profile, $confirmed, $revision ) {
 	}
 	foreach ( gnn_dp_has( $profile ) ? gnn_dp_images( $profile ) : array() as $name ) {
 		if ( ! gnn_dp_media_file( $profile, $name ) ) {
-			return new WP_Error( 'gnn_demo_image', __( 'A demo image is missing. Reinstall the theme.', 'gnn' ) );
-		}
-	}
-	foreach ( $package || gnn_dp_has( $profile ) ? array() : range( 0, 28 ) as $number ) {
-		if ( 5 !== $number && ! is_readable( get_template_directory() . '/assets/images/demo/architecture/image-' . sprintf( '%02d', $number ) . '.jpg' ) ) {
 			return new WP_Error( 'gnn_demo_image', __( 'A demo image is missing. Reinstall the theme.', 'gnn' ) );
 		}
 	}
@@ -190,7 +185,7 @@ function gnn_demo_replace_start( $profile, $confirmed, $revision ) {
  */
 function gnn_demo_clear_references() {
 	wp_cache_set( 'last_changed', microtime(), 'terms' );
-	$complete_options = array( 'gnn_demo_architecture_complete', 'gnn_demo_pro_complete', 'gnn_demo_commerce_complete', 'gnn_demo_design_complete', 'gnn_demo_slide_group_commerce', 'gnn_elementor_templates_installed', 'gnn_usage_index_pending' );
+	$complete_options = array( 'gnn_elementor_templates_installed', 'gnn_usage_index_pending' );
 	if ( function_exists( 'gnn_demo_registry' ) ) {
 		foreach ( array_keys( gnn_demo_registry() ) as $demo_key ) {
 			$complete_options[] = 'gnn_demo_' . $demo_key . '_complete';
@@ -347,16 +342,12 @@ function gnn_demo_replace_step( $job_id ) {
 		if ( 0 === strpos( $job['profile'], 'package-' ) ) {
 			return gnn_package_import_step( $job );
 		}
-		// Generate one attachment's derivatives per request before saving the page graph.
+		// Prepare at most one attachment per request for demos that opt in.
+		$demo   = gnn_demo_get( $job['profile'] );
 		$cursor = (int) ( $job['media_cursor'] ?? 0 );
-		if ( gnn_dp_has( $job['profile'] ) ) {
-			$cursor = 29;
-		}
-		if ( 5 === $cursor ) {
-			++$cursor;
-		}
-		if ( 28 >= $cursor ) {
-			$media = gnn_demo_media( $cursor, __( 'Architecture / Selected projects', 'gnn' ) );
+		$images = gnn_dp_images( $job['profile'] );
+		if ( $demo['prepare_media'] && isset( $images[ $cursor ] ) ) {
+			$media = call_user_func( $demo['prepare_media'], $images[ $cursor ] );
 			if ( is_wp_error( $media ) ) {
 				return $media;
 			}

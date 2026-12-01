@@ -4,7 +4,7 @@ Tags: e-commerce, blog, one-column, two-columns, right-sidebar, custom-colors, c
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.16.1
+Stable tag: 2.17.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,7 +56,7 @@ Alternatively, use Elementor's Shortcode widget with [rev_slider alias="your-ali
 == Setup and shared content ==
 
 GNN > Setup wizard offers Ready-made site and Start from scratch.
-Ready-made sites use Elementor Free. Choose GNNdefault, GNNpro, GNNagency, GNNonepage or GNNarchitecture. Importing draft pages from the workspace preserves existing content, homepage and menus.
+Ready-made sites use Elementor Free. Choose GNN Core, GNN Advisory, GNN Studio, GNN Launch or GNN Monograph. Importing draft pages from the workspace preserves existing content, homepage and menus.
 
 Start from scratch applies selected header/footer, fonts and accent settings
 without creating sample content. GNN > Plugins provides installation/activation
@@ -121,9 +121,9 @@ contents and third-party tracking plugins require their own consent configuratio
 Choose external delivery when a separate integration owns tracking. Turning off the
 theme loader does not remove tags installed outside the theme.
 
-== Architecture starter ==
+== Monograph starter ==
 
-Choose GNNarchitecture under Setup wizard > Ready-made site and select Install
+Choose GNN Monograph under Setup wizard > Ready-made site and select Install
 demo site. Delete and apply permanently removes existing pages, posts, projects,
 albums, slides, menus, comments, orders and media files before installing the demo.
 Active theme, plugin activation/settings and user accounts remain in place.
@@ -198,12 +198,16 @@ This theme is distributed through GitHub/private ZIP, not WordPress.org.
 
 == Changelog ==
 
+= 2.17.0 =
+* Ready-made designs are renamed: GNN Core, GNN Advisory, GNN Studio, GNN Launch and GNN Monograph. GNN Monograph is now listed with the other four.
+* Portfolios, products, galleries, slides, shared blocks, the client and designer roles and the demo import now come from the GNN Content plugin. Install and activate GNN Content to use them.
+
 = 2.16.1 =
 * Add user documentation in English and Turkish.
-* GNNpro: the leadership statement card stacks its image above the text, and the contact form heading uses the card heading size.
+* GNN Advisory: the leadership statement card stacks its image above the text, and the contact form heading uses the card heading size.
 
 = 2.16.0 =
-* Removed the unfinished ready-made designs. The theme now ships GNNdefault, GNNpro, GNNagency, GNNonepage and GNNarchitecture. Sites that used a removed design keep their content and use the base look.
+* Removed the unfinished ready-made designs. The theme now ships GNN Core, GNN Advisory, GNN Studio, GNN Launch and GNN Monograph. Sites that used a removed design keep their content and use the base look.
 
 = 2.15.2 =
 * Add visible hover and keyboard focus feedback to the four featured demo menus.
@@ -224,7 +228,7 @@ This theme is distributed through GitHub/private ZIP, not WordPress.org.
 * Fix saving registered starter designs in Theme Settings.
 * Add a visibility switch for the header action button.
 * Use a single search icon inside the header search field across header layouts.
-* Refresh the GNNonepage hero with a frameless product stage and a scroll-driven 360-degree product illustration.
+* Refresh the GNN Launch hero with a frameless product stage and a scroll-driven 360-degree product illustration.
 * Add separate light and dark header background colors.
 * Keep the header background behind both rows in the stacked layout.
 
@@ -232,8 +236,8 @@ This theme is distributed through GitHub/private ZIP, not WordPress.org.
 * Synchronize the theme update button with the WordPress update list.
 
 = 2.14.0 =
-* Four new flagship ready-made sites: GNNdefault (versatile business), GNNpro (corporate and consulting), GNNagency (creative studio, dark first) and GNNonepage (single-page product launch). Each has its own pages, sample content, images, and light and dark styling.
-* Ready-made sites shows the four flagship designs first; earlier designs are listed under "Other designs". The original GNNpro is now GNNpro Classic and the GNNagency template is GNNagency Classic.
+* Four new flagship ready-made sites: GNN Core (versatile business), GNN Advisory (corporate and consulting), GNN Studio (creative studio, dark first) and GNN Launch (single-page product launch). Each has its own pages, sample content, images, and light and dark styling.
+* Ready-made sites shows the four flagship designs first; earlier designs are listed under "Other designs". The original GNN Advisory is now GNN Advisory Classic and the GNN Studio template is GNN Studio Classic.
 * Ready-made sites can now be added from a single file in inc/demos/ through the gnn_register_demos action.
 * Theme settings are grouped into cards with quick jump links, a save bar that stays visible and switches that stay beside their labels on phones.
 
@@ -254,11 +258,11 @@ This theme is distributed through GitHub/private ZIP, not WordPress.org.
 * Fixed the panel Update button opening "The theme is at the latest version" when WordPress had not refreshed its own update list yet; the list is now refreshed before the button is shown.
 
 = 2.12.1 =
-* GNNarchitecture is redesigned as a native Elementor Free site with a new editorial language: full-bleed slider, mono captions, light display type, numbered sections and a dark closing band. Existing pages and sample content are not rewritten.
+* GNN Monograph is redesigned as a native Elementor Free site with a new editorial language: full-bleed slider, mono captions, light display type, numbered sections and a dark closing band. Existing pages and sample content are not rewritten.
 * Starter pages for sections now share one page generator for all four designs; new installs title the portfolio page "Projects".
 
 = 2.12.0 =
-* GNNpro, GNNcommerce and GNNdesign are rebuilt as distinct Elementor Free starter sites with their own header, hero, sections, cards, typography and sample content. Each has a complete demo install (WooCommerce required for GNNcommerce).
+* GNN Advisory, GNNcommerce and GNNdesign are rebuilt as distinct Elementor Free starter sites with their own header, hero, sections, cards, typography and sample content. Each has a complete demo install (WooCommerce required for GNNcommerce).
 * New header styles: Shop (search field with a category row) and Floating (centered glass bar). New option to show a search field in the header.
 * Added Slider Revolution support: choose it as the front-page hero, with a fallback to the GNN Slider when the plugin is missing. Real plugin compatibility is not verified.
 * Starter styles now load only on starter sites and pages; switching designs resets header options.
@@ -353,17 +357,17 @@ This theme is distributed through GitHub/private ZIP, not WordPress.org.
 * Added responsive collection appearance controls, project ordering, exclusions and related projects.
 * Added shared-block roles, compatible region choices and direct editing links.
 * Added visual header selection and on-demand connection, media and editor checks in Maintenance.
-* New Architecture imports use native grid controls where supported; edited existing pages are retained.
+* New Monograph imports use native grid controls where supported; edited existing pages are retained.
 
 = 2.5.3 =
 * Fixed authorized Elementor previews for shared blocks without rendering assigned regions twice.
 * Removed saved grid layouts and Overview; moved System status into Maintenance and simplified menu labels/order.
 * Improved contrast of the update action in the settings header.
-* Removed duplicate in-content Architecture navigation; existing demo navigation is hidden without rewriting edited pages.
+* Removed duplicate in-content Monograph navigation; existing demo navigation is hidden without rewriting edited pages.
 * Removed the visible slide rotation toggle while preserving slide navigation and focus/hover motion handling.
-* Removed heading-level width restrictions from editable Architecture Elementor headings.
+* Removed heading-level width restrictions from editable Monograph Elementor headings.
 * Preserved starter text alignment and wrapping button-container layout during Elementor import.
-* Corrected Architecture widget placement and nested image wrappers.
+* Corrected Monograph widget placement and nested image wrappers.
 
 = 2.5.2 =
 * Paced demo installation and reset requests to avoid request bursts.
@@ -375,7 +379,7 @@ This theme is distributed through GitHub/private ZIP, not WordPress.org.
 * Removed the blanket must-use plugin restriction from WordPress reset and validated local custom media directories.
 
 = 2.5.0 =
-* Added an explicitly confirmed complete Architecture demo with published Elementor pages, portfolio projects, galleries, slides, journal posts and local images.
+* Added an explicitly confirmed complete Monograph demo with published Elementor pages, portfolio projects, galleries, slides, journal posts and local images.
 * Connected demo homepage, menus, blog and shared footer; repeated installation preserves customer edits and avoids duplicate records.
 * Simplified administration navigation around the WordPress sidebar and aligned management page headers and setting rows across screen sizes.
 * Improved accessible control labels and localized save notifications.
@@ -394,7 +398,7 @@ This theme is distributed through GitHub/private ZIP, not WordPress.org.
 
 = 2.3.2 =
 * Rename the site workspace to Setup wizard and add a native WordPress Elementor install/activation shortcut.
-* Add original local concept preview artwork for GNNpro, GNNcommerce and GNNdesign, matching the existing Architecture profile card.
+* Add original local concept preview artwork for GNN Advisory, GNNcommerce and GNNdesign, matching the existing Monograph profile card.
 
 
 = 2.3.1 =
@@ -403,16 +407,16 @@ This theme is distributed through GitHub/private ZIP, not WordPress.org.
 
 
 = 2.3.0 =
-* Four ready-made Elementor sites: GNNpro, GNNcommerce, GNNdesign and GNNarchitecture.
+* Four ready-made Elementor sites: GNN Advisory, GNNcommerce, GNNdesign and GNN Monograph.
 * Central project categories, automatic portfolio and project navigation, independent albums and project galleries; Free Elementor query widgets.
 * Explicit presentation reset and reviewed cleanup of unchanged imported drafts; customer content and integrations preserved.
 * Starter imports create only selected page documents; automatic legacy Elementor library population disabled.
 
 
 = 2.2.0 =
-* Add Architecture design profile and ten connected native-block draft pages for studios and construction businesses.
+* Add Monograph design profile and ten connected native-block draft pages for studios and construction businesses.
 * Include a two-column portfolio with accessible category filters, a native gallery and four project-detail studies.
-* Bundle original architectural illustrations and reusable Architecture block patterns with editor styling.
+* Bundle original architectural illustrations and reusable Monograph block patterns with editor styling.
 * Preserve existing pages, content edits, menu assignments and homepage settings during repeat installation.
 
 = 2.1.0 =
@@ -743,7 +747,7 @@ This theme is distributed through GitHub/private ZIP, not WordPress.org.
 
 == Ready-made Elementor sites ==
 
-Site workspace offers GNNdefault, GNNpro, GNNagency, GNNonepage and GNNarchitecture. Activate Elementor Free before importing. Imports create editable draft pages and preserve the homepage and menus. Preview installed drafts before publishing. Existing Gutenberg content remains supported.
+Site workspace offers GNN Core, GNN Advisory, GNN Studio, GNN Launch and GNN Monograph. Activate Elementor Free before importing. Imports create editable draft pages and preserve the homepage and menus. Preview installed drafts before publishing. Existing Gutenberg content remains supported.
 
 Portfolio projects and categories are managed under GNN. Publish a project to add it to live portfolio queries; category selection and pagination are automatic. Single project pages show native title, featured image, facts, editable body, central gallery and category-based previous/next links. Use featured images, excerpts, order and native editor content to customize projects. Project categories are shared across profiles.
 

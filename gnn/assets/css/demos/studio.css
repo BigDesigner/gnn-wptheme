@@ -1,0 +1,695 @@
+/* GNN Studio */
+.gnn-studio,
+.gnn-site-studio {
+	--studio-edge: clamp(20px, 4.5vw, 72px);
+	--studio-small: clamp(12px, 1.5vw, 22px);
+	--studio-gap: clamp(20px, 3.2vw, 48px);
+	--studio-large: clamp(38px, 6vw, 88px);
+	--studio-section: clamp(66px, 9vw, 136px);
+	--studio-display: clamp(54px, 10.4vw, 144px);
+	--studio-heading: clamp(38px, 6vw, 90px);
+	--studio-subhead: clamp(24px, 3vw, 44px);
+	--studio-lime: #c6f432;
+	--studio-ink: #11140a;
+}
+
+.elementor .e-con.gnn-st.gnn-studio {
+	padding-block: var(--studio-section);
+	background-color: var(--bg);
+	color: var(--fg);
+}
+
+.elementor .gnn-studio .e-con.gnn-st.gnn-wrap {
+	max-width: 1600px;
+	padding-inline: var(--studio-edge);
+}
+
+.gnn-studio .elementor-heading-title {
+	font-weight: 700;
+	line-height: 1.02;
+	letter-spacing: 0;
+}
+
+/* Elementor's kit uses its global primary colour for headings. */
+.elementor .gnn-studio .elementor-widget-heading .elementor-heading-title {
+	color: var(--studio-title, var(--fg));
+}
+
+.gnn-studio h1.elementor-heading-title {
+	font-size: var(--studio-display);
+	line-height: .9;
+}
+
+.gnn-studio h2.elementor-heading-title {
+	font-size: var(--studio-heading);
+}
+
+.gnn-studio h3.elementor-heading-title {
+	font-size: var(--studio-subhead);
+}
+
+.gnn-studio .elementor-widget-text-editor :is(p, li) {
+	max-width: 66ch;
+}
+
+.gnn-studio .gnn-lead p {
+	font-size: clamp(17px, 1.7vw, 23px);
+	line-height: 1.5;
+}
+
+.gnn-studio .gnn-eyebrow p,
+.gnn-studio .gnn-studio-index p,
+.gnn-studio .gnn-num p {
+	color: var(--fg);
+	font: 700 12px/1.4 var(--font-body);
+	letter-spacing: 0;
+	text-transform: uppercase;
+}
+
+.gnn-studio .gnn-eyebrow p::before {
+	display: inline-block;
+	width: 20px;
+	height: 3px;
+	margin-inline-end: 9px;
+	vertical-align: middle;
+	background: var(--studio-lime);
+	content: '';
+}
+
+.elementor .gnn-studio .e-con.gnn-st.gnn-head,
+.elementor .gnn-studio .e-con.gnn-st.gnn-headrow > .elementor-widget {
+	max-width: none;
+	margin-block-end: var(--studio-gap);
+}
+
+.gnn-studio .elementor-widget-button .elementor-button {
+	min-height: 44px;
+	border-radius: 0;
+}
+
+.gnn-studio .gnn-link .elementor-button {
+	color: var(--fg);
+	border-block-end: 2px solid var(--studio-lime);
+}
+
+.gnn-studio :is(a, button):focus-visible,
+.gnn-site-studio .gnn-header-controls :is(a, button):focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 4px;
+}
+
+/* The hero stays dark so the image and text use the same contrast in both modes. */
+.elementor .e-con.gnn-st.gnn-studio-hero {
+	--bg: #111210;
+	--fg: #f5f4ee;
+	--fg2: #e0e2d8;
+	--accent: var(--studio-lime);
+	--accent-ink: #11140a;
+	--studio-title: var(--studio-lime);
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	align-items: end;
+	min-height: clamp(610px, 56vw, 860px);
+	padding-block: clamp(124px, 14vw, 212px) var(--studio-large);
+}
+
+.gnn-studio-hero .gnn-studio-hero-image,
+.gnn-studio-hero::after {
+	position: absolute;
+	inset: 0;
+}
+
+.gnn-studio-hero .gnn-studio-hero-image {
+	z-index: -2;
+}
+
+.gnn-studio-hero::after {
+	z-index: -1;
+	background:
+		linear-gradient(180deg, rgba(12, 13, 12, .9), transparent 25%, transparent 62%, rgba(12, 13, 12, .76)),
+		linear-gradient(90deg, rgba(12, 13, 12, .94), rgba(12, 13, 12, .65) 43%, transparent 82%);
+	pointer-events: none;
+	content: '';
+}
+
+.gnn-studio-hero-image .elementor-widget-container,
+.gnn-studio-hero-image img {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.gnn-studio .gnn-studio-hero-image img {
+	object-fit: cover;
+	object-position: 62% center;
+}
+
+.elementor .gnn-studio-hero .e-con.gnn-st.gnn-studio-hero-copy,
+.elementor .gnn-studio .e-con.gnn-st.gnn-studio-hero-note {
+	display: grid;
+	justify-items: start;
+	gap: var(--studio-small);
+}
+
+.gnn-studio-hero h1.elementor-heading-title {
+	max-width: 10ch;
+	margin-block: var(--studio-small);
+}
+
+.gnn-studio-hero .gnn-lead p {
+	max-width: 32ch;
+}
+
+.elementor .e-con.gnn-st.gnn-studio-marquee {
+	overflow: hidden;
+	padding-block: var(--studio-small);
+	background: var(--studio-lime);
+}
+
+.gnn-studio-marquee .elementor-widget-text-editor p {
+	max-width: none;
+	overflow: hidden;
+	color: var(--studio-ink);
+	font: 700 clamp(12px, 2.4vw, 35px)/1.25 var(--font-heading);
+	text-align: center;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+@media (min-width: 650px) and (prefers-reduced-motion: no-preference) {
+	.gnn-studio-marquee .elementor-widget-text-editor {
+		animation: gnn-studio-marquee 4.8s ease-out both;
+	}
+}
+
+@keyframes gnn-studio-marquee {
+	from { transform: translateX(11%); }
+	to { transform: translateX(0); }
+}
+
+/* Offset each pair while keeping the project reading order. */
+.elementor .gnn-studio .e-con.gnn-st.gnn-studio-projects {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: var(--studio-large) var(--studio-gap);
+	align-items: start;
+}
+
+.elementor .gnn-studio .e-con.gnn-st.gnn-studio-project {
+	grid-column: span 5;
+	display: grid;
+	gap: var(--studio-small);
+}
+
+.elementor .gnn-studio .e-con.gnn-st.gnn-studio-project:nth-child(even) {
+	grid-column: span 7;
+	margin-block-start: clamp(30px, 8vw, 124px);
+}
+
+.elementor .gnn-studio .e-con.gnn-st.gnn-studio-project:nth-child(4n + 3) {
+	margin-block-start: var(--studio-large);
+}
+
+.elementor .gnn-studio .e-con.gnn-st.gnn-studio-project:nth-child(4n + 4) {
+	margin-block-start: 0;
+}
+
+.gnn-studio-project-image,
+.gnn-studio-studio-image {
+	aspect-ratio: 4 / 5;
+	overflow: hidden;
+	background: var(--bg3);
+}
+
+.gnn-studio-project:nth-child(even) .gnn-studio-project-image {
+	aspect-ratio: 16 / 10;
+}
+
+.gnn-studio :is(.gnn-studio-project-image, .gnn-studio-studio-image) .elementor-widget-container,
+.gnn-studio :is(.gnn-studio-project-image, .gnn-studio-studio-image) img {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.gnn-studio :is(.gnn-studio-project-image, .gnn-studio-studio-image) img {
+	object-fit: cover;
+}
+
+.elementor .gnn-studio .e-con.gnn-st.gnn-studio-project-caption {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 8px var(--studio-small);
+	align-items: end;
+}
+
+.gnn-studio-project-caption > .gnn-eyebrow {
+	grid-column: 1 / -1;
+}
+
+.gnn-studio-project-caption h3.elementor-heading-title {
+	font-size: clamp(22px, 3vw, 44px);
+}
+
+.gnn-studio-project-caption .gnn-link .elementor-button {
+	white-space: nowrap;
+}
+
+.gnn-studio-work .gnn-module-grid {
+	--gnn-module-gap: var(--studio-gap);
+}
+
+.gnn-studio-work .gnn-module-project-image {
+	--gnn-project-ratio: 16 / 10;
+	border-radius: 0;
+}
+
+.gnn-studio-work .gnn-module-filters {
+	margin: 0 0 var(--studio-gap);
+	gap: 8px var(--studio-gap);
+}
+
+.elementor .gnn-studio-work .gnn-content-module :is(.gnn-module-filters a, .gnn-module-pagination a, .gnn-module-project h3 a) {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--fg);
+}
+
+.gnn-studio-work .gnn-module-filters a[aria-current] {
+	border-block-end: 3px solid var(--studio-lime);
+	font-weight: 700;
+}
+
+.gnn-studio-work .gnn-module-kicker {
+	letter-spacing: 0;
+}
+
+.elementor .gnn-studio .gnn-studio-accessible {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Editorial lists, process cards and studio panels. */
+.elementor .e-con.gnn-st:is(.gnn-studio-capabilities, .gnn-studio-recognition, .gnn-studio-faq, .gnn-studio-team, .gnn-studio-pagehead) {
+	background: var(--bg2);
+}
+
+.elementor :is(.gnn-studio-capabilities, .gnn-studio-recognition, .gnn-studio-faq, .gnn-studio-team) > .e-con.gnn-st.gnn-wrap {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+	gap: var(--studio-small) var(--studio-gap);
+	align-items: start;
+}
+
+.gnn-studio-capabilities > .gnn-wrap > .gnn-link {
+	grid-column: 2;
+}
+
+.elementor .gnn-studio .e-con.gnn-st:is(.gnn-studio-row, .gnn-studio-service) {
+	display: grid;
+	grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+	align-items: baseline;
+	gap: var(--studio-small);
+	padding-block: var(--studio-gap);
+	border-block-start: 1px solid var(--line);
+}
+
+.elementor .gnn-studio .gnn-studio-rows-numbered .e-con.gnn-st.gnn-studio-row,
+.elementor .gnn-studio .e-con.gnn-st.gnn-studio-service {
+	grid-template-columns: 2.4rem minmax(0, 1.05fr) minmax(0, 1fr);
+}
+
+.gnn-studio-row h3.elementor-heading-title {
+	font-size: clamp(20px, 2.4vw, 34px);
+}
+
+.gnn-studio-service .elementor-widget-text-editor ul {
+	margin: 0;
+	padding-inline-start: 1.1em;
+}
+
+.elementor .gnn-studio :is(.gnn-studio-steps, .gnn-cols-3) .e-con.gnn-st.gnn-card {
+	background: transparent;
+	border: 0;
+	border-block-start: 1px solid var(--line);
+	padding: var(--studio-small) 0 0;
+}
+
+.gnn-studio .gnn-card h3.elementor-heading-title {
+	font-size: clamp(23px, 2.75vw, 40px);
+}
+
+.elementor .e-con.gnn-st.gnn-studio-studio-band {
+	background: var(--bg2);
+	padding-block: 0;
+}
+
+.elementor .gnn-studio-studio-band > .e-con.gnn-st.gnn-wrap {
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+	max-width: 1600px;
+	padding-inline: 0;
+}
+
+.gnn-studio-studio-band .gnn-studio-studio-image {
+	aspect-ratio: 5 / 4;
+	height: 100%;
+}
+
+.elementor .gnn-studio-studio-band .e-con.gnn-st.gnn-copy {
+	padding: var(--studio-gap) var(--studio-edge);
+}
+
+.elementor .gnn-studio-studio-band .e-con.gnn-st.gnn-head,
+.elementor .gnn-studio-manifesto .e-con.gnn-st.gnn-head {
+	margin-block-end: 0;
+}
+
+.elementor .gnn-studio-manifesto > .e-con.gnn-st.gnn-wrap {
+	display: grid;
+	gap: var(--studio-gap);
+}
+
+.gnn-studio-manifesto h2.elementor-heading-title {
+	max-width: 17ch;
+}
+
+.elementor .e-con.gnn-st.gnn-studio-studio-pair {
+	padding-block-start: 0;
+}
+
+.elementor .gnn-studio-studio-pair > .e-con.gnn-st.gnn-wrap {
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+	align-items: end;
+	gap: var(--studio-gap);
+}
+
+.gnn-studio-studio-pair .gnn-studio-studio-image {
+	aspect-ratio: 4 / 3;
+}
+
+/* Inner page title treatments. */
+.elementor .e-con.gnn-st.gnn-studio-pagehead {
+	border-block-end: 1px solid var(--line);
+}
+
+.elementor .gnn-studio-pagehead > .e-con.gnn-st.gnn-wrap {
+	display: grid;
+	gap: var(--studio-gap);
+}
+
+.gnn-studio-pagehead h1.elementor-heading-title {
+	max-width: 12ch;
+}
+
+.gnn-studio-pagehead-work h1.elementor-heading-title {
+	max-width: 10ch;
+}
+
+.gnn-studio-pagehead-services .gnn-lead,
+.gnn-studio-pagehead-journal .gnn-lead {
+	max-width: 46ch;
+	justify-self: end;
+}
+
+.gnn-studio-pagehead-studio h1.elementor-heading-title {
+	max-width: 14ch;
+}
+
+/* Native live posts block. */
+.gnn-studio-journal .wp-block-latest-posts {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--studio-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.gnn-studio-journal .wp-block-latest-posts > li {
+	min-width: 0;
+	padding-block-end: var(--studio-small);
+	border-block-end: 1px solid var(--line);
+	overflow: visible;
+}
+
+.gnn-studio-journal .wp-block-latest-posts__featured-image {
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	margin-block-end: var(--studio-small);
+	background: var(--bg3);
+}
+
+.gnn-studio-journal .wp-block-latest-posts__featured-image img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.elementor .gnn-studio-journal .wp-block-latest-posts a.wp-block-latest-posts__post-title {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--fg);
+	font: 700 clamp(22px, 2.6vw, 38px)/1.12 var(--font-heading);
+	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+
+.elementor .gnn-studio-journal .wp-block-latest-posts a.wp-block-latest-posts__post-title:is(:hover, :focus-visible) {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: .16em;
+}
+
+.gnn-studio-journal .wp-block-latest-posts__post-date,
+.gnn-studio-journal .wp-block-latest-posts__post-excerpt {
+	margin-block: 12px 0;
+	color: var(--fg2);
+}
+
+/* Closing invitation and Contact. */
+.elementor .e-con.gnn-st.gnn-studio-cta {
+	--bg: var(--studio-lime);
+	--fg: var(--studio-ink);
+	--fg2: var(--studio-ink);
+	--accent-text: var(--studio-ink);
+}
+
+.elementor .gnn-studio-cta > .e-con.gnn-st.gnn-wrap {
+	display: grid;
+	gap: var(--studio-small);
+}
+
+.gnn-studio-cta h2.elementor-heading-title {
+	font-size: var(--studio-display);
+}
+
+.elementor .gnn-studio-cta :is(.gnn-eyebrow p, .elementor-widget-button .elementor-button) {
+	color: var(--studio-ink);
+}
+
+.gnn-studio-cta .gnn-eyebrow p::before {
+	background: currentColor;
+}
+
+.gnn-studio-cta .gnn-link .elementor-button {
+	border-color: currentColor;
+}
+
+.gnn-studio .gnn-studio-mail .elementor-button {
+	justify-content: flex-start;
+	max-width: 100%;
+	padding: 8px 0;
+	text-align: start;
+	background: transparent;
+	color: var(--fg);
+	font: 500 clamp(22px, 6vw, 88px)/1.1 var(--font-heading);
+	overflow-wrap: anywhere;
+	text-decoration: underline;
+	text-decoration-thickness: .035em;
+	text-underline-offset: .15em;
+}
+
+.gnn-studio-mail .elementor-button-content-wrapper,
+.gnn-studio-mail .elementor-button-text {
+	min-width: 0;
+}
+
+.elementor .e-con.gnn-st.gnn-studio-contact-mail {
+	padding-block: var(--studio-large);
+	border-block-end: 1px solid var(--line);
+}
+
+.elementor .gnn-studio-contact > .e-con.gnn-st.gnn-wrap {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+	align-items: start;
+	gap: var(--studio-gap);
+}
+
+.elementor .gnn-studio .e-con.gnn-st.gnn-studio-enquiry {
+	background: var(--bg2);
+	padding: var(--studio-gap);
+}
+
+.gnn-studio-contact h2.elementor-heading-title {
+	font-size: var(--studio-subhead);
+}
+
+/* Header and footer keep theme controls and navigation. */
+.gnn-site-studio [data-gnn-header] .main-navigation ul.menu > li:is(.current-menu-item, :hover) > a {
+	color: var(--gnn-header-row-fg, var(--gnn-header-fg));
+	text-decoration: underline;
+	text-decoration-color: var(--gnn-header-row-accent, var(--gnn-header-accent, var(--studio-lime)));
+	text-decoration-thickness: 2px;
+	text-underline-offset: .4em;
+}
+
+.gnn-site-studio .gnn-header-controls[data-gnn-header] .header-cta {
+	border-radius: 0;
+}
+
+.gnn-site-studio .gnn-header-shell[data-overlay-active]:not(.is-scrolled):not(.is-interacting) #masthead {
+	--gnn-header-row-accent: var(--gnn-header-overlay-accent, var(--studio-lime));
+}
+
+.gnn-site-studio .gnn-header-shell[data-overlay-active]:not(.is-scrolled):not(.is-interacting) #masthead::before {
+	background: transparent;
+}
+
+/* Compatibility fallback for existing GNN Studio installs created before header_overlay. */
+.gnn-site-studio.home.gnn-header-minimal:not(.gnn-has-topbar) .gnn-header-shell[data-overlay="0"][data-overlay-inherited]:not([data-overlay-active]) {
+	margin-block-end: calc(-1 * var(--gnn-header-stack-h));
+}
+
+.gnn-site-studio.home.gnn-header-minimal:not(.gnn-has-topbar) .gnn-header-shell[data-overlay="0"][data-overlay-inherited]:not([data-overlay-active]):not(.is-scrolled):not(.is-interacting) #masthead {
+	--gnn-header-row-fg: var(--gnn-header-custom-text, #f5f4ee);
+	--gnn-header-row-accent: var(--gnn-header-custom-accent, var(--studio-lime));
+	color: var(--gnn-header-row-fg);
+}
+
+.gnn-site-studio.home.gnn-header-minimal:not(.gnn-has-topbar) .gnn-header-shell[data-overlay="0"][data-overlay-inherited]:not([data-overlay-active]):not(.is-scrolled):not(.is-interacting) #masthead::before {
+	background: transparent;
+	box-shadow: none;
+}
+
+.gnn-site-studio .site-footer__bottom {
+	max-width: 1600px;
+	padding-inline: var(--studio-edge);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.gnn-studio-project-image img {
+		transition: transform .55s ease;
+	}
+
+	.gnn-studio-project:is(:hover, :focus-within) .gnn-studio-project-image img {
+		transform: scale(1.045);
+	}
+}
+
+@media (max-width: 900px) {
+	.elementor :is(.gnn-studio-capabilities, .gnn-studio-recognition, .gnn-studio-faq, .gnn-studio-team) > .e-con.gnn-st.gnn-wrap {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.gnn-studio-capabilities > .gnn-wrap > .gnn-link {
+		grid-column: auto;
+	}
+
+	.elementor .gnn-studio .e-con.gnn-st.gnn-studio-project-caption {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.gnn-studio-project-caption > .gnn-eyebrow {
+		grid-column: auto;
+	}
+
+	.gnn-studio-studio-band .gnn-studio-studio-image {
+		aspect-ratio: 4 / 5;
+	}
+}
+
+@media (max-width: 640px) {
+	.elementor .e-con.gnn-st.gnn-studio-hero {
+		min-height: 610px;
+	}
+
+	.gnn-studio-hero::after {
+		background:
+			linear-gradient(180deg, rgba(12, 13, 12, .94), transparent 22%, rgba(12, 13, 12, .83) 65%, #111210),
+			linear-gradient(90deg, rgba(12, 13, 12, .57), transparent 90%);
+	}
+
+	.gnn-studio-hero h1.elementor-heading-title {
+		font-size: clamp(55px, 13.4vw, 84px);
+	}
+
+	.elementor .gnn-studio .e-con.gnn-st.gnn-studio-projects,
+	.elementor .gnn-studio .e-con.gnn-st.gnn-headrow,
+	.elementor :is(.gnn-studio-studio-band, .gnn-studio-studio-pair, .gnn-studio-contact) > .e-con.gnn-st.gnn-wrap,
+	.gnn-studio-journal .wp-block-latest-posts {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.elementor .gnn-studio .e-con.gnn-st.gnn-headrow {
+		gap: 0;
+	}
+
+	.elementor .gnn-studio .e-con.gnn-st.gnn-headrow > .gnn-head {
+		margin-block-end: var(--studio-small);
+	}
+
+	.elementor .gnn-studio .e-con.gnn-st.gnn-studio-project:nth-child(n) {
+		grid-column: auto;
+		grid-row: auto;
+		margin-block-start: 0;
+	}
+
+	.gnn-studio-project-image,
+	.gnn-studio-studio-band .gnn-studio-studio-image {
+		aspect-ratio: 4 / 3;
+	}
+
+	.gnn-studio-work .gnn-module-grid {
+		--gnn-grid-columns: 1;
+	}
+
+	.elementor .gnn-studio .e-con.gnn-st:is(.gnn-studio-row, .gnn-studio-service),
+	.elementor .gnn-studio .gnn-studio-rows-numbered .e-con.gnn-st.gnn-studio-row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.elementor .gnn-studio .e-con.gnn-st.gnn-studio-steps {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.gnn-studio-pagehead-services .gnn-lead,
+	.gnn-studio-pagehead-journal .gnn-lead {
+		justify-self: start;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.gnn-studio :is(.elementor-button, .gnn-module-cue, img),
+	.gnn-studio .elementor-button::after,
+	.gnn-studio .gnn-module-project-image::after {
+		transition: none;
+	}
+
+	.gnn-studio .gnn-btn-main .elementor-button:hover,
+	.gnn-studio .gnn-link .elementor-button:hover::after,
+	.gnn-studio .gnn-module-cue,
+	.gnn-studio .gnn-module-project:hover .gnn-module-project-image img {
+		transform: none;
+	}
+}
