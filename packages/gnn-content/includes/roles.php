@@ -8,7 +8,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; }
 /** Add only missing roles; preserve custom capabilities. */
-function gnn_register_agency_roles() {
+function gnn_content_create_roles() {
 	$editor = get_role( 'editor' );
 	if ( ! $editor ) {
 		return;
@@ -35,4 +35,3 @@ function gnn_register_agency_roles() {
 		);
 	}
 }
-add_action( 'init', 'gnn_register_agency_roles' );

@@ -180,6 +180,9 @@ function gnn_package_stage( $profile ) {
  * @return array|WP_Error
  */
 function gnn_package_import_step( $job ) {
+	if ( ! gnn_content_ready() ) {
+		return gnn_content_required_error();
+	}
 	$stage = get_option( 'gnn_' . $job['profile'] );
 	if ( ! is_array( $stage ) || ! is_readable( $stage['file'] ) || get_current_user_id() !== $stage['owner'] || ! hash_equals( $stage['site'], home_url( '/' ) ) || ! current_user_can( 'unfiltered_html' ) ) {
 		return gnn_package_error();

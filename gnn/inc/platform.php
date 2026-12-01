@@ -545,7 +545,7 @@ function gnn_platform_fields( $group, $exclude = array(), $only = array(), $titl
 					-1 => __( 'Inherit', 'gnn' ),
 					0  => __( 'Theme default', 'gnn' ),
 				);
-				foreach ( get_posts(
+				foreach ( ( post_type_exists( 'gnn_layout' ) ? get_posts(
 					array(
 						'post_type'   => 'gnn_layout',
 						'numberposts' => 100,
@@ -553,22 +553,30 @@ function gnn_platform_fields( $group, $exclude = array(), $only = array(), $titl
 						'orderby'     => 'title',
 						'order'       => 'ASC',
 					)
-				) as $layout ) {
+				) : array() ) as $layout ) {
 					$choices[ $layout->ID ] = $layout->post_title;
+				}
+				$stored = (int) gnn_option( $key );
+				if ( $stored > 0 && ! isset( $choices[ $stored ] ) ) {
+					$choices[ $stored ] = __( 'Unavailable layout', 'gnn' );
 				}
 				gnn_field_select( $key, $field[0], $choices );
 				break;
 			case 'slide_group':
 				$choices = array( 0 => __( 'All slides', 'gnn' ) );
-				foreach ( get_terms(
+				foreach ( ( taxonomy_exists( 'gnn_slide_group' ) ? get_terms(
 					array(
 						'taxonomy'   => 'gnn_slide_group',
 						'hide_empty' => false,
 					)
-				) as $term ) {
+				) : array() ) as $term ) {
 					if ( $term instanceof WP_Term ) {
 						$choices[ $term->term_id ] = $term->name;
 					}
+				}
+				$stored = (int) gnn_option( $key );
+				if ( $stored > 0 && ! isset( $choices[ $stored ] ) ) {
+					$choices[ $stored ] = (string) $stored;
 				}
 				gnn_field_select( $key, $field[0], $choices );
 				break;
@@ -616,15 +624,3 @@ function gnn_mobile_action_fields() {
 	}
 	echo '<input type="hidden" name="gnn_options[mobile_actions]" data-action-payload value="' . esc_attr( wp_json_encode( $items ) ) . '"><noscript><p>' . esc_html__( 'Action editing requires JavaScript. Existing actions are preserved.', 'gnn' ) . '</p></noscript></fieldset>';
 }
-
-/**
- * Register WOFF2 without permitting arbitrary executable upload types.
- *
- * @param array $mimes Allowed MIME types.
- */
-function gnn_font_upload_mime( $mimes ) {
-	if ( current_user_can( 'manage_options' ) ) {
-		$mimes['woff2'] = 'font/woff2'; }
-	return $mimes;
-}
-add_filter( 'upload_mimes', 'gnn_font_upload_mime' );

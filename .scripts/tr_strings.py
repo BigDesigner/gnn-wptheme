@@ -12223,3 +12223,10 @@ TRANSLATIONS.update({
 TRANSLATIONS.update({
     'Activate Elementor to import pages.': 'Sayfaları içe aktarmak için Elementor’u etkinleştirin.',
 })
+
+# GNN Content plugin recommendation.
+TRANSLATIONS.update({
+    "Activate GNN Content to install this demo.": "Bu demoyu kurmak için GNN Content eklentisini etkinleştirin.",
+    "Update GNN Content for portfolios, galleries and shared blocks.": "Portfolyo, galeri ve ortak bloklar için GNN Content eklentisini güncelleyin.",
+    "Activate GNN Content for portfolios, galleries and shared blocks.": "Portfolyo, galeri ve ortak bloklar için GNN Content eklentisini etkinleştirin.",
+})

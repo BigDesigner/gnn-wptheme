@@ -41,7 +41,7 @@ GNN is a classic (PHP-template) WordPress theme:
    GNN → Slider: create and order the slides.
 4. Appearance → Widgets: add Search / Categories / Recent Posts / Tag Cloud
    to "Sidebar" to reproduce the designed archive sidebar.
-5. Optional: import demo/gnn-demo-content.xml from the theme package via
+5. Optional: import demo/gnn-demo-content.xml from the GNN Content plugin package via
    Tools → Import → WordPress.
 6. Add static front-page content with blocks or Elementor. Latest-posts mode
    uses the blog listing. Designed sections are available as block patterns

@@ -13,10 +13,10 @@ if ( empty( $gnn_slides ) ) {
 }
 
 $gnn_shop_url    = class_exists( 'WooCommerce' ) ? get_permalink( wc_get_page_id( 'shop' ) ) : home_url( '/' );
-$gnn_full_height = (bool) gnn_option( 'slider_full_height' );
+$gnn_full_height = (bool) gnn_content_option( 'slider_full_height' );
 ?>
 
-<section data-autoplay="<?php echo gnn_option( 'slider_autoplay' ) ? '1' : '0'; ?>" data-interval="<?php echo (int) max( 2, (int) gnn_option( 'slider_interval' ) ) * 1000; ?>" class="gnn-hero<?php echo $gnn_full_height ? ' gnn-hero--full-height' : ''; ?>" aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Highlights', 'gnn-content' ); ?>">
+<section data-autoplay="<?php echo gnn_content_option( 'slider_autoplay' ) ? '1' : '0'; ?>" data-interval="<?php echo (int) max( 2, (int) gnn_content_option( 'slider_interval' ) ) * 1000; ?>" class="gnn-hero<?php echo $gnn_full_height ? ' gnn-hero--full-height' : ''; ?>" aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Highlights', 'gnn-content' ); ?>">
 	<div class="gnn-hero__track">
 		<?php foreach ( $gnn_slides as $gnn_index => $gnn_slide ) : ?>
 			<div class="gnn-hero__slide<?php echo 0 === $gnn_index ? ' is-active' : ''; ?>" role="group" aria-roledescription="slide"
@@ -71,7 +71,7 @@ $gnn_full_height = (bool) gnn_option( 'slider_full_height' );
 		<div class="gnn-hero__controls" hidden>
 		<button type="button" class="gnn-hero__arrow gnn-hero__arrow--prev" aria-label="<?php esc_attr_e( 'Previous slide', 'gnn-content' ); ?>">&lsaquo;</button>
 		<button type="button" class="gnn-hero__arrow gnn-hero__arrow--next" aria-label="<?php esc_attr_e( 'Next slide', 'gnn-content' ); ?>">&rsaquo;</button>
-		<?php if ( gnn_option( 'slider_autoplay' ) ) : ?>
+		<?php if ( gnn_content_option( 'slider_autoplay' ) ) : ?>
 			<button type="button" class="gnn-hero__toggle" aria-pressed="false" aria-label="<?php esc_attr_e( 'Pause slides', 'gnn-content' ); ?>"></button>
 		<?php endif; ?>
 		<div class="gnn-hero__dots" role="group" aria-label="<?php esc_attr_e( 'Choose a slide', 'gnn-content' ); ?>">

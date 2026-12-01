@@ -15,7 +15,7 @@
  * All demo copy lives in demo/customizer.json and the WXR file —
  * the theme's templates render nothing hardcoded.
  *
- * @package GNN
+ * @package GNN_Content
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -28,6 +28,9 @@ if ( ! function_exists( 'gnn_apply_demo_setup' ) ) :
 	 * Customizer demo values, permalinks.
 	 */
 	function gnn_apply_demo_setup() {
+		if ( 'gnn' !== get_template() ) {
+			return;
+		}
 		// Static front page + posts page.
 		$home = get_page_by_path( 'home' );
 		$blog = get_page_by_path( 'blog' );
@@ -54,9 +57,9 @@ if ( ! function_exists( 'gnn_apply_demo_setup' ) ) :
 		}
 
 		// Customizer demo values (footer legal) from demo data.
-		$gnn_file = get_parent_theme_file_path( 'demo/customizer.json' );
+		$gnn_file = GNN_CONTENT_PATH . 'demo/customizer.json';
 		if ( is_readable( $gnn_file ) ) {
-			// phpcs:ignore WordPressVIPMinimum.Performance.FetchingRemoteData.FileGetContentsUnknown, WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local theme file, not a remote URL.
+			// phpcs:ignore WordPressVIPMinimum.Performance.FetchingRemoteData.FileGetContentsUnknown, WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin file, not a remote URL.
 			$gnn_data = json_decode( (string) file_get_contents( $gnn_file ), true );
 			if ( is_array( $gnn_data ) ) {
 				foreach ( $gnn_data as $gnn_mod => $gnn_value ) {
@@ -67,8 +70,8 @@ if ( ! function_exists( 'gnn_apply_demo_setup' ) ) :
 			}
 		}
 
-		// Demo hero slides (gnn_slide CPT — see inc/slider.php).
-		if ( function_exists( 'gnn_get_slides' ) && empty( gnn_get_slides() ) ) {
+		// Demo hero slides.
+		if ( post_type_exists( 'gnn_slide' ) && empty( gnn_get_slides() ) ) {
 			$gnn_demo_slides = array(
 				array(
 					'kicker'    => 'Cybersecurity',
@@ -119,16 +122,21 @@ endif;
 
 add_filter(
 	'ocdi/import_files',
-	function () {
+	function ( $imports ) {
+		if ( 'gnn' !== get_template() ) {
+			return $imports;
+		}
 		return array(
 			array(
-				'import_file_name'  => __( 'GNN Demo', 'gnn' ),
-				'local_import_file' => get_parent_theme_file_path( 'demo/gnn-demo-content.xml' ),
-				'import_notice'     => __( 'Install and activate WooCommerce first so the demo products import correctly.', 'gnn' ),
+				'import_file_name'  => __( 'GNN Demo', 'gnn-content' ),
+				'local_import_file' => GNN_CONTENT_PATH . 'demo/gnn-demo-content.xml',
+				'import_notice'     => __( 'Install and activate WooCommerce first so the demo products import correctly.', 'gnn-content' ),
 			),
 		);
 	}
 );
 
 add_action( 'ocdi/after_import', 'gnn_apply_demo_setup' );
-add_filter( 'ocdi/disable_pt_branding', '__return_true' );
+if ( 'gnn' === get_template() ) {
+	add_filter( 'ocdi/disable_pt_branding', '__return_true' );
+}

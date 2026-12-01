@@ -283,33 +283,3 @@ function gnn_configuration_form_revision() {
 function gnn_configuration_revision_field() {
 	echo '<input type="hidden" name="gnn_revision" value="' . esc_attr( gnn_configuration_revision() ) . '">';
 }
-
-/** Register optional agency roles without assigning them to existing users. */
-function gnn_register_agency_roles() {
-	$editor = get_role( 'editor' );
-	if ( ! $editor ) {
-		return;
-	}
-	foreach ( array(
-		'gnn_client'   => array( 'GNN Client', 'gnn_manage_brand' ),
-		'gnn_designer' => array( 'GNN Designer', 'gnn_manage_design' ),
-	) as $name => $profile ) {
-		if ( ! get_role( $name ) ) {
-			$caps                    = $editor->capabilities;
-			$caps['unfiltered_html'] = false;
-			$caps[ $profile[1] ]     = true;
-			add_role( $name, $profile[0], $caps );
-		}
-	}
-	if ( ! get_role( 'gnn_support' ) ) {
-		add_role(
-			'gnn_support',
-			'GNN Support',
-			array(
-				'read'                 => true,
-				'gnn_view_diagnostics' => true,
-			)
-		);
-	}
-}
-add_action( 'admin_init', 'gnn_register_agency_roles' );

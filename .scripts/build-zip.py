@@ -89,13 +89,13 @@ if '--wporg' in sys.argv:
 # The build never mutates the source tree. A stray root-level demo export must
 # already match the shipped copy, otherwise the release would silently diverge.
 _root_demo = os.path.join(ROOT, 'gnn-demo-content.xml')
-_theme_demo = os.path.join(THEME, 'demo', 'gnn-demo-content.xml')
+_plugin_demo = os.path.join(ROOT, 'packages', 'gnn-content', 'demo', 'gnn-demo-content.xml')
 if os.path.exists(_root_demo):
-    with open(_root_demo, 'rb') as a, open(_theme_demo, 'rb') as b:
+    with open(_root_demo, 'rb') as a, open(_plugin_demo, 'rb') as b:
         if a.read() != b.read():
             raise SystemExit('gnn-demo-content.xml at the repository root differs from '
-                             'gnn/demo/gnn-demo-content.xml. Move the intended file into '
-                             'gnn/demo/ (or delete the root copy) and build again.')
+                             'packages/gnn-content/demo/gnn-demo-content.xml. Move the intended file into '
+                             'the plugin demo directory (or delete the root copy) and build again.')
 
 import re
 

@@ -456,6 +456,9 @@ function gnn_install_profile_pages( $profile, $editor, $data = array(), $group =
  * @param bool   $home Selected-work limit.
  */
 function gnn_starter_live_architecture( $content, $home = false ) {
+	if ( ! function_exists( 'gnn_module_block' ) || ! post_type_exists( 'gnn_project' ) ) {
+		return $content;
+	}
 	$map = function ( $blocks ) use ( &$map, $home ) {
 		$result = array();
 		foreach ( $blocks as $block ) {

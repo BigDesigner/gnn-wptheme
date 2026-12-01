@@ -1,4 +1,4 @@
-﻿/* Keep vertical controls visible without creating horizontal scrolling. */
+/* Keep vertical controls visible without creating horizontal scrolling. */
 .gnn-revslider,
 .elementor-widget-shortcode:has(:where(rs-module-wrap, .rev_slider_wrapper)) {
 	position: relative;

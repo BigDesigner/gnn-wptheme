@@ -9,10 +9,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; }
 /** Only one tag owner is emitted; consent is handled before any network request. */
 function gnn_enqueue_consent_tracking() {
-	if ( 'consent' !== gnn_option( 'analytics_delivery' ) ) {
+	if ( 'consent' !== gnn_content_option( 'analytics_delivery' ) ) {
 		return; }
-	$ga4 = preg_match( '/^G-[A-Z0-9]{4,}$/i', (string) gnn_option( 'ga4_id' ) ) ? gnn_option( 'ga4_id' ) : '';
-	$gtm = preg_match( '/^GTM-[A-Z0-9]{4,}$/i', (string) gnn_option( 'gtm_id' ) ) ? gnn_option( 'gtm_id' ) : '';
+	$ga4 = preg_match( '/^G-[A-Z0-9]{4,}$/i', (string) gnn_content_option( 'ga4_id' ) ) ? gnn_content_option( 'ga4_id' ) : '';
+	$gtm = preg_match( '/^GTM-[A-Z0-9]{4,}$/i', (string) gnn_content_option( 'gtm_id' ) ) ? gnn_content_option( 'gtm_id' ) : '';
 	if ( ! $ga4 && ! $gtm ) {
 		return; }
 	// Head placement keeps the consent default ahead of later head code; defer keeps it off the critical path.

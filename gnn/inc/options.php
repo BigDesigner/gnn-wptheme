@@ -628,44 +628,6 @@ function gnn_output_custom_css() {
 }
 add_action( 'wp_enqueue_scripts', 'gnn_output_custom_css', 20 );
 
-/**
- * GA4 / GTM / extra head HTML / head JS output.
- */
-function gnn_output_head_code() {
-	$head_html = (string) gnn_option( 'head_html' );
-	if ( '' !== trim( $head_html ) ) {
-		echo $head_html . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- gated by unfiltered_html on save.
-	}
-
-	$js = trim( (string) gnn_option( 'custom_js_head' ) );
-	if ( '' !== $js ) {
-		echo '<script id="gnn-custom-js-head">' . $js . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- gated by unfiltered_html on save.
-	}
-}
-add_action( 'wp_head', 'gnn_output_head_code', 20 );
-
-/**
- * GTM noscript + after-<body> HTML output.
- */
-function gnn_output_body_open_code() {
-	$body_html = (string) gnn_option( 'body_html' );
-	if ( '' !== trim( $body_html ) ) {
-		echo $body_html . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- gated by unfiltered_html on save.
-	}
-}
-add_action( 'wp_body_open', 'gnn_output_body_open_code', 20 );
-
-/**
- * Footer custom JS output.
- */
-function gnn_output_footer_code() {
-	$js = trim( (string) gnn_option( 'custom_js_footer' ) );
-	if ( '' !== $js ) {
-		echo '<script id="gnn-custom-js-footer">' . $js . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- gated by unfiltered_html on save.
-	}
-}
-add_action( 'wp_footer', 'gnn_output_footer_code', 99 );
-
 // ----- Performance switches (all default ON) ----------------------------------------------------------
 
 /**

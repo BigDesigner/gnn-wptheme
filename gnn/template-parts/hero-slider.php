@@ -8,6 +8,10 @@
 
 if ( empty( $args['embedded'] ) && 'none' === gnn_layout_value( 'hero_style' ) ) {
 	return; }
+if ( ! post_type_exists( 'gnn_slide' ) || ! function_exists( 'gnn_get_slides' ) ) {
+	return;
+}
+
 $gnn_slides = gnn_get_slides( $args['group'] ?? null, $args['limit'] ?? 0 );
 
 if ( empty( $gnn_slides ) ) {

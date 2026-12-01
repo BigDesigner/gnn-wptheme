@@ -188,6 +188,9 @@ function gnn_import_demo_site( $profile, $confirmed = false, $revision = null ) 
 	if ( ! current_user_can( 'manage_options' ) || true !== $confirmed ) {
 		return new WP_Error( 'gnn_demo_confirm', __( 'Confirm the complete site installation.', 'gnn' ) );
 	}
+	if ( ! gnn_content_ready() ) {
+		return gnn_content_required_error();
+	}
 	if ( gnn_dp_has( $profile ) ) {
 		return gnn_dp_import( $profile, $revision );
 	}

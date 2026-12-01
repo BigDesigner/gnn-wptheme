@@ -56,7 +56,6 @@ function gnn_gnnpro_register(): void {
 			'preview'     => 'assets/images/demo/gnnpro/preview.jpg',
 		)
 	);
-	add_shortcode( 'gnn_gnnpro_posts', 'gnn_gnnpro_render_posts' );
 	add_action( 'add_attachment', 'gnn_gnnpro_seed_image_alt' );
 }
 add_action( 'gnn_register_demos', 'gnn_gnnpro_register' );

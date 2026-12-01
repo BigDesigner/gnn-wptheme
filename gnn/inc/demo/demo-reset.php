@@ -102,6 +102,9 @@ function gnn_demo_replace_start( $profile, $confirmed, $revision ) {
 	if ( true !== $confirmed ) {
 		return new WP_Error( 'gnn_demo_confirm', __( 'Confirm content deletion to apply this demo.', 'gnn' ) );
 	}
+	if ( ! gnn_content_ready() ) {
+		return gnn_content_required_error();
+	}
 	$package = 0 === strpos( $profile, 'package-' );
 	if ( $package ) {
 		$validated = gnn_package_stage( $profile );
@@ -263,6 +266,9 @@ function gnn_demo_replace_step( $job_id ) {
 	}
 	if ( ! current_user_can( 'manage_options' ) || 'demo' !== ( $job['kind'] ?? '' ) || get_current_user_id() !== (int) $job['owner'] || ! hash_equals( $job['id'], $job_id ) || ! hash_equals( $job['site'], home_url( '/' ) ) || get_stylesheet() !== $job['theme'] || get_template() !== $job['template'] ) {
 		return new WP_Error( 'gnn_demo_owner', __( 'Only the administrator who started this installation can continue.', 'gnn' ) );
+	}
+	if ( ! gnn_content_ready() ) {
+		return gnn_content_required_error();
 	}
 	if ( 0 !== strpos( $job['profile'], 'package-' ) && '' === gnn_starter_profile_key( $job['profile'] ) ) {
 		// An owner who resumes a retired demo releases its job before any further deletion.

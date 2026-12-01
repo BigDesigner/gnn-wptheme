@@ -39,7 +39,6 @@ $history = get_option( 'gnn_configuration_history' ); $snapshot = $history[0]['i
 $options['company_phone'] = 'CHANGED'; update_option( 'gnn_options', $options );
 $check( 'P15 exact local state can be recovered', true === gnn_restore_configuration( $snapshot, gnn_configuration_revision() ) && $before === gnn_configuration_state() );
 $check( 'P16 change event log excludes raw secret content', false === strpos( wp_json_encode( get_option( 'gnn_configuration_events' ) ), 'PRIVATE-CODE' ) );
-gnn_register_agency_roles();
 $client = wp_create_user( 'platform-client', 'gnn-qa-local-only', 'platform-client@example.invalid' ); ( new WP_User( $client ) )->set_role( 'gnn_client' );
 wp_set_current_user( $client );
 $check( 'P17 client receives only delegated brand management', current_user_can( 'gnn_manage_brand' ) && ! current_user_can( 'manage_options' ) && ! current_user_can( 'unfiltered_html' ) );

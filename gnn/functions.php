@@ -149,8 +149,8 @@ function gnn_scripts() {
 	// The hero carries its own data-autoplay / data-interval attributes, so no
 	// global config is localized here; content modules enqueue the same
 	// handle themselves when they render a slider.
-	if ( gnn_front_hero_renders() ) {
-		wp_enqueue_script( 'gnn-slider', get_template_directory_uri() . '/assets/js/slider.js', array(), GNN_VERSION, true );
+	if ( wp_script_is( 'gnn-slider', 'registered' ) && gnn_front_hero_renders() ) {
+		wp_enqueue_script( 'gnn-slider' );
 	}
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
@@ -175,7 +175,7 @@ function gnn_front_hero_renders() {
 	if ( function_exists( 'gnn_revslider_active' ) && gnn_revslider_active() ) {
 		return true;
 	}
-	if ( 'none' === gnn_layout_value( 'hero_style' ) || ! function_exists( 'gnn_get_slides' ) ) {
+	if ( 'none' === gnn_layout_value( 'hero_style' ) || ! post_type_exists( 'gnn_slide' ) || ! function_exists( 'gnn_get_slides' ) ) {
 		return false;
 	}
 	return (bool) gnn_get_slides();
@@ -344,12 +344,16 @@ if ( ! gnn_block_patterns_eager() ) {
 	add_filter( 'pre_render_block', 'gnn_block_patterns_on_demand', 10, 2 );
 }
 
+// Older GNN Content builds share the API version but still declare theme helpers.
+if ( defined( 'GNN_CONTENT_HAS_THEME_BRIDGE' ) ) {
+	define( 'GNN_CONTENT_THEME_API_VERSION', '1.0.0' );
+}
+require get_template_directory() . '/inc/content-bridge.php';
 require get_template_directory() . '/inc/blog.php';
 require get_template_directory() . '/inc/header/config.php';
 require get_template_directory() . '/inc/platform.php';
 require get_template_directory() . '/inc/site-platform.php';
 require get_template_directory() . '/inc/authoring.php';
-require get_template_directory() . '/inc/shared-library.php';
 require get_template_directory() . '/inc/layout-system.php';
 require get_template_directory() . '/inc/design-system.php';
 require get_template_directory() . '/inc/integrations.php';
@@ -370,9 +374,7 @@ require get_template_directory() . '/inc/starters.php';
 require get_template_directory() . '/inc/architecture.php';
 require get_template_directory() . '/inc/starter-layouts.php';
 require get_template_directory() . '/inc/site-profiles.php';
-require get_template_directory() . '/inc/content-modules.php';
-// Hooked here, after content-modules.php, to keep the frontend stylesheet order.
-add_action( 'wp_enqueue_scripts', 'gnn_demo_site_styles', 17 );
+add_action( 'wp_enqueue_scripts', 'gnn_demo_site_styles', 18 );
 require get_template_directory() . '/inc/configuration.php';
 require get_template_directory() . '/inc/options.php';
 require get_template_directory() . '/inc/asset-compatibility.php';
@@ -401,7 +403,6 @@ if ( is_admin() || wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 	require get_template_directory() . '/inc/demo/demo-package.php';
 	require get_template_directory() . '/inc/demo/demo-package-import.php';
 	require get_template_directory() . '/inc/demo/demo-package-admin.php';
-	require get_template_directory() . '/inc/demo/demo-import.php';
 } else {
 	// ALTERNATE_WP_CRON runs due events inside an ordinary request; load the expiry handler first.
 	add_action(
@@ -435,12 +436,5 @@ if ( class_exists( 'WooCommerce' ) ) {
 if ( defined( 'ELEMENTOR_VERSION' ) ) {
 	require get_template_directory() . '/inc/elementor.php';
 	require get_template_directory() . '/inc/elementor-kit-sync.php';
-	add_action(
-		'elementor/widgets/register',
-		function ( $manager ) {
-			require_once get_template_directory() . '/inc/elementor-modules.php';
-			gnn_register_elementor_modules( $manager );
-		}
-	);
 	require get_template_directory() . '/inc/elementor-templates.php';
 }
