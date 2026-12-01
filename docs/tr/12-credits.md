@@ -20,6 +20,10 @@ GNN, `gnn/LICENSE.md`, `gnn/style.css` ve `gnn/readme.txt` dosyalarında listele
 
 ---
 
+## Paketlenmiş Kitaplıklar
+
+- **TGM Plugin Activation 2.6.1** (`gnn/inc/tgmpa/`): GPL-2.0 veya üstü. Kaynak: `https://github.com/TGMPA/TGM-Plugin-Activation`. Gerekli ve önerilen eklentiler uyarısını gösterir.
+
 ## İkonlar
 
 - **WordPress Dashicons**: WordPress yönetim arayüzünde kullanılır; WordPress çekirdeğinin parçasıdır (**GPLv2 veya üstü**).

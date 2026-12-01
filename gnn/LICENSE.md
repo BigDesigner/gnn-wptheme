@@ -21,5 +21,6 @@ General Public License for more details.
 |---|---|---|
 | Manrope (fonts) | SIL Open Font License 1.1 | https://github.com/sharanda/manrope |
 | Space Grotesk (fonts) | SIL Open Font License 1.1 | https://github.com/floriankarsten/space-grotesk |
+| TGM Plugin Activation 2.6.1 (`inc/tgmpa/`) | GPL-2.0-or-later | https://github.com/TGMPA/TGM-Plugin-Activation |
 
 The SIL OFL 1.1 full text: https://openfontlicense.org/open-font-license-official-text/

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GNN_VERSION', '2.17.0' );
+define( 'GNN_VERSION', '2.17.1' );
 
 /**
  * Theme setup.
@@ -382,6 +382,7 @@ require get_template_directory() . '/inc/typography.php';
 require get_template_directory() . '/inc/font-catalog.php';
 require get_template_directory() . '/inc/button-styles.php';
 if ( is_admin() ) {
+	require get_template_directory() . '/inc/required-plugins.php';
 	require get_template_directory() . '/inc/admin-start.php';
 	require get_template_directory() . '/inc/header/admin.php';
 	require get_template_directory() . '/inc/admin-panel.php';

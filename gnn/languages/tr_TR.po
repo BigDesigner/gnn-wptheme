@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GNN 2.17.0\n"
+"Project-Id-Version: GNN 2.17.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 05:37+0000\n"
-"PO-Revision-Date: 2026-12-01 05:37+0000\n"
+"POT-Creation-Date: 2026-12-01 23:38+0000\n"
+"PO-Revision-Date: 2026-12-01 23:38+0000\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -27,6 +27,9 @@ msgstr "%1$d / %2$d"
 
 msgid "%1$d of %2$d done"
 msgstr "%1$d / %2$d tamamlandı"
+
+msgid "%1$s needs a newer version to work with this theme. Update the plugin."
+msgstr "%1$s bu temayla çalışmak için daha yeni bir sürüm gerektiriyor. Eklentiyi güncelleyin."
 
 msgid "%1$s result for “%2$s”"
 msgid_plural "%1$s results for “%2$s”"
@@ -576,6 +579,9 @@ msgstr "Tüm haberler"
 msgid "All pages, posts, projects, galleries, slides, menus, comments, orders and media files will be permanently deleted. Your active theme, plugins and user accounts will remain. The selected demo will be installed."
 msgstr "Tüm sayfalar, yazılar, projeler, galeriler, slaytlar, menüler, yorumlar, siparişler ve medya dosyaları kalıcı olarak silinecek. Aktif tema, eklentiler ve kullanıcı hesapları korunacak. Seçilen demo kurulacak."
 
+msgid "All plugins are installed and active. %1$s"
+msgstr "Tüm eklentiler kurulu ve etkin. %1$s"
+
 msgid "All projects"
 msgstr "Tüm projeler"
 
@@ -839,6 +845,21 @@ msgstr "Bant"
 
 msgid "Before we start"
 msgstr "Başlamadan önce"
+
+msgid "Begin activating plugin"
+msgid_plural "Begin activating plugins"
+msgstr[0] "Eklentiyi etkinleştirmeye başla"
+msgstr[1] "Eklentileri etkinleştirmeye başla"
+
+msgid "Begin installing plugin"
+msgid_plural "Begin installing plugins"
+msgstr[0] "Eklentiyi kurmaya başla"
+msgstr[1] "Eklentileri kurmaya başla"
+
+msgid "Begin updating plugin"
+msgid_plural "Begin updating plugins"
+msgstr[0] "Eklentiyi güncellemeye başla"
+msgstr[1] "Eklentileri güncellemeye başla"
 
 msgid "Below this screen width, in px, the mobile menu is used."
 msgstr "Ekran bu genişliğin (px) altındaysa mobil menü kullanılır."
@@ -1437,6 +1458,9 @@ msgstr "Ekibimizle iletişime geçin"
 msgid "Contact page"
 msgstr "İletişim sayfası"
 
+msgid "Contact the site administrator for help."
+msgstr "Yardım için site yöneticisine başvurun."
+
 msgid "Contact us"
 msgstr "Bize ulaşın"
 
@@ -1823,6 +1847,9 @@ msgstr "Önceliklerinizi, çalışmada doğrudan yer alacak bir ortakla görüş
 
 msgid "Discuss your requirements"
 msgstr "İhtiyaçlarınızı görüşelim"
+
+msgid "Dismiss this notice"
+msgstr "Bu uyarıyı kapat"
 
 msgid "Display rules"
 msgstr "Gösterim kuralları"
@@ -2901,11 +2928,23 @@ msgstr "Yükle"
 msgid "Install Elementor"
 msgstr "Elementor’u yükle"
 
+msgid "Install GNN Content"
+msgstr "GNN Content’i kur"
+
 msgid "Install a complete design"
 msgstr "Hazır bir tasarım yükleyin"
 
+msgid "Install and activate these plugins first."
+msgstr "Önce bu eklentileri kurup etkinleştirin."
+
 msgid "Install demo site"
 msgstr "Demo siteyi yükle"
+
+msgid "Install plugins"
+msgstr "Eklentileri kur"
+
+msgid "Install required plugins"
+msgstr "Gerekli eklentileri kur"
 
 msgid "Install the plugin for this widget before loading the package: %s"
 msgstr "Paketi yüklemeden önce bu bileşenin eklentisini kurun: %s"
@@ -2921,6 +2960,9 @@ msgstr "Kurulu sürüm: %s"
 
 msgid "Installing demo…"
 msgstr "Demo yükleniyor…"
+
+msgid "Installing plugin: %s"
+msgstr "Eklenti kuruluyor: %s"
 
 msgid "Integrations"
 msgstr "Entegrasyonlar"
@@ -3588,6 +3630,9 @@ msgstr "Night Circuit"
 msgid "No"
 msgstr "Hayır"
 
+msgid "No action taken. %1$s was already active."
+msgstr "İşlem yapılmadı. %1$s zaten etkin."
+
 msgid "No chimes at midnight, no forced firmware pop-ups and no subscriptions. Set a single quiet schedule once and let the room take care of itself."
 msgstr "Gece yarısı uyarı sesleri, zorunlu yazılım güncellemeleri ve abonelikler yok. Sessiz bir programı bir kez ayarlayın, gerisini odaya bırakın."
 
@@ -4077,6 +4122,9 @@ msgstr "Değişimin ilk 90 gününü planlamak"
 msgid "Platform uptime SLA"
 msgstr "Platform çalışma süresi SLA"
 
+msgid "Plugin activated."
+msgstr "Eklenti etkinleştirildi."
+
 msgid "Plugin download unavailable."
 msgstr "Eklenti indirilemiyor."
 
@@ -4106,6 +4154,9 @@ msgstr "Portföy görsel yerleşimi"
 
 msgid "Portfolio image ratio"
 msgstr "Portföy görsel oranı"
+
+msgid "Portfolios, products, galleries, slides and shared blocks."
+msgstr "Portfolyo, ürün, galeri, slayt ve ortak bloklar."
 
 msgid "Positioning summary and tone of voice notes"
 msgstr "Konumlandırma özeti ve iletişim tonu notları"
@@ -4473,6 +4524,12 @@ msgstr "Bu tanıtımı, ne sunduğunuzu ve kime yardımcı olduğunu belirten k�
 msgid "Request a quote"
 msgstr "Teklif iste"
 
+msgid "Required"
+msgstr "Zorunlu"
+
+msgid "Required for ready-made sites and content modules."
+msgstr "Hazır siteler ve içerik modülleri için gerekli."
+
 msgid "Required for ready-made sites."
 msgstr "Hazır siteler için gerekli."
 
@@ -4568,6 +4625,9 @@ msgstr "Perakende"
 
 msgid "Retry"
 msgstr "Yeniden dene"
+
+msgid "Return to the plugin installer"
+msgstr "Eklenti kurulumuna dön"
 
 msgid "Reusable blocks"
 msgstr "Ortak Bloklar"
@@ -5145,6 +5205,12 @@ msgstr "Düz: dolu arka plan. Cam: bulanık ve yarı saydam. Şeffaf: arka plan 
 msgid "Some Elementor templates could not be saved. Please retry."
 msgstr "Bazı Elementor şablonları kaydedilemedi. Lütfen tekrar deneyin."
 
+msgid "Some required or recommended plugins are missing. Ask the site administrator to install them."
+msgstr "Bazı gerekli veya önerilen eklentiler eksik. Kurmaları için site yöneticisine başvurun."
+
+msgid "Something went wrong with the plugin API."
+msgstr "Eklenti arayüzünde bir sorun oluştu."
+
 msgid "Space between cards (px)"
 msgstr "Kartlar arası boşluk (px)"
 
@@ -5511,6 +5577,24 @@ msgstr "Firmanın kuruluşu"
 msgid "The firm takes on its first multi-site patient flow programme."
 msgstr "Firma, çok yerleşkeli ilk hasta akışı programını üstlenir."
 
+msgid "The following plugin needs to be updated to work with this theme: %1$s."
+msgid_plural "The following plugins need to be updated to work with this theme: %1$s."
+msgstr[0] "Bu temayla çalışması için şu eklenti güncellenmeli: %1$s."
+msgstr[1] "Bu temayla çalışmaları için şu eklentiler güncellenmeli: %1$s."
+
+msgid "The following plugin was activated:"
+msgstr "Şu eklenti etkinleştirildi:"
+
+msgid "The following recommended plugin is not active: %1$s."
+msgid_plural "The following recommended plugins are not active: %1$s."
+msgstr[0] "Şu önerilen eklenti etkin değil: %1$s."
+msgstr[1] "Şu önerilen eklentiler etkin değil: %1$s."
+
+msgid "The following required plugin is not active: %1$s."
+msgid_plural "The following required plugins are not active: %1$s."
+msgstr[0] "Şu gerekli eklenti etkin değil: %1$s."
+msgstr[1] "Şu gerekli eklentiler etkin değil: %1$s."
+
 msgid "The font list could not be loaded. Try again."
 msgstr "Yazı tipi listesi yüklenemedi. Yeniden deneyin."
 
@@ -5625,6 +5709,11 @@ msgstr "Tema güncellemeleri (GitHub)"
 msgid "Theme version"
 msgstr "Tema sürümü"
 
+msgid "There is an update available for: %1$s."
+msgid_plural "There are updates available for the following plugins: %1$s."
+msgstr[0] "Şu eklenti için güncelleme var: %1$s."
+msgstr[1] "Şu eklentiler için güncelleme var: %1$s."
+
 msgid "Third highlight"
 msgstr "Üçüncü vurgu"
 
@@ -5654,6 +5743,16 @@ msgstr "Bu ayar şeması desteklenmiyor. Hiçbir değişiklik yapılmadı."
 
 msgid "This starter contains a block without an Elementor equivalent."
 msgstr "Bu taslakta Elementor karşılığı olmayan bir blok var."
+
+msgid "This theme recommends the following plugin: %1$s."
+msgid_plural "This theme recommends the following plugins: %1$s."
+msgstr[0] "Bu tema şu eklentiyi öneriyor: %1$s."
+msgstr[1] "Bu tema şu eklentileri öneriyor: %1$s."
+
+msgid "This theme requires the following plugin: %1$s."
+msgid_plural "This theme requires the following plugins: %1$s."
+msgstr[0] "Bu tema şu eklentiyi gerektiriyor: %1$s."
+msgstr[1] "Bu tema şu eklentileri gerektiriyor: %1$s."
 
 msgid "Thoughtful architecture and interiors for the way we live, work and come together."
 msgstr "Yaşama, çalışma ve bir araya gelme biçimimiz için özenli mimarlık ve iç mekânlar."
@@ -5846,6 +5945,9 @@ msgstr "%s sürümüne güncelle"
 
 msgid "Updates worth reading"
 msgstr "Okumaya değer gelişmeler"
+
+msgid "Updating plugin: %s"
+msgstr "Eklenti güncelleniyor: %s"
 
 msgid "Upload"
 msgstr "Yükle"

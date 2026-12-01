@@ -20,6 +20,10 @@ GNN bundles two self-hosted variable WOFF2 font families listed in `gnn/LICENSE.
 
 ---
 
+## Bundled Libraries
+
+- **TGM Plugin Activation 2.6.1** (`gnn/inc/tgmpa/`): GPL-2.0-or-later. Source: `https://github.com/TGMPA/TGM-Plugin-Activation`. Shows the required and recommended plugins notice.
+
 ## Icons
 
 - **WordPress Dashicons**: Used in the WordPress admin interface; part of WordPress core (**GPLv2 or later**).

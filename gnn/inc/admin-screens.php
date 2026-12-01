@@ -103,6 +103,11 @@ function gnn_setup_wizard_content() {
 		return;
 	}
 	$path = isset( $_GET['path'] ) && is_string( $_GET['path'] ) ? sanitize_key( wp_unslash( $_GET['path'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only step.
+	if ( ! gnn_content_ready() || ! gnn_starter_elementor_available() ) {
+		echo '<section class="gnn-settings-card gnn-card-content gnn-required-plugins"><h2>' . esc_html__( 'Required plugins', 'gnn' ) . '</h2><p>' . esc_html__( 'Install and activate these plugins first.', 'gnn' ) . '</p>';
+		gnn_plugin_cards( true );
+		echo '</section>';
+	}
 	if ( ! in_array( $path, array( 'ready', 'scratch' ), true ) ) {
 		echo '<div class="gnn-choice-grid">';
 		foreach ( array(
@@ -130,10 +135,7 @@ function gnn_setup_wizard_content() {
 	}
 	$profiles = gnn_starter_profiles();
 	gnn_package_upload_screen();
-	$ready = gnn_starter_elementor_available();
-	if ( ! $ready ) {
-		gnn_plugin_cards();
-	}
+	$ready = gnn_starter_elementor_available() && gnn_content_ready();
 	gnn_ready_design_grid( $profiles, $ready );
 	gnn_demo_confirmation();
 }
@@ -182,19 +184,27 @@ function gnn_demo_resume_screen( $job ) {
 	echo '<section class="gnn-settings-card gnn-card-content"><h2>' . esc_html__( 'Demo installation', 'gnn' ) . '</h2><p>' . esc_html__( 'The installation has not finished. Continue from where it stopped.', 'gnn' ) . '</p><button type="button" class="button button-primary gnn-demo-resume" data-job="' . esc_attr( $job['id'] ) . '">' . esc_html__( 'Continue installation', 'gnn' ) . '</button><p class="gnn-demo-status" role="status"></p></section>';
 }
 
-/** Compact plugin cards use WordPress permission-checked actions. */
-function gnn_plugin_cards() {
+/**
+ * Compact plugin cards use WordPress permission-checked actions.
+ *
+ * @param bool $missing_required Show only required plugins that are not active.
+ */
+function gnn_plugin_cards( $missing_required = false ) {
 	require_once ABSPATH . 'wp-admin/includes/plugin.php';
-	$plugins = array(
-		'elementor'    => array( 'Elementor', 'elementor/elementor.php', __( 'Build and edit pages visually.', 'gnn' ), __( 'Required for ready-made sites.', 'gnn' ) ),
-		'woocommerce'  => array( 'WooCommerce', 'woocommerce/woocommerce.php', __( 'Add an online store and checkout.', 'gnn' ), __( 'Optional; required for an online store.', 'gnn' ) ),
-		'gnn-lightbox' => array( 'GNN Lightbox', 'gnn-lightbox/gnn-lightbox.php', __( 'Open gallery images in a lightbox.', 'gnn' ), __( 'Optional; required for lightbox viewing.', 'gnn' ) ),
-	);
+	$plugins = gnn_panel_plugins();
+	if ( $missing_required ) {
+		$plugins = array_filter(
+			$plugins,
+			static function ( $plugin ) {
+				return $plugin[4] && ! is_plugin_active( $plugin[1] );
+			}
+		);
+	}
 	echo '<div class="gnn-choice-grid">';
 	foreach ( $plugins as $slug => $plugin ) {
 		$installed = file_exists( WP_PLUGIN_DIR . '/' . $plugin[1] );
 		$active    = is_plugin_active( $plugin[1] );
-		echo '<article class="gnn-plugin-card"><span class="dashicons dashicons-admin-plugins" aria-hidden="true"></span><h3>' . esc_html( $plugin[0] ) . '</h3><p>' . esc_html( $plugin[2] ) . '</p><p>' . esc_html( $plugin[3] ) . '</p>';
+		echo '<article class="gnn-plugin-card' . ( $plugin[4] ? ' is-required' : '' ) . '"><span class="dashicons dashicons-admin-plugins" aria-hidden="true"></span><h3>' . esc_html( $plugin[0] ) . ( $plugin[4] ? ' <span class="gnn-plugin-badge">' . esc_html__( 'Required', 'gnn' ) . '</span>' : '' ) . '</h3><p>' . esc_html( $plugin[2] ) . '</p><p>' . esc_html( $plugin[3] ) . '</p>';
 		if ( $active ) {
 			echo '<strong>' . esc_html__( 'Active', 'gnn' ) . '</strong>';
 		} elseif ( $installed && current_user_can( 'activate_plugins' ) ) {
@@ -214,11 +224,8 @@ function gnn_plugin_action_ajax() {
 	check_ajax_referer( 'gnn_plugin_action', 'nonce' );
 	$slug      = isset( $_POST['plugin'] ) && is_string( $_POST['plugin'] ) ? sanitize_key( wp_unslash( $_POST['plugin'] ) ) : '';
 	$operation = isset( $_POST['operation'] ) && is_string( $_POST['operation'] ) ? sanitize_key( wp_unslash( $_POST['operation'] ) ) : '';
-	$plugins   = array(
-		'elementor'    => 'elementor/elementor.php',
-		'woocommerce'  => 'woocommerce/woocommerce.php',
-		'gnn-lightbox' => 'gnn-lightbox/gnn-lightbox.php',
-	);
+	$catalog   = gnn_panel_plugins();
+	$plugins   = wp_list_pluck( $catalog, 1 );
 	if ( ! isset( $plugins[ $slug ] ) || ! in_array( $operation, array( 'install', 'activate' ), true ) || ! current_user_can( 'activate_plugins' ) || ( 'install' === $operation && ! current_user_can( 'install_plugins' ) ) ) {
 		wp_send_json_error( array( 'message' => __( 'Permission denied.', 'gnn' ) ), 403 );
 	}
@@ -235,8 +242,8 @@ function gnn_plugin_action_ajax() {
 	}
 	require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
 	require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
-	if ( 'gnn-lightbox' === $slug ) {
-		$package = 'https://github.com/BigDesigner/gnn-lightbox/releases/download/v1.1.0/gnn-lightbox-v1.1.0.zip';
+	if ( $catalog[ $slug ][5] ) {
+		$package = $catalog[ $slug ][5];
 	} else {
 		$info = plugins_api(
 			'plugin_information',

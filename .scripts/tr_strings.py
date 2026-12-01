@@ -12229,3 +12229,39 @@ TRANSLATIONS.update({
     "Update GNN Content for portfolios, galleries and shared blocks.": "Portfolyo, galeri ve ortak bloklar için GNN Content eklentisini güncelleyin.",
     "Activate GNN Content for portfolios, galleries and shared blocks.": "Portfolyo, galeri ve ortak bloklar için GNN Content eklentisini etkinleştirin.",
 })
+
+# 2.17.1: Required plugins (TGMPA notice, wizard and Plugins tab).
+TRANSLATIONS.update({
+    'Required plugins': 'Gerekli eklentiler',
+    'Install and activate these plugins first.': 'Önce bu eklentileri kurup etkinleştirin.',
+    'Required': 'Zorunlu',
+    'Install GNN Content': 'GNN Content’i kur',
+    'Portfolios, products, galleries, slides and shared blocks.': 'Portfolyo, ürün, galeri, slayt ve ortak bloklar.',
+    'Required for ready-made sites and content modules.': 'Hazır siteler ve içerik modülleri için gerekli.',
+    'Install required plugins': 'Gerekli eklentileri kur',
+    'Install plugins': 'Eklentileri kur',
+    'Installing plugin: %s': 'Eklenti kuruluyor: %s',
+    'Updating plugin: %s': 'Eklenti güncelleniyor: %s',
+    'Something went wrong with the plugin API.': 'Eklenti arayüzünde bir sorun oluştu.',
+    'Return to the plugin installer': 'Eklenti kurulumuna dön',
+    'Plugin activated.': 'Eklenti etkinleştirildi.',
+    'The following plugin was activated:': 'Şu eklenti etkinleştirildi:',
+    'No action taken. %1$s was already active.': 'İşlem yapılmadı. %1$s zaten etkin.',
+    '%1$s needs a newer version to work with this theme. Update the plugin.': '%1$s bu temayla çalışmak için daha yeni bir sürüm gerektiriyor. Eklentiyi güncelleyin.',
+    'All plugins are installed and active. %1$s': 'Tüm eklentiler kurulu ve etkin. %1$s',
+    'Dismiss this notice': 'Bu uyarıyı kapat',
+    'Some required or recommended plugins are missing. Ask the site administrator to install them.': 'Bazı gerekli veya önerilen eklentiler eksik. Kurmaları için site yöneticisine başvurun.',
+    'Contact the site administrator for help.': 'Yardım için site yöneticisine başvurun.',
+})
+
+PLURALS.update({
+    'This theme requires the following plugin: %1$s.': ('Bu tema şu eklentiyi gerektiriyor: %1$s.', 'Bu tema şu eklentileri gerektiriyor: %1$s.'),
+    'This theme recommends the following plugin: %1$s.': ('Bu tema şu eklentiyi öneriyor: %1$s.', 'Bu tema şu eklentileri öneriyor: %1$s.'),
+    'The following plugin needs to be updated to work with this theme: %1$s.': ('Bu temayla çalışması için şu eklenti güncellenmeli: %1$s.', 'Bu temayla çalışmaları için şu eklentiler güncellenmeli: %1$s.'),
+    'There is an update available for: %1$s.': ('Şu eklenti için güncelleme var: %1$s.', 'Şu eklentiler için güncelleme var: %1$s.'),
+    'The following required plugin is not active: %1$s.': ('Şu gerekli eklenti etkin değil: %1$s.', 'Şu gerekli eklentiler etkin değil: %1$s.'),
+    'The following recommended plugin is not active: %1$s.': ('Şu önerilen eklenti etkin değil: %1$s.', 'Şu önerilen eklentiler etkin değil: %1$s.'),
+    'Begin installing plugin': ('Eklentiyi kurmaya başla', 'Eklentileri kurmaya başla'),
+    'Begin updating plugin': ('Eklentiyi güncellemeye başla', 'Eklentileri güncellemeye başla'),
+    'Begin activating plugin': ('Eklentiyi etkinleştirmeye başla', 'Eklentileri etkinleştirmeye başla'),
+})

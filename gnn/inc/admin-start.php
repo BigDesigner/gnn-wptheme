@@ -63,6 +63,12 @@ function gnn_start_steps() {
 			'action' => __( 'Add details', 'gnn' ),
 		),
 		array(
+			'label'  => __( 'Install GNN Content', 'gnn' ),
+			'done'   => function_exists( 'gnn_content_ready' ) && gnn_content_ready(),
+			'url'    => gnn_start_tab_url( 'plugins' ),
+			'action' => __( 'Open plugins', 'gnn' ),
+		),
+		array(
 			'label'  => __( 'Install Elementor', 'gnn' ),
 			'done'   => class_exists( '\Elementor\Plugin' ),
 			'url'    => gnn_start_tab_url( 'plugins' ),

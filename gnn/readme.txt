@@ -4,7 +4,7 @@ Tags: e-commerce, blog, one-column, two-columns, right-sidebar, custom-colors, c
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.17.0
+Stable tag: 2.17.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -197,6 +197,10 @@ Install the gnn-VERSION.zip asset from a GitHub release, or build gnn.zip locall
 This theme is distributed through GitHub/private ZIP, not WordPress.org.
 
 == Changelog ==
+
+= 2.17.1 =
+* Required plugins: the admin shows a notice to install and activate GNN Content and Elementor, and recommends WooCommerce and GNN Lightbox (TGM Plugin Activation 2.6.1).
+* The setup wizard lists missing required plugins first, and the Plugins tab marks GNN Content and Elementor as required.
 
 = 2.17.0 =
 * Ready-made designs are renamed: GNN Core, GNN Advisory, GNN Studio, GNN Launch and GNN Monograph. GNN Monograph is now listed with the other four.

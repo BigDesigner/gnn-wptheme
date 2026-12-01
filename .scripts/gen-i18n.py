@@ -29,6 +29,10 @@ PLURAL = re.compile(
     r"_n\(\s*'((?:[^'\\]|\\.)*)'\s*,\s*'((?:[^'\\]|\\.)*)'\s*,[^,]+,\s*'gnn'"
 )
 
+NOOP = re.compile(
+    r"_n_noop\(\s*'((?:[^'\\]|\\.)*)'\s*,\s*'((?:[^'\\]|\\.)*)'\s*,\s*'gnn'"
+)
+
 entries = {}   # msgid -> {'plural': str|None, 'refs': [file:line]}
 
 for root, dirs, files in os.walk(THEME):
@@ -50,7 +54,7 @@ for root, dirs, files in os.walk(THEME):
                 for match in SINGULAR_DQ.finditer(line):
                     mid = match.group(1).replace('\\"', '"')
                     entries.setdefault(mid, {'plural': None, 'refs': []})['refs'].append(f'{rel}:{lineno}')
-                for match in PLURAL.finditer(line):
+                for match in list(PLURAL.finditer(line)) + list(NOOP.finditer(line)):
                     mid = match.group(1).replace("\\'", "'")
                     entry = entries.setdefault(mid, {'plural': None, 'refs': []})
                     entry['plural'] = match.group(2).replace("\\'", "'")

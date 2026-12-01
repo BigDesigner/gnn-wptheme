@@ -16,6 +16,7 @@
    if (result.data.active) {
     var label = document.createElement('strong'); label.textContent = config.pluginActive; button.replaceWith(label);
     status.textContent = config.done;
+    if (label.closest('.gnn-required-plugins')) { window.location.reload(); }
    } else {
     button.dataset.operation = 'activate'; button.textContent = config.pluginActivate; button.disabled = false;
     status.textContent = config.done;

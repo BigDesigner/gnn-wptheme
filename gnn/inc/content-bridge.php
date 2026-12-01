@@ -42,7 +42,6 @@ function gnn_content_plugin_notice() {
 		: __( 'Activate GNN Content for portfolios, galleries and shared blocks.', 'gnn' );
 	echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html( $message ) . ' <a href="' . esc_url( admin_url( 'plugins.php' ) ) . '">' . esc_html__( 'Plugins', 'gnn' ) . '</a></p></div>';
 }
-add_action( 'admin_notices', 'gnn_content_plugin_notice' );
 
 /** Keep the saved hero group as the default for theme slides. */
 function gnn_content_theme_slide_group() {
