@@ -54,17 +54,17 @@ function gnn_render_import_preview( $raw ) {
 			continue; }
 		echo '<p><label for="map-' . esc_attr( $key ) . '">' . esc_html( $key ) . '</label><select id="map-' . esc_attr( $key ) . '" name="reference_map[' . esc_attr( $key ) . ']" required><option value="">' . esc_html__( 'Choose a reference on this site', 'gnn' ) . '</option>';
 		if ( 'hero_group' === $key ) {
-			foreach ( get_terms(
+			foreach ( ( taxonomy_exists( 'gnn_slide_group' ) ? get_terms(
 				array(
 					'taxonomy'   => 'gnn_slide_group',
 					'hide_empty' => false,
 				)
-			) as $term ) {
+			) : array() ) as $term ) {
 				if ( $term instanceof WP_Term ) {
 					echo '<option value="' . esc_attr( $term->term_id ) . '">' . esc_html( $term->name ) . '</option>'; }
 			}
 		} else {
-			foreach ( get_posts(
+			foreach ( ( ! $is_layout || post_type_exists( 'gnn_layout' ) ? get_posts(
 				array(
 					'post_type'   => $is_media ? 'attachment' : ( $is_layout ? 'gnn_layout' : 'page' ),
 					'post_status' => $is_media ? 'inherit' : 'publish',
@@ -72,7 +72,7 @@ function gnn_render_import_preview( $raw ) {
 					'orderby'     => 'title',
 					'order'       => 'ASC',
 				)
-			) as $post ) {
+			) : array() ) as $post ) {
 				echo '<option value="' . esc_attr( $post->ID ) . '">' . esc_html( $post->post_title . ' (#' . $post->ID . ')' ) . '</option>'; }
 		}
 		echo '</select></p>';

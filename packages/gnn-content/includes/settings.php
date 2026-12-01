@@ -22,12 +22,11 @@ function gnn_content_fields() {
 }
 /** Keep content screens beneath one plugin menu. */
 function gnn_content_menu() {
-	add_menu_page( 'GNN Content', 'GNN Content', 'manage_options', 'gnn-panel', 'gnn_content_settings', 'dashicons-screenoptions', '79.103' );
-	foreach ( array( 'gnn_project', 'gnn_product', 'gnn_album', 'gnn_slide', 'gnn_layout' ) as $type ) {
-		$object = get_post_type_object( $type );
-		if ( $object ) {
-			add_submenu_page( 'gnn-panel', $object->labels->name, $object->labels->name, $object->cap->edit_posts, 'edit.php?post_type=' . $type ); }
+	if ( function_exists( 'gnn_panel_menu' ) ) {
+		add_submenu_page( null, __( 'Used in', 'gnn-content' ), __( 'Used in', 'gnn-content' ), 'manage_options', 'gnn-usage', 'gnn_usage_page' );
+		return;
 	}
+	add_menu_page( 'GNN Content', 'GNN Content', 'manage_options', 'gnn-panel', 'gnn_content_settings', 'dashicons-screenoptions', '79.103' );
 	add_submenu_page( 'gnn-panel', __( 'Used in', 'gnn-content' ), __( 'Used in', 'gnn-content' ), 'manage_options', 'gnn-usage', 'gnn_usage_page' );
 }
 add_action( 'admin_menu', 'gnn_content_menu' );
@@ -48,12 +47,12 @@ function gnn_content_settings() {
 				'consent'  => __( 'Consent', 'gnn-content' ),
 				'external' => __( 'External', 'gnn-content' ),
 			) as $value => $text ) {
-				echo '<option value="' . esc_attr( $value ) . '" ' . selected( gnn_option( $key ), $value, false ) . '>' . esc_html( $text ) . '</option>'; }
+				echo '<option value="' . esc_attr( $value ) . '" ' . selected( gnn_content_option( $key ), $value, false ) . '>' . esc_html( $text ) . '</option>'; }
 			echo '</select>';
 		} elseif ( 'disable_oembed' === $key ) {
-			echo '<input type="hidden" name="gnn_options[disable_oembed]" value="0"><input type="checkbox" id="disable_oembed" name="gnn_options[disable_oembed]" value="1" ' . checked( (bool) gnn_option( $key ), true, false ) . '>';
+			echo '<input type="hidden" name="gnn_options[disable_oembed]" value="0"><input type="checkbox" id="disable_oembed" name="gnn_options[disable_oembed]" value="1" ' . checked( (bool) gnn_content_option( $key ), true, false ) . '>';
 		} else {
-			echo '<textarea class="large-text" id="' . esc_attr( $key ) . '" name="gnn_options[' . esc_attr( $key ) . ']">' . esc_textarea( gnn_option( $key ) ) . '</textarea>'; }
+			echo '<textarea class="large-text" id="' . esc_attr( $key ) . '" name="gnn_options[' . esc_attr( $key ) . ']">' . esc_textarea( gnn_content_option( $key ) ) . '</textarea>'; }
 		echo '</td></tr>';
 	}
 	echo '</table>';
@@ -89,6 +88,9 @@ function gnn_content_sanitize_settings( $input ) {
 }
 /** Register the existing shared option with a partial-update sanitizer. */
 function gnn_content_register_settings() {
+	if ( function_exists( 'gnn_panel_settings' ) ) {
+		return;
+	}
 	register_setting(
 		'gnn_content',
 		'gnn_options',
@@ -100,40 +102,43 @@ function gnn_content_register_settings() {
 }
 add_action( 'admin_init', 'gnn_content_register_settings' );
 /**
- * Print stored privileged markup.
- *
- * @param string $position Output position.
+ * GA4 / GTM / extra head HTML / head JS output.
  */
-function gnn_content_code( $position ) {
-	$html = 'head' === $position ? gnn_option( 'head_html' ) : ( 'body' === $position ? gnn_option( 'body_html' ) : '' );
-	echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- only unfiltered_html users can save this markup.
-	if ( 'body' !== $position ) {
-		$js = str_ireplace( '</script', '<\/script', (string) gnn_option( 'custom_js_' . $position ) );
-		if ( '' !== trim( $js ) ) {
-			echo '<script>' . $js . '</script>'; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- privileged code, closing tags neutralized.
+function gnn_output_head_code() {
+	$head_html = (string) gnn_content_option( 'head_html' );
+	if ( '' !== trim( $head_html ) ) {
+		echo $head_html . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- gated by unfiltered_html on save.
+	}
+
+	$js = str_ireplace( '</script', '<\/script', trim( (string) gnn_content_option( 'custom_js_head' ) ) );
+	if ( '' !== $js ) {
+		echo '<script id="gnn-custom-js-head">' . $js . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- gated by unfiltered_html on save.
 	}
 }
-add_action(
-	'wp_head',
-	function () {
-		gnn_content_code( 'head' );
-	},
-	20
-);
-add_action(
-	'wp_body_open',
-	function () {
-		gnn_content_code( 'body' );
-	},
-	20
-);
-add_action(
-	'wp_footer',
-	function () {
-		gnn_content_code( 'footer' );
-	},
-	99
-);
+add_action( 'wp_head', 'gnn_output_head_code', 20 );
+
+/**
+ * GTM noscript + after-<body> HTML output.
+ */
+function gnn_output_body_open_code() {
+	$body_html = (string) gnn_content_option( 'body_html' );
+	if ( '' !== trim( $body_html ) ) {
+		echo $body_html . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- gated by unfiltered_html on save.
+	}
+}
+add_action( 'wp_body_open', 'gnn_output_body_open_code', 20 );
+
+/**
+ * Footer custom JS output.
+ */
+function gnn_output_footer_code() {
+	$js = str_ireplace( '</script', '<\/script', trim( (string) gnn_content_option( 'custom_js_footer' ) ) );
+	if ( '' !== $js ) {
+		echo '<script id="gnn-custom-js-footer">' . $js . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- gated by unfiltered_html on save.
+	}
+}
+add_action( 'wp_footer', 'gnn_output_footer_code', 99 );
+
 /**
  * Preserve font-upload capability boundary.
  *
@@ -147,7 +152,7 @@ function gnn_content_upload_mimes( $mimes ) {
 add_filter( 'upload_mimes', 'gnn_content_upload_mimes' );
 /** Honor the stored embed switch. */
 function gnn_content_performance() {
-	if ( gnn_option( 'disable_oembed' ) && ! gnn_option( 'compatibility_mode' ) ) {
+	if ( 'gnn' !== get_template() && gnn_content_option( 'disable_oembed' ) && ! gnn_content_option( 'compatibility_mode' ) ) {
 		remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
 		remove_action( 'wp_head', 'wp_oembed_add_host_js' ); }
 }

@@ -16,7 +16,7 @@ function gnn_shared_content( $id ) {
 	if ( (int) $id <= 0 ) {
 		return ''; }
 	static $stack = array();
-	$id           = gnn_translated_post_id( absint( $id ) );
+	$id           = gnn_content_translated_post_id( absint( $id ) );
 	$record       = get_post( $id );
 	if ( ! $record || ! in_array( $record->post_type, array( 'gnn_layout', 'elementor_library' ), true ) || 'publish' !== $record->post_status || $record->post_password || isset( $stack[ $id ] ) || count( $stack ) >= 8 ) {
 		return '';
@@ -48,6 +48,11 @@ function gnn_shared_shortcode( $attrs ) {
 function gnn_content_register_shortcode() {
 	if ( ! shortcode_exists( 'gnn_block' ) ) {
 		add_shortcode( 'gnn_block', 'gnn_shared_shortcode' );
+	}
+	foreach ( apply_filters( 'gnn_content_shortcodes', array() ) as $tag => $callback ) {
+		if ( is_callable( $callback ) && ! shortcode_exists( $tag ) ) {
+			add_shortcode( $tag, $callback );
+		}
 	}
 }
 add_action( 'init', 'gnn_content_register_shortcode', 9 );

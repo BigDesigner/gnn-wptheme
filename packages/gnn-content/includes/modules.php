@@ -366,7 +366,7 @@ add_action( 'admin_enqueue_scripts', 'gnn_module_admin_assets' );
  */
 function gnn_collection_query( $attrs, $type, $taxonomy ) {
 	$requested_limit = absint( $attrs['limit'] ?? 0 );
-	$per_page        = $requested_limit ? $requested_limit : absint( gnn_option( 'portfolio_per_page' ) );
+	$per_page        = $requested_limit ? $requested_limit : absint( gnn_content_option( 'portfolio_per_page' ) );
 	$args            = array(
 		'post_type'      => $type,
 		'post_status'    => 'publish',
@@ -483,7 +483,7 @@ function gnn_collection_filter_select( $base, $param, $terms, $selected, $field_
 function gnn_render_module_inner( $module, $attrs = array() ) {
 	wp_enqueue_style( 'gnn-content-modules' );
 	wp_enqueue_script( 'gnn-content-modules' );
-	$default_columns   = 'gallery' === $module ? gnn_option( 'gallery_columns' ) : ( 'products' === $module ? gnn_option( 'shop_columns' ) : gnn_option( 'portfolio_columns' ) );
+	$default_columns   = 'gallery' === $module ? gnn_content_option( 'gallery_columns' ) : ( 'products' === $module ? gnn_content_option( 'shop_columns' ) : gnn_content_option( 'portfolio_columns' ) );
 	$requested_columns = absint( $attrs['columns'] ?? 0 );
 	$columns           = max( 1, min( 4, $requested_columns ? $requested_columns : (int) $default_columns ) );
 	if ( 'products' === $module ) {
@@ -753,7 +753,12 @@ function gnn_product_navigation( $id ) {
 
 /** Load small central collection assets; no frontend remote requests. */
 function gnn_register_module_assets() {
-	wp_register_style( 'gnn-content-modules', GNN_CONTENT_URL . '/assets/css/content-modules.css', array(), GNN_CONTENT_VERSION );
+	$dependencies = array( 'gnn-design-system' );
+	if ( 'gnn' !== get_template() ) {
+		wp_register_style( 'gnn-content-standalone', GNN_CONTENT_URL . '/assets/css/standalone.css', array(), GNN_CONTENT_VERSION );
+		$dependencies = array( 'gnn-content-standalone' );
+	}
+	wp_register_style( 'gnn-content-modules', GNN_CONTENT_URL . '/assets/css/content-modules.css', $dependencies, GNN_CONTENT_VERSION );
 	wp_register_script( 'gnn-content-modules', GNN_CONTENT_URL . '/assets/js/content-modules.js', array(), GNN_CONTENT_VERSION, true );
 	wp_register_script( 'gnn-slider', GNN_CONTENT_URL . '/assets/js/slider.js', array(), GNN_CONTENT_VERSION, true );
 }
@@ -820,7 +825,7 @@ function gnn_module_assets() {
 	if ( ! $needed && $post instanceof WP_Post ) {
 		$needed = gnn_post_has_modules( $post->ID );
 	}
-	if ( $needed ) {
+	if ( apply_filters( 'gnn_content_needs_module_assets', $needed ) ) {
 		wp_enqueue_style( 'gnn-content-modules' );
 		wp_enqueue_script( 'gnn-content-modules' );
 	}

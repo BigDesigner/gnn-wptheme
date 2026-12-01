@@ -44,6 +44,9 @@ function gnn_package_upload() {
 	if ( ! gnn_package_permission() || get_option( 'gnn_wipe_job' ) ) {
 		wp_die( esc_html__( 'Permission denied.', 'gnn' ), '', array( 'response' => 403 ) );
 	}
+	if ( ! gnn_content_ready() ) {
+		wp_die( esc_html( gnn_content_required_error()->get_error_message() ), '', array( 'response' => 409 ) );
+	}
 	if ( ! isset( $_FILES['package']['tmp_name'], $_FILES['package']['error'] ) || ! is_string( $_FILES['package']['tmp_name'] ) || UPLOAD_ERR_OK !== $_FILES['package']['error'] || ! is_uploaded_file( $_FILES['package']['tmp_name'] ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- verified PHP upload temporary path, never a user destination.
 		wp_die( esc_html__( 'The file could not be uploaded. Check the upload limit and retry.', 'gnn' ) );
 	}
@@ -111,6 +114,10 @@ function gnn_package_upload_screen() {
 	$token = isset( $_GET['package'] ) && is_string( $_GET['package'] ) ? sanitize_key( wp_unslash( $_GET['package'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only owned package selection.
 	$stage = preg_match( '/^package-[a-f0-9]{32}$/D', $token ) ? get_option( 'gnn_' . $token ) : false;
 	echo '<section class="gnn-settings-card gnn-card-content"><h2>' . esc_html__( 'Load demo package', 'gnn' ) . '</h2>';
+	if ( ! gnn_content_ready() ) {
+		echo '<p>' . esc_html( gnn_content_required_error()->get_error_message() ) . '</p></section>';
+		return;
+	}
 	if ( ! class_exists( 'ZipArchive' ) ) {
 		echo '<p>' . esc_html__( 'Enable the PHP ZIP extension to use demo packages.', 'gnn' ) . '</p></section>';
 		return;

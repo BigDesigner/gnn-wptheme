@@ -58,7 +58,6 @@ function gnn_gnnagency_register() {
 			'preview'     => 'assets/images/demo/gnnagency/preview.jpg',
 		)
 	);
-	add_shortcode( 'gnnagency_journal', 'gnn_gnnagency_journal_posts' );
 	add_action( 'add_attachment', 'gnn_gnnagency_seed_alt' );
 	add_action( 'wp_after_insert_post', 'gnn_gnnagency_seed_journal_image', 10, 2 );
 }

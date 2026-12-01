@@ -16,25 +16,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 define( 'GNN_CONTENT_API_VERSION', '1.0.0' );
+define( 'GNN_CONTENT_HAS_THEME_BRIDGE', true );
 define( 'GNN_CONTENT_VERSION', '2.16.1' );
 define( 'GNN_CONTENT_PATH', plugin_dir_path( __FILE__ ) );
 define( 'GNN_CONTENT_URL', untrailingslashit( plugin_dir_url( __FILE__ ) ) );
+require_once GNN_CONTENT_PATH . 'includes/roles.php';
 require_once GNN_CONTENT_PATH . 'includes/lifecycle.php';
 /** Load only after the active theme has declared its API support. */
 function gnn_content_bootstrap() {
 	if ( 'gnn' === get_template() && ( ! defined( 'GNN_CONTENT_THEME_API_VERSION' ) || version_compare( GNN_CONTENT_THEME_API_VERSION, GNN_CONTENT_API_VERSION, '<' ) ) ) {
 		return;
 	}
-	foreach ( array( 'api', 'modules', 'slides', 'layout-access', 'shared-content', 'shared-library', 'block-roles', 'roles', 'tracking', 'settings' ) as $module ) {
+	foreach ( array( 'api', 'modules', 'slides', 'layout-access', 'shared-content', 'shared-library', 'block-roles', 'tracking', 'settings', 'demo-import' ) as $module ) {
 		require_once GNN_CONTENT_PATH . 'includes/' . $module . '.php';
 	}
 }
 add_action( 'after_setup_theme', 'gnn_content_bootstrap', 20 );
 /** Backward compatible registration entry point. */
 function gnn_content_register_types() {
-	if ( function_exists( 'gnn_register_content_modules' ) ) {
-		if ( ! post_type_exists( 'gnn_project' ) || ! post_type_exists( 'gnn_product' ) ) {
-			gnn_register_content_modules(); }
+	if ( function_exists( 'gnn_content_register_blocks' ) ) {
+		gnn_register_content_modules();
 		gnn_register_slide_cpt();
 		gnn_register_slide_meta();
 		gnn_register_layout_content();

@@ -236,63 +236,13 @@ function gnn_region_assignment( $region ) {
 	);
 }
 
-/** Render shared content without exposing drafts, password content or recursive references.
- *
- * @param int $id Shared record identifier.
- * @return string
- */
-function gnn_shared_content( $id ) {
-	if ( (int) $id <= 0 ) {
-		return ''; }
-	static $stack = array();
-	$id           = gnn_translated_post_id( absint( $id ) );
-	$record       = get_post( $id );
-	if ( ! $record || ! in_array( $record->post_type, array( 'gnn_layout', 'elementor_library' ), true ) || 'publish' !== $record->post_status || $record->post_password || isset( $stack[ $id ] ) || count( $stack ) >= 8 ) {
-		return '';
-	}
-	$stack[ $id ] = true;
-	try {
-		if ( 'builder' === get_post_meta( $id, '_elementor_edit_mode', true ) && class_exists( '\Elementor\Plugin' ) ) {
-			ob_start();
-			try {
-				$content = \Elementor\Plugin::$instance->frontend->get_builder_content_for_display( $id, true );
-				return ob_get_contents() . $content;
-			} finally {
-				ob_end_clean(); }
-		}
-		return do_shortcode( do_blocks( $record->post_content ) );
-	} finally {
-		unset( $stack[ $id ] );
-	}
-}
-
-/** Shared content shortcode can be used in native blocks or builder text.
- *
- * @param array $attrs Attributes.
- */
-function gnn_shared_shortcode( $attrs ) {
-	return gnn_shared_content( absint( $attrs['id'] ?? 0 ) );
-}
-add_shortcode( 'gnn_block', 'gnn_shared_shortcode' );
-
-/** Enable Elementor Free on shared regions without duplicating content. */
-function gnn_shared_editor_support() {
-	add_post_type_support( 'gnn_layout', 'elementor' );
-	$types = get_option( 'elementor_cpt_support', array( 'page', 'post' ) );
-	if ( is_array( $types ) && ! in_array( 'gnn_layout', $types, true ) ) {
-		$types[] = 'gnn_layout';
-		update_option( 'elementor_cpt_support', $types );
-	}
-}
-add_action( 'init', 'gnn_shared_editor_support', 30 );
-
 /** Use an assigned shared body while leaving the content loop intact.
  *
  * @param string $content Current content.
  */
 function gnn_shared_body( $content ) {
 	static $rendering = false;
-	if ( $rendering || is_admin() || ! is_main_query() || ! in_the_loop() || ! is_singular() || is_singular( 'gnn_layout' ) || post_password_required() ) {
+	if ( $rendering || ! post_type_exists( 'gnn_layout' ) || ! function_exists( 'gnn_shared_content' ) || ! function_exists( 'gnn_block_matches_region' ) || is_admin() || ! is_main_query() || ! in_the_loop() || ! is_singular() || is_singular( 'gnn_layout' ) || post_password_required() ) {
 		return $content;
 	}
 	$assignment = gnn_region_assignment( 'content' );
@@ -463,7 +413,7 @@ add_filter( 'rest_pre_dispatch', 'gnn_reset_rest_gate' );
  * @param string $template Selected theme template.
  */
 function gnn_shared_template_route( $template ) {
-	if ( is_singular() && post_password_required() ) {
+	if ( ! post_type_exists( 'gnn_layout' ) || ! function_exists( 'gnn_shared_content' ) || ( is_singular() && post_password_required() ) ) {
 		return $template; }
 	$assignment = gnn_region_assignment( 'content' );
 	if ( $assignment['id'] <= 0 ) {

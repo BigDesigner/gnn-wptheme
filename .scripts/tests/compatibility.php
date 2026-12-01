@@ -25,13 +25,12 @@ if ( function_exists( 'PLL' ) && isset( PLL()->model ) ) {
 $check( 'I09 real WP Consent API is active', function_exists( 'wp_has_consent' ) );
 wp_enqueue_scripts();
 $check( 'I10 integration styles coexist with the shared design system', wp_style_is( 'gnn-design-system', 'enqueued' ) );
-$plugin='/wordpress/wp-content/plugins/gnn-content';wp_mkdir_p($plugin);copy('/gnn-packages/gnn-content/gnn-content.php',$plugin.'/gnn-content.php');
-require_once ABSPATH.'wp-admin/includes/plugin.php';wp_clean_plugins_cache(true);$activated=activate_plugin('gnn-content/gnn-content.php');
-$check('I11 optional content plugin activates without duplicating existing types', !is_wp_error($activated));
+require_once ABSPATH.'wp-admin/includes/plugin.php';
+$check('I11 the active content plugin is the only registration owner', is_plugin_active('gnn-content/gnn-content.php') && 8===has_action('init','gnn_register_layout_content') && 8===has_action('init','gnn_register_slide_cpt'));
 $layout=wp_insert_post(array('post_type'=>'gnn_layout','post_status'=>'publish','post_title'=>'Continuity record'));
 $slide=wp_insert_post(array('post_type'=>'gnn_slide','post_status'=>'publish','post_title'=>'Continuity slide'));
-unregister_post_type('gnn_layout');unregister_post_type('gnn_slide');gnn_content_register_types();
-$check('I12 content plugin registers compatible types independently', post_type_exists('gnn_layout')&&post_type_exists('gnn_slide')&&'Continuity record'===get_the_title($layout)&&'Continuity slide'===get_the_title($slide));
+gnn_content_register_types();
+$check('I12 repeated registration preserves compatible types and data', post_type_exists('gnn_layout')&&post_type_exists('gnn_slide')&&'Continuity record'===get_the_title($layout)&&'Continuity slide'===get_the_title($slide));
 $u=get_user_by('login','platform-designer');wp_set_current_user($u->ID);
 $check('I13 content continuity preserves designer capabilities',current_user_can('edit_post',$layout)&&!current_user_can('manage_options'));
 wp_set_current_user(1);

@@ -14,11 +14,15 @@ const version=fs.readFileSync(path.join(root,'gnn/style.css'),'utf8').match(/^Ve
 const out=process.env.GNN_QA_OUT || path.join(root,'.memory-bank/audits/verification-'+version,process.env.GNN_QA_LABEL||'');
 fs.mkdirSync(out,{recursive:true});
 const results={runtime:{},integration:[],browser:[],coverage:'unmeasured: no PHP coverage extension/instrumented browser coverage configured'};
+// An explicit PHP suite selection skips the browser tests and browser fixtures.
+const only=process.env.GNN_QA_ONLY?.split(',').map(suite=>suite.trim()).filter(Boolean) ?? [];
+const elementorPath=process.env.GNN_QA_ELEMENTOR;
 const plugins=process.env.GNN_QA_MINIMUM !== '1';
 const steps=plugins ? [
- {step:'installPlugin',pluginData:{resource:'url',url:'https://downloads.wordpress.org/plugin/elementor.4.3.5.zip'},options:{activate:true}},
+ ...(!elementorPath?[{step:'installPlugin',pluginData:{resource:'url',url:'https://downloads.wordpress.org/plugin/elementor.4.3.5.zip'},options:{activate:true}}]:[]),
  {step:'installPlugin',pluginData:{resource:'url',url:'https://downloads.wordpress.org/plugin/woocommerce.11.2.1.zip'},options:{activate:true}}
 ] : [];
+if(elementorPath) steps.push({step:'activatePlugin',pluginPath:'elementor/elementor.php'});
 if(process.env.GNN_QA_INTEGRATIONS==='1') steps.push(...[
  'contact-form-7.6.2.4.1','polylang.3.9.1','wordpress-seo.28.8','wp-consent-api.2.1.0'
 ].map(slug=>({step:'installPlugin',pluginData:{resource:'url',url:'https://downloads.wordpress.org/plugin/'+slug+'.zip'},options:{activate:true}})));
@@ -43,7 +47,9 @@ async function withoutWoo(run) {
 try {
  server=await runCLI({command:'server',wp:process.env.GNN_QA_WP || '7.1.3',php:process.env.GNN_QA_PHP || '8.2',port:Number(process.env.GNN_QA_PORT || 9732),workers:Number(process.env.GNN_QA_WORKERS || 6),
   mount:[{hostPath:path.join(root,'gnn'),vfsPath:'/wordpress/wp-content/themes/gnn'},
-   {hostPath:path.join(root,'.scripts/tests'),vfsPath:'/gnn-qa'}, {hostPath:path.join(root,'packages'),vfsPath:'/gnn-packages'}],blueprint:{steps},verbosity:'normal'});
+   {hostPath:path.join(root,'.scripts/tests'),vfsPath:'/gnn-qa'}, {hostPath:path.join(root,'packages'),vfsPath:'/gnn-packages'},
+   {hostPath:path.join(root,'packages/gnn-content'),vfsPath:'/wordpress/wp-content/plugins/gnn-content'},
+   ...(elementorPath?[{hostPath:elementorPath,vfsPath:'/wordpress/wp-content/plugins/elementor'}]:[])],blueprint:{steps},verbosity:'normal'});
  // Use the generated wp-config.php's existing debug definition to avoid duplicate-constant warnings.
  const debugConfig=await server.playground.readFileAsText('/wordpress/wp-config.php');
  const debugLine="define( 'WP_DEBUG', false );";
@@ -55,11 +61,20 @@ try {
  const headerOnly=process.env.GNN_QA_ONLY_HEADER==='1';
  const platformOnly=process.env.GNN_QA_ONLY_PLATFORM==='1';
  const headerSuites=plugins?['header','header-no-woo']:['header-no-woo'];
- const suites=headerOnly?headerSuites:platformOnly?(process.env.GNN_QA_INTEGRATIONS==='1'?['platform','compatibility']:['platform']):['updater','templates','woocommerce','reset','hardening','platform','revslider','kitsync','content-plugin','sections',...headerSuites];
+ const suites=only.length?only:headerOnly?headerSuites:platformOnly?(process.env.GNN_QA_INTEGRATIONS==='1'?['platform','compatibility']:['platform']):['theme-standalone','updater','templates','woocommerce','reset','hardening','platform','revslider','kitsync','content-plugin','sections',...headerSuites];
  for (const suite of suites) {
   if(!plugins && ['templates','woocommerce'].includes(suite)) continue;
+  const activation=await php(`require_once ABSPATH.'wp-admin/includes/plugin.php';
+   $plugin='gnn-content/gnn-content.php';
+   if (${suite==='theme-standalone'?'true':'false'}) {
+    if (is_plugin_active($plugin)) deactivate_plugins($plugin);
+   } elseif (!is_plugin_active($plugin)) {
+    $result=activate_plugin($plugin);
+    if (is_wp_error($result)) throw new RuntimeException($result->get_error_message());
+   }`,true);
+  if(activation.trim()) console.log(activation.trim());
   console.log('QA suite:',suite);
-  const standalone=['hardening','platform','compatibility','revslider','kitsync','content-plugin','sections'].includes(suite);
+  const standalone=['theme-standalone','hardening','platform','compatibility','revslider','kitsync','content-plugin','sections'].includes(suite);
   const runSuite=`$suite=${JSON.stringify(suite)}; require '/gnn-qa/${suite.startsWith('header')?'header.php':standalone?suite+'.php':'wordpress.php'}';`;
   const text=suite==='header-no-woo' && plugins ? await withoutWoo(() => php(runSuite,true)) : await php(runSuite,standalone || suite==='reset' || suite.startsWith('header'));
   const marker=text.indexOf('GNN_QA_RESULT:');
@@ -70,6 +85,7 @@ try {
   for(const test of observed.filter(t=>!t.pass)) console.log('FAILED:',test.name,test.detail);
   fs.writeFileSync(path.join(out,'partial.json'),JSON.stringify(results,null,2));
  }
+ if(!only.length) {
  if(!headerOnly) await php("$suite='fixtures'; require '/gnn-qa/wordpress.php';");
  const executable=process.env.GNN_QA_BROWSER || [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -98,6 +114,7 @@ try {
  if(!headerOnly && (!platformOnly || process.env.GNN_CONTROLS_STAGES)){
  const {testControlsBrowser}=await import('./tests/controls-browser.mjs');
  results.browser.push(...await testControlsBrowser({browser,server,php,out,plugins}));
+ }
  }
 } catch(error) {
  results.environmentError=String(error.stack || error);

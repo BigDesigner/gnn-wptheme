@@ -7,8 +7,9 @@
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; }
-/** Mark pending rewrite. */
+/** Initialize roles and mark rewrite rules for refresh. */
 function gnn_content_activate_site() {
+	gnn_content_create_roles();
 	update_option( 'gnn_content_rewrite_pending', 1, false ); }
 /**
  * Network-aware activation.
@@ -33,17 +34,21 @@ function gnn_content_activate( $network = false ) {
 register_activation_hook( GNN_CONTENT_PATH . 'gnn-content.php', 'gnn_content_activate' );
 /** One flush after registrations or theme changes. */
 function gnn_content_rewrite() {
+	if ( ! function_exists( 'gnn_content_register_blocks' ) ) {
+		return;
+	}
 	$schema = GNN_CONTENT_API_VERSION . ':' . get_template();
 	if ( get_option( 'gnn_content_api_schema' ) !== $schema || get_option( 'gnn_content_rewrite_pending' ) ) {
 		flush_rewrite_rules( false );
 		update_option( 'gnn_content_api_schema', $schema, false );
+		update_option( 'gnn_content_schema', '2', false );
 		delete_option( 'gnn_content_rewrite_pending' );
 	}
 }
 add_action( 'init', 'gnn_content_rewrite', 99 );
 /** Remove definitions only; preserve content and roles. */
 function gnn_content_deactivate_site() {
-	if ( 'gnn' !== get_template() ) {
+	if ( function_exists( 'gnn_content_register_blocks' ) ) {
 		foreach ( array( 'gnn_project_category', 'gnn_product_category', 'gnn_slide_group' ) as $taxonomy ) {
 			if ( taxonomy_exists( $taxonomy ) ) {
 					unregister_taxonomy( $taxonomy ); }
@@ -54,7 +59,7 @@ function gnn_content_deactivate_site() {
 		}
 	}
 	flush_rewrite_rules( false );
-	gnn_content_activate_site();
+	update_option( 'gnn_content_rewrite_pending', 1, false );
 }
 /**
  * Network-aware deactivation.

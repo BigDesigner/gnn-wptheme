@@ -11,7 +11,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /** Register management pages under one product menu. */
 function gnn_management_menu() {
-	add_submenu_page( null, __( 'Used in', 'gnn' ), __( 'Used in', 'gnn' ), 'manage_options', 'gnn-usage', 'gnn_usage_page' );
 	$pages = array(
 		'gnn-templates'   => __( 'Page templates', 'gnn' ),
 		'gnn-assignments' => __( 'Layouts', 'gnn' ),
@@ -301,7 +300,8 @@ function gnn_management_form_open( $operation ) {
 
 /** Render layout assignments without hiding inheritance semantics. */
 function gnn_assignment_fields() {
-	$records = get_posts(
+	$available = post_type_exists( 'gnn_layout' ) && function_exists( 'gnn_block_matches_region' );
+	$records   = $available ? get_posts(
 		array(
 			'post_type'   => 'gnn_layout',
 			'post_status' => 'publish',
@@ -309,7 +309,7 @@ function gnn_assignment_fields() {
 			'orderby'     => 'title',
 			'order'       => 'ASC',
 		)
-	);
+	) : array();
 	$stored  = (array) get_option( 'gnn_options', array() );
 	gnn_management_form_open( 'assignments' );
 	echo '<div class="gnn-choice-grid">';
@@ -346,7 +346,7 @@ function gnn_assignment_fields() {
 				echo '<option value="' . esc_attr( $value ) . '" selected disabled>' . esc_html__( 'Unavailable block', 'gnn' ) . '</option>';
 			}
 			echo '</select>';
-			echo '<a class="button gnn-region-edit"' . ( $value > 0 && current_user_can( 'edit_post', $value ) ? '' : ' hidden' ) . ' href="' . esc_url( admin_url( 'post.php?post=' . max( 0, $value ) . '&action=elementor' ) ) . '">' . esc_html__( 'Edit selected block', 'gnn' ) . '</a>';
+			echo '<a class="button gnn-region-edit"' . ( $available && $value > 0 && current_user_can( 'edit_post', $value ) ? '' : ' hidden' ) . ' href="' . esc_url( admin_url( 'post.php?post=' . max( 0, $value ) . '&action=elementor' ) ) . '">' . esc_html__( 'Edit selected block', 'gnn' ) . '</a>';
 			if ( -1 === $value && 'site' !== $context ) {
 				$parents = ! in_array( $context, array( 'page', 'post', 'project', 'archive', 'search', 'notfound' ), true ) ? array( 'archive', 'site' ) : array( 'site' );
 				foreach ( $parents as $parent ) {
@@ -354,7 +354,7 @@ function gnn_assignment_fields() {
 					$inherited  = isset( $stored[ $parent_key ] ) ? (int) $stored[ $parent_key ] : -1;
 					if ( -1 === $inherited || ( empty( $stored['region_contract'] ) && 0 === $inherited && 'site' !== $parent ) ) {
 						continue; }
-					$inherited_label = $inherited > 0 ? get_the_title( $inherited ) : ( -2 === $inherited ? __( 'Hide', 'gnn' ) : __( 'Theme default', 'gnn' ) );
+					$inherited_label = $inherited > 0 ? ( $available ? get_the_title( $inherited ) : __( 'Unavailable block', 'gnn' ) ) : ( -2 === $inherited ? __( 'Hide', 'gnn' ) : __( 'Theme default', 'gnn' ) );
 					$contexts        = gnn_site_contexts();
 					echo '<small>' . esc_html( $contexts[ $parent ] . ' / ' . $inherited_label ) . '</small>';
 					break;
@@ -590,11 +590,16 @@ function gnn_management_handle() {
 		$raw    = isset( $_POST['regions'] ) && is_array( $_POST['regions'] ) ? wp_unslash( $_POST['regions'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- exact keys and typed values below.
 		$values = array();
 		$result = true;
+		$stored = (array) get_option( 'gnn_options', array() );
+		$available = post_type_exists( 'gnn_layout' ) && function_exists( 'gnn_block_matches_region' );
 		foreach ( gnn_site_contexts() as $context => $label ) {
 			foreach ( gnn_site_regions() as $region => $name ) {
 				$key   = ( 'site' === $context ? '' : $context . '_' ) . $region . '_template';
 				$value = $raw[ $key ] ?? null;
-				if ( ! is_scalar( $value ) || ! preg_match( '/^-?[0-9]+$/D', (string) $value ) || (int) $value < -2 || ( (int) $value > 0 && ( 'gnn_layout' !== get_post_type( $value ) || 'publish' !== get_post_status( $value ) ) ) ) {
+				if ( ! $available && null === $value && (int) ( $stored[ $key ] ?? 0 ) > 0 ) {
+					continue;
+				}
+				if ( ! is_scalar( $value ) || ! preg_match( '/^-?[0-9]+$/D', (string) $value ) || (int) $value < -2 || ( (int) $value > 0 && ( ! $available || 'gnn_layout' !== get_post_type( $value ) || 'publish' !== get_post_status( $value ) ) ) ) {
 					$result = new WP_Error( 'gnn_region', __( 'Choose a published block.', 'gnn' ) );
 					break 2;
 				}

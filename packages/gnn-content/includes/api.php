@@ -12,7 +12,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @param string $key Setting.
  */
-function gnn_option( $key ) {
+function gnn_content_option( $key ) {
+	if ( 'gnn' === get_template() && function_exists( 'gnn_option' ) ) {
+		return gnn_option( $key );
+	}
 	$defaults = array(
 		'portfolio_per_page' => 12,
 		'portfolio_columns'  => 3,
@@ -29,7 +32,10 @@ function gnn_option( $key ) {
  *
  * @param int $id Record.
  */
-function gnn_translated_post_id( $id ) {
+function gnn_content_translated_post_id( $id ) {
+	if ( 'gnn' === get_template() && function_exists( 'gnn_translated_post_id' ) ) {
+		return gnn_translated_post_id( $id );
+	}
 	if ( function_exists( 'pll_get_post' ) ) {
 		$translated = absint( pll_get_post( $id ) );
 		return $translated ? $translated : $id; }
@@ -42,6 +48,10 @@ function gnn_translated_post_id( $id ) {
  */
 function gnn_content_slider_template( $args ) {
 	$args = is_array( $args ) ? $args : array();
+	if ( 'gnn' === get_template() ) {
+		get_template_part( 'template-parts/hero-slider', null, $args );
+		return;
+	}
 	include GNN_CONTENT_PATH . 'templates/hero-slider.php';
 }
 /**

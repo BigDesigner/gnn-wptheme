@@ -6,6 +6,11 @@
  */
 
 // phpcs:disable WordPress.Files.FileName -- WordPress template hierarchy requires the registered CPT/taxonomy key.
+if ( ! post_type_exists( 'gnn_project' ) || ! function_exists( 'gnn_project_image' ) ) {
+	get_template_part( 'single' );
+	return;
+}
+
 get_header();
 ?>
 <main id="primary" class="gnn-project-single<?php echo gnn_layout_value( 'sidebar_template' ) > 0 ? ' gnn-custom-sidebar' : ''; ?>">

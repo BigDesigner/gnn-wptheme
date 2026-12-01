@@ -205,14 +205,19 @@ function gnn_workspace_legacy() {
 					gnn_field_number( $key, $field[0], $field[4], $field[5] ); } elseif ( 'actions' === $field[1] ) {
 					gnn_mobile_action_fields(); } elseif ( 'layout' === $field[1] ) {
 							$choices = array( 0 => __( 'Inherit', 'gnn' ) );
-						foreach ( get_posts(
+						foreach ( ( post_type_exists( 'gnn_layout' ) ? get_posts(
 							array(
 								'post_type'   => 'gnn_layout',
 								'numberposts' => 100,
 							)
-						) as $layout ) {
+						) : array() ) as $layout ) {
 							$choices[ $layout->ID ] = $layout->post_title;
-						} gnn_field_select( $key, $field[0], $choices ); } elseif ( false !== strpos( $key, 'logo' ) && false === strpos( $key, 'height' ) ) {
+						}
+						$stored = (int) gnn_option( $key );
+						if ( $stored > 0 && ! isset( $choices[ $stored ] ) ) {
+							$choices[ $stored ] = __( 'Unavailable layout', 'gnn' );
+						}
+						gnn_field_select( $key, $field[0], $choices ); } elseif ( false !== strpos( $key, 'logo' ) && false === strpos( $key, 'height' ) ) {
 								gnn_field_media( $key, $field[0], gnn_option( $key ) ); } else {
 							gnn_field_text( $key, $field[0], 'accent' === $key ? get_theme_mod( 'gnn_accent_color', '#34d399' ) : (string) gnn_option( $key ) ); }
 		}

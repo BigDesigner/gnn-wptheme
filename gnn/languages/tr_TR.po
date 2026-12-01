@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GNN 2.16.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 04:51+0000\n"
-"PO-Revision-Date: 2026-12-01 04:51+0000\n"
+"POT-Creation-Date: 2026-12-01 05:17+0000\n"
+"PO-Revision-Date: 2026-12-01 05:17+0000\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -432,17 +432,14 @@ msgstr "Bu sürümü kurmadan önce Elementor 3.6 veya üstünü etkinleştirin.
 msgid "Activate Elementor to import pages."
 msgstr "Sayfaları içe aktarmak için Elementor’u etkinleştirin."
 
-msgid "Activate WooCommerce to display the live product collection."
-msgstr "Güncel ürün koleksiyonunu göstermek için WooCommerce eklentisini etkinleştirin."
+msgid "Activate GNN Content for portfolios, galleries and shared blocks."
+msgstr "Portfolyo, galeri ve ortak bloklar için GNN Content eklentisini etkinleştirin."
+
+msgid "Activate GNN Content to install this demo."
+msgstr "Bu demoyu kurmak için GNN Content eklentisini etkinleştirin."
 
 msgid "Active"
 msgstr "Etkin"
-
-msgid "Add New Slide"
-msgstr "Yeni Slayt Ekle"
-
-msgid "Add Slide"
-msgstr "Slayt Ekle"
 
 msgid "Add a customer quote here."
 msgstr "Buraya bir müşteri görüşü ekleyin."
@@ -467,18 +464,6 @@ msgstr "Bilgileri ekle"
 
 msgid "Add logo"
 msgstr "Logo ekle"
-
-msgid "Add new album"
-msgstr "Yeni albüm ekle"
-
-msgid "Add new product"
-msgstr "Yeni ürün ekle"
-
-msgid "Add new project"
-msgstr "Yeni proje ekle"
-
-msgid "Add reusable block"
-msgstr "Yeniden kullanılabilir blok ekle"
 
 msgid "Add supporting context that helps visitors choose where to go next."
 msgstr "Ziyaretçilerin nereye devam edeceklerini seçmelerine yardımcı olan destekleyici bilgileri ekleyin."
@@ -573,17 +558,8 @@ msgstr "Tamamlandıktan sonra planlı kontrolleri veya aylık destek anlaşması
 msgid "Agree the question, map the work and establish a baseline."
 msgstr "Sorunu netleştirin, işi haritalayın ve başlangıç ölçütünü belirleyin."
 
-msgid "Album"
-msgstr "Albüm"
-
-msgid "All Slides"
-msgstr "Slaytlar"
-
 msgid "All articles"
 msgstr "Tüm yazılar"
-
-msgid "All categories"
-msgstr "Tüm kategoriler"
 
 msgid "All content, orders, media files, other users and plugin settings will be deleted. Your administrator account and theme/plugin files will remain. Plugins will be deactivated."
 msgstr "Tüm içerikler, siparişler, medya dosyaları, diğer kullanıcılar ve eklenti ayarları silinecek. Yönetici hesabınız ve tema/eklenti dosyaları korunacak. Eklentiler devre dışı bırakılacak."
@@ -600,9 +576,6 @@ msgstr "Tüm haberler"
 msgid "All pages, posts, projects, galleries, slides, menus, comments, orders and media files will be permanently deleted. Your active theme, plugins and user accounts will remain. The selected demo will be installed."
 msgstr "Tüm sayfalar, yazılar, projeler, galeriler, slaytlar, menüler, yorumlar, siparişler ve medya dosyaları kalıcı olarak silinecek. Aktif tema, eklentiler ve kullanıcı hesapları korunacak. Seçilen demo kurulacak."
 
-msgid "All products"
-msgstr "Tüm ürünler"
-
 msgid "All projects"
 msgstr "Tüm projeler"
 
@@ -614,9 +587,6 @@ msgstr "Slaytlar"
 
 msgid "All stories"
 msgstr "Tüm yazılar"
-
-msgid "All uses"
-msgstr "Tüm kullanımlar"
 
 msgid "Alternate surface background"
 msgstr "Alternatif yüzey arka planı"
@@ -804,9 +774,6 @@ msgstr "Masanın etrafında."
 msgid "Art direction"
 msgstr "Sanat yönetimi"
 
-msgid "Ascending"
-msgstr "Artan"
-
 msgid "Ask about this"
 msgstr "Bunu sor"
 
@@ -879,12 +846,6 @@ msgstr "Arka plan rengi"
 msgid "Background image"
 msgstr "Arka plan görseli"
 
-msgid "Background image (1×)"
-msgstr "Arka plan görseli (1×)"
-
-msgid "Background image (2× retina)"
-msgstr "Arka plan görseli (2× retina)"
-
 msgid "Badge (e.g. New, Hot, Sale)"
 msgstr "Rozet (ör. Yeni, Popüler, İndirim)"
 
@@ -911,9 +872,6 @@ msgstr "Büyük kalın başlık"
 
 msgid "Blank Canvas (no header/footer)"
 msgstr "Boş Tuval (başlık/altbilgi yok)"
-
-msgid "Block role"
-msgstr "Blok türü"
 
 msgid "Blocks fade in as they scroll into view."
 msgstr "Bloklar görünüme kaydıkça yumuşakça belirir."
@@ -1185,9 +1143,6 @@ msgstr "Kategoriler"
 msgid "Category"
 msgstr "Kategori"
 
-msgid "Category or slider group"
-msgstr "Kategori veya slider grubu"
-
 msgid "Cedar & Linen flagship store"
 msgstr "Cedar & Linen amiral mağazası"
 
@@ -1202,9 +1157,6 @@ msgstr "Ortalı (logo ortada, bölünmüş menüler)"
 
 msgid "Centered layout uses Header left (%1$s) and Header right (%2$s)."
 msgstr "Ortalanmış düzen Üst bölüm sol (%1$s) ve Üst bölüm sağ (%2$s) menülerini kullanır."
-
-msgid "Central content source"
-msgstr "Merkezi içerik kaynağı"
 
 msgid "Change and capability"
 msgstr "Değişim ve yetkinlik"
@@ -1254,9 +1206,6 @@ msgstr "Ana sayfa seçin"
 msgid "Choose a published block."
 msgstr "Yayımlanmış bir blok seçin."
 
-msgid "Choose a published project, product or album"
-msgstr "Yayımlanmış bir proje, ürün veya albüm seçin"
-
 msgid "Choose a reference on this site"
 msgstr "Bu siteden bir referans seçin"
 
@@ -1268,9 +1217,6 @@ msgstr "Tek bir hizmeti seçin ya da stüdyoyla ilk eskizden anahtar teslimine �
 
 msgid "Choose a slide"
 msgstr "Slayt seç"
-
-msgid "Choose and order gallery images"
-msgstr "Galeri görsellerini seç ve sırala"
 
 msgid "Choose at most six valid mobile actions."
 msgstr "En fazla altı geçerli mobil işlem seçin."
@@ -1344,9 +1290,6 @@ msgstr "Net kapsam ve şeffaf takvimler"
 msgid "Clear scope, practical execution and measurable outcomes across every stage."
 msgstr "Her aşamada net kapsam, pratik uygulama ve ölçülebilir sonuçlar."
 
-msgid "Clear selection"
-msgstr "Seçimi temizle"
-
 msgid "Clear structure for your next page."
 msgstr "Sonraki sayfanız için net yapı."
 
@@ -1400,9 +1343,6 @@ msgstr "Renkler ve düğmeler"
 
 msgid "Column gap"
 msgstr "Sütun aralığı"
-
-msgid "Columns"
-msgstr "Sütunlar"
 
 msgid "Columns, contact and legal text"
 msgstr "Sütunlar, iletişim ve yasal metin"
@@ -1527,9 +1467,6 @@ msgstr "Sosyal bağlantılı iletişim"
 msgid "Contain"
 msgstr "Sığdır"
 
-msgid "Contain (fit, no crop)"
-msgstr "Sığdır (kırpmadan)"
-
 msgid "Contain (show the whole image)"
 msgstr "Sığdır (görselin tamamını göster)"
 
@@ -1617,20 +1554,8 @@ msgstr "Kapla"
 msgid "Cover (fill and crop)"
 msgstr "Kapla (doldur ve kırp)"
 
-msgid "Cover (fill, cropped)"
-msgstr "Kapla (doldur, kırpılmış)"
-
-msgid "Cover — bottom"
-msgstr "Kapla — alt"
-
-msgid "Cover — centered"
-msgstr "Kapla — ortalı"
-
 msgid "Cover — gradient text"
 msgstr "Kapak — degrade metin"
-
-msgid "Cover — top"
-msgstr "Kapla — üst"
 
 msgid "Cover: heading & button (centered)"
 msgstr "Kapak: başlık ve düğme (orta)"
@@ -1722,9 +1647,6 @@ msgstr "Veritabanı kapsamı değişti. Sıfırlama durduruldu."
 msgid "Database inventory is unavailable."
 msgstr "Veritabanı listesi alınamadı."
 
-msgid "Date"
-msgstr "Tarih"
-
 msgid "Daylight shapes how a room feels throughout the day. We begin with orientation, depth and the movement of the sun, then tune each opening to balance brightness, privacy and summer shade."
 msgstr "Gün ışığı, gün boyunca mekânın hissini şekillendirir. Yönlenme, derinlik ve güneşin hareketiyle başlar; aydınlık, mahremiyet ve yaz gölgesini dengelemek için her açıklığı düzenleriz."
 
@@ -1742,9 +1664,6 @@ msgstr "Özel müşteri temsilcisi"
 
 msgid "Default (%s)"
 msgstr "Varsayılan (%s)"
-
-msgid "Default columns"
-msgstr "Varsayılan sütun"
 
 msgid "Default mode"
 msgstr "Varsayılan mod"
@@ -1787,9 +1706,6 @@ msgstr "Demo kurulumu"
 
 msgid "Demo package"
 msgstr "Demo paketi"
-
-msgid "Descending"
-msgstr "Azalan"
 
 msgid "Describe the scope, who it helps and what a client can expect. Add your own process and relevant examples."
 msgstr "Kapsamı, kimlere yarar sağladığını ve müşterinin ne bekleyebileceğini açıklayın. Kendi sürecinizi ve ilgili örneklerinizi ekleyin."
@@ -1965,9 +1881,6 @@ msgstr "Maskelenmiş destek özetini indir"
 msgid "Download support summary"
 msgstr "Destek özetini indir"
 
-msgid "Dropdown"
-msgstr "Açılır liste"
-
 msgid "Each appliance works on its own, or links to the Olen Hub for shared morning and evening routines."
 msgstr "Her cihaz tek başına çalışır veya ortak sabah ve akşam rutinleri için Olen Hub'a bağlanır."
 
@@ -1976,18 +1889,6 @@ msgstr "İlk izlenimler"
 
 msgid "Easy returns"
 msgstr "Kolay iade"
-
-msgid "Edit Slide"
-msgstr "Slaytı Düzenle"
-
-msgid "Edit album"
-msgstr "Albümü düzenle"
-
-msgid "Edit product"
-msgstr "Ürünü düzenle"
-
-msgid "Edit project"
-msgstr "Projeyi düzenle"
 
 msgid "Edit selected"
 msgstr "Seçileni düzenle"
@@ -2169,12 +2070,6 @@ msgstr "Özet uzunluğu (kelime)"
 msgid "Exclude from search"
 msgstr "Aramadan hariç tut"
 
-msgid "Excluded product IDs"
-msgstr "Hariç tutulan ürün kimlikleri"
-
-msgid "Excluded project IDs"
-msgstr "Hariç tutulan proje kimlikleri"
-
 msgid "Execute"
 msgstr "Uygulama"
 
@@ -2183,9 +2078,6 @@ msgstr "Düzenli incelemeler, net sorumluluklar ve sorunsuz devir ile adım adı
 
 msgid "Existing layout"
 msgstr "Mevcut yerleşim"
-
-msgid "Expand: %s"
-msgstr "Büyüt: %s"
 
 msgid "Experience and credentials"
 msgstr "Deneyim ve yetkinlikler"
@@ -2315,12 +2207,6 @@ msgstr "Dolu"
 
 msgid "Fills the screen below the header."
 msgstr "Header altındaki ekranı doldurur."
-
-msgid "Filter"
-msgstr "Filtrele"
-
-msgid "Filter display"
-msgstr "Filtre görünümü"
 
 msgid "Final quotes are tailored to your scope and agreed upfront."
 msgstr "Nihai teklifler kapsamınıza göre hazırlanır ve iş başında netleştirilir."
@@ -2574,29 +2460,11 @@ msgstr "Uçtan uca güvenlik, tek sorumlu iş ortağı."
 msgid "Full: edge-to-edge bar. Floating: rounded bar with space around it."
 msgstr "Tam: kenardan kenara şerit. Yüzen: çevresinde boşluk olan yuvarlak köşeli şerit."
 
-msgid "GNN Demo"
-msgstr "GNN Demo"
-
 msgid "GNN Display Options"
 msgstr "GNN Görüntü Seçenekleri"
 
-msgid "GNN Gallery"
-msgstr "GNN Galeri"
-
 msgid "GNN Pill"
 msgstr "GNN Hap Buton"
-
-msgid "GNN Portfolio"
-msgstr "GNN Portföy"
-
-msgid "GNN Product catalogue"
-msgstr "GNN Ürün Kataloğu"
-
-msgid "GNN Products"
-msgstr "GNN Ürünler"
-
-msgid "GNN Shared Block"
-msgstr "GNN Ortak Blok"
 
 msgid "GNN Slider"
 msgstr "GNN Slider"
@@ -2631,15 +2499,6 @@ msgstr "Galeri"
 msgid "Gallery columns"
 msgstr "Galeri sütunları"
 
-msgid "Gallery images"
-msgstr "Galeri görselleri"
-
-msgid "Gallery source"
-msgstr "Galeri kaynağı"
-
-msgid "Gap"
-msgstr "Aralık"
-
 msgid "Gap between the header and the page content — or between the featured image and the content, when the page has one."
 msgstr "Üst bölüm ile sayfa içeriği arasındaki boşluk — sayfada öne çıkarılan görsel varsa, görsel ile içerik arasındaki boşluk."
 
@@ -2653,9 +2512,6 @@ msgid "Gardens and courtyards that extend the home outdoors."
 msgstr "Evi dışarıya uzatan bahçeler ve avlular."
 
 msgid "General"
-msgstr "Genel"
-
-msgid "General purpose"
 msgstr "Genel"
 
 msgid "Get a Quote"
@@ -2973,14 +2829,8 @@ msgstr "Kullanılmak, görülmek ve akılda kalmak için üretilen kimlikler, di
 msgid "Illuminated Night Circuit campaign billboard after dark"
 msgstr "Gece karanlığında aydınlatılmış Night Circuit kampanya panosu"
 
-msgid "Image"
-msgstr "Görsel"
-
 msgid "Image + text"
 msgstr "Görsel + metin"
-
-msgid "Image fit"
-msgstr "Görsel sığdırma"
 
 msgid "Image left, checklist right"
 msgstr "Solda görsel, sağda kontrol listesi"
@@ -2993,9 +2843,6 @@ msgstr "Görsel logo"
 
 msgid "Image overlay"
 msgstr "Görsel katmanı"
-
-msgid "Image ratio"
-msgstr "Görsel oranı"
 
 msgid "Image sizes"
 msgstr "Görsel boyutları"
@@ -3026,9 +2873,6 @@ msgstr "İçerikler, medya, menüler ve görünüm dahildir. Hesaplar, yorumlar,
 
 msgid "Independent advice. Shared responsibility."
 msgstr "Bağımsız görüş. Ortak sorumluluk."
-
-msgid "Independent album"
-msgstr "Bağımsız albüm"
 
 msgid "Independent creative studio"
 msgstr "Bağımsız yaratıcı stüdyo"
@@ -3080,9 +2924,6 @@ msgstr "Elementor’u yükle"
 
 msgid "Install a complete design"
 msgstr "Hazır bir tasarım yükleyin"
-
-msgid "Install and activate WooCommerce first so the demo products import correctly."
-msgstr "Demo ürünlerin doğru içe aktarılması için önce WooCommerce’i kurup etkinleştirin."
 
 msgid "Install demo site"
 msgstr "Demo siteyi yükle"
@@ -3173,9 +3014,6 @@ msgstr "Üç sütunun her ekranda dengeli kalması için her kartı kısa tutun.
 
 msgid "Key capabilities"
 msgstr "Temel yetenekler"
-
-msgid "Kicker"
-msgstr "Üst başlık"
 
 msgid "Landscape"
 msgstr "Peyzaj"
@@ -3314,9 +3152,6 @@ msgstr "Bağlantı"
 
 msgid "Link: icon that opens the search page. Overlay: search box over the page. Field: search box in the header."
 msgstr "Bağlantı: arama sayfasını açan simge. Katman: sayfanın üstünde arama kutusu. Alan: header içinde arama kutusu."
-
-msgid "Links"
-msgstr "Bağlantılar"
 
 msgid "Liquid chrome forms from the Viscous Matter motion study"
 msgstr "Viscous Matter hareket çalışmasından sıvı krom formlar"
@@ -3561,9 +3396,6 @@ msgstr "Menü hizalama"
 msgid "Menu layout"
 msgstr "Menü düzeni"
 
-msgid "Menu order"
-msgstr "Menü sırası"
-
 msgid "Menu overflow"
 msgstr "Menü taşması"
 
@@ -3708,9 +3540,6 @@ msgstr "İsimlendirme ve söylem"
 msgid "Native theme / builder fallback"
 msgstr "Yerel tema / sayfa oluşturucu yerleşimi"
 
-msgid "Natural"
-msgstr "Doğal"
-
 msgid "Natural image ratio"
 msgstr "Doğal görsel oranı"
 
@@ -3740,9 +3569,6 @@ msgstr "Haberler"
 
 msgid "Newsletter"
 msgstr "Bülten"
-
-msgid "Next product"
-msgstr "Sonraki ürün"
 
 msgid "Next project"
 msgstr "Sonraki proje"
@@ -3789,12 +3615,6 @@ msgstr "Kaydedilmemiş değişiklik yok"
 msgid "No posts have been published yet. Publish an article from Posts to replace this placeholder card automatically."
 msgstr "Henüz bir yazı yayımlanmadı. Bu yer tutucu kartın yerine geçmesi için Yazılar bölümünden bir yazı yayımlayın."
 
-msgid "No products have been published in this selection yet."
-msgstr "Bu seçimde henüz yayımlanmış ürün yok."
-
-msgid "No projects have been published in this selection yet."
-msgstr "Bu seçimde henüz yayımlanmış proje yok."
-
 msgid "No results found"
 msgstr "Sonuç bulunamadı"
 
@@ -3815,9 +3635,6 @@ msgstr "Yan menü atanmamış. Birincil menü (%s) sol ve sağ arasında bölün
 
 msgid "No sidebar"
 msgstr "Kenar çubuğu yok"
-
-msgid "No slides yet."
-msgstr "Henüz slayt yok."
 
 msgid "No theme slider"
 msgstr "Tema slayt gösterisi yok"
@@ -4029,12 +3846,6 @@ msgstr "İsteğe bağlı; online mağaza için gerekli."
 msgid "Optional; required for lightbox viewing."
 msgstr "İsteğe bağlı; görselleri büyütmek için gerekli."
 
-msgid "Order"
-msgstr "Sıralama"
-
-msgid "Order by"
-msgstr "Sıralama ölçütü"
-
 msgid "Orders leave quickly"
 msgstr "Siparişler hızla yola çıkar"
 
@@ -4043,12 +3854,6 @@ msgstr "Birlikte çalıştığımız kuruluşlar"
 
 msgid "Original proportions"
 msgstr "Orijinal oranlar"
-
-msgid "Other block ID"
-msgstr "Diğer blok kimliği"
-
-msgid "Other block ID overrides the selected block."
-msgstr "Diğer blok kimliği seçilen bloğun önüne geçer."
 
 msgid "Other designs"
 msgstr "Diğer tasarımlar"
@@ -4362,9 +4167,6 @@ msgstr "İçe aktarmayı önizle"
 msgid "Preview installed design"
 msgstr "Kurulan tasarımı önizle"
 
-msgid "Previous product"
-msgstr "Önceki ürün"
-
 msgid "Previous project"
 msgstr "Önceki proje"
 
@@ -4413,20 +4215,8 @@ msgstr "Ürün kataloğu"
 msgid "Product categories"
 msgstr "Ürün kategorileri"
 
-msgid "Product category"
-msgstr "Ürün kategorisi"
-
 msgid "Product code"
 msgstr "Ürün kodu"
-
-msgid "Product navigation"
-msgstr "Ürünler arasında gezinme"
-
-msgid "Product pages"
-msgstr "Ürün sayfaları"
-
-msgid "Product selection"
-msgstr "Ürün seçimi"
 
 msgid "Product showcase"
 msgstr "Ürün vitrini"
@@ -4446,17 +4236,11 @@ msgstr "Profil işlemleri"
 msgid "Programme analyst"
 msgstr "Program analisti"
 
-msgid "Project"
-msgstr "Proje"
-
 msgid "Project archive"
 msgstr "Proje arşivi"
 
 msgid "Project categories"
 msgstr "Proje kategorileri"
-
-msgid "Project category"
-msgstr "Proje kategorisi"
 
 msgid "Project coordination"
 msgstr "Proje koordinasyonu"
@@ -4470,26 +4254,14 @@ msgstr "Proje başvuruları"
 msgid "Project location"
 msgstr "Proje konumu"
 
-msgid "Project navigation"
-msgstr "Projeler arasında gezinme"
-
 msgid "Project overview"
 msgstr "Proje tanıtımı"
-
-msgid "Project pages"
-msgstr "Proje sayfaları"
-
-msgid "Project selection"
-msgstr "Proje seçimi"
 
 msgid "Project stage"
 msgstr "Proje aşaması"
 
 msgid "Project year"
 msgstr "Proje yılı"
-
-msgid "Project, product or album"
-msgstr "Proje, ürün veya albüm"
 
 msgid "Projects"
 msgstr "Projeler"
@@ -4649,12 +4421,6 @@ msgstr "Değiştirilmemiş GNN kayıtlı şablonlarını yeniler ve eksik bölü
 
 msgid "Refundable at any time before dispatch. No subscriptions or hidden software fees."
 msgstr "Gönderim öncesinde dilediğiniz zaman iade edilebilir. Abonelik veya gizli yazılım ücreti yoktur."
-
-msgid "Related products"
-msgstr "İlgili ürünler"
-
-msgid "Related projects"
-msgstr "İlgili projeler"
 
 msgid "Release abandoned settings lock"
 msgstr "Eski ayar kilidini kaldır"
@@ -4965,14 +4731,8 @@ msgstr "Nasıl çalıştığımızı görün"
 msgid "Select"
 msgstr "Seç"
 
-msgid "Select an album or publish projects with gallery images to populate this collection."
-msgstr "Bu koleksiyonu doldurmak için albüm seçin veya galeri görselleri olan projeleri yayımlayın."
-
 msgid "Select image"
 msgstr "Görsel seç"
-
-msgid "Select images in display order. Removing a selection never deletes media from the library."
-msgstr "Görselleri gösterim sırasıyla seçin. Seçimden çıkarmak dosyaları ortam kütüphanesinden silmez."
 
 msgid "Select reviewed, unchanged demo drafts first."
 msgstr "Önce incelediğiniz, değiştirilmemiş örnek taslakları seçin."
@@ -5025,9 +4785,6 @@ msgstr "Hedeflerinize özel hizmetler"
 msgid "Set a baseline your teams can agree on"
 msgstr "Ekiplerinizin uzlaşabileceği bir başlangıç ölçütü belirleyin"
 
-msgid "Set background image"
-msgstr "Arka plan görseli seç"
-
 msgid "Set colors and fonts"
 msgstr "Renk ve yazı tiplerini ayarlayın"
 
@@ -5036,9 +4793,6 @@ msgstr "Miras almak için boyutu 0 yapın. Harf aralığı 0 ile başlar."
 
 msgid "Set the creative direction and agree how we will judge the work."
 msgstr "Yaratıcı yönü belirleyin ve işi hangi ölçütlerle değerlendireceğimizi netleştirin."
-
-msgid "Set the main image in Featured Image. The optional 2× image is used on high-density screens."
-msgstr "Ana görseli Öne Çıkan Görsel alanından ayarlayın. İsteğe bağlı 2× görsel, yüksek yoğunluklu ekranlarda kullanılır."
 
 msgid "Set up your site"
 msgstr "Sitenizi kurun"
@@ -5106,9 +4860,6 @@ msgstr "Nelerin değiştiğini ve ne zaman karar vermeniz gerektiğini paylaşı
 msgid "Share your goals and timeline through the contact page. We review your request and suggest the next step."
 msgstr "İletişim sayfası üzerinden hedeflerinizi ve takviminizi iletin. Talebinizi inceleyip sonraki adımı önerelim."
 
-msgid "Shared block"
-msgstr "Ortak blok"
-
 msgid "Shared block preview"
 msgstr "Ortak blok önizlemesi"
 
@@ -5156,9 +4907,6 @@ msgstr "Kart kategorilerini göster"
 
 msgid "Show card excerpts"
 msgstr "Kart özetlerini göster"
-
-msgid "Show category filters"
-msgstr "Kategori filtrelerini göster"
 
 msgid "Show contact information in the header"
 msgstr "Üstbilgide iletişim bilgilerini göster"
@@ -5313,12 +5061,6 @@ msgstr "Tekil yazı üstbilgi tercihi"
 msgid "Single post layout and details"
 msgstr "Tekil yazı düzeni ve ayrıntılar"
 
-msgid "Single product"
-msgstr "Tek ürün"
-
-msgid "Single project"
-msgstr "Tek proje"
-
 msgid "Site"
 msgstr "Site"
 
@@ -5358,12 +5100,6 @@ msgstr "İlk akla gelenin ötesini çizmek"
 msgid "Skip to content"
 msgstr "İçeriğe geç"
 
-msgid "Slide"
-msgstr "Slayt"
-
-msgid "Slide Details"
-msgstr "Slayt Ayrıntıları"
-
 msgid "Slider"
 msgstr "Slider"
 
@@ -5378,9 +5114,6 @@ msgstr "Slider Revolution etkin değil."
 
 msgid "Slider group"
 msgstr "Slayt grubu"
-
-msgid "Slider groups"
-msgstr "Slayt grupları"
 
 msgid "Slider source"
 msgstr "Slider kaynağı"
@@ -5414,9 +5147,6 @@ msgstr "Düz: dolu arka plan. Cam: bulanık ve yarı saydam. Şeffaf: arka plan 
 
 msgid "Some Elementor templates could not be saved. Please retry."
 msgstr "Bazı Elementor şablonları kaydedilemedi. Lütfen tekrar deneyin."
-
-msgid "Sorry, you are not allowed to do that."
-msgstr "Bu işlem için yetkiniz yok."
 
 msgid "Space between cards (px)"
 msgstr "Kartlar arası boşluk (px)"
@@ -5519,9 +5249,6 @@ msgstr "Seramik eczane serisi"
 
 msgid "Stoneware product bottle displayed on a natural stone plinth"
 msgstr "Doğal taş kaide üzerinde sergilenen seramik ürün şişesi"
-
-msgid "Store collection"
-msgstr "Mağaza koleksiyonu"
 
 msgid "Store highlights"
 msgstr "Mağazanın öne çıkanları"
@@ -5964,14 +5691,8 @@ msgstr "Üç sütunlu ızgara"
 msgid "Time limit"
 msgstr "Süre sınırı"
 
-msgid "Title"
-msgstr "Başlık"
-
 msgid "Title bar"
 msgstr "Başlık çubuğu"
-
-msgid "Title color"
-msgstr "Başlık rengi"
 
 msgid "Title over featured image"
 msgstr "Öne çıkarılan görsel üzerinde başlık"
@@ -6114,6 +5835,9 @@ msgstr "Desteklenmeyen veritabanı öneki."
 msgid "Update Elementor before loading this package."
 msgstr "Bu paketi yüklemeden önce Elementor’u güncelleyin."
 
+msgid "Update GNN Content for portfolios, galleries and shared blocks."
+msgstr "Portfolyo, galeri ve ortak bloklar için GNN Content eklentisini güncelleyin."
+
 msgid "Update available: version %s."
 msgstr "Güncelleme mevcut: sürüm %s."
 
@@ -6153,14 +5877,8 @@ msgstr "Kent Evi"
 msgid "Urban housing"
 msgstr "Kent konutları"
 
-msgid "Usage indexing is in progress. Reload to continue."
-msgstr "Kullanım listesi hazırlanıyor. Devam etmek için sayfayı yenileyin."
-
 msgid "Use Google Fonts instead"
 msgstr "Bunun yerine Google Fonts kullan"
-
-msgid "Use Order in Page Attributes to set the sequence."
-msgstr "Sıralamayı Sayfa Öznitelikleri içindeki Sıra alanından belirleyin."
 
 msgid "Use a two-to-four-week review to establish a baseline and decide where to act."
 msgstr "Başlangıç ölçütünü belirlemek ve nereden başlayacağınıza karar vermek için iki ila dört haftalık bir inceleme yapın."
@@ -6182,9 +5900,6 @@ msgstr "Bu sayfayı duyurular, kaynaklar ve seçili yazılar için kullanın. Ke
 
 msgid "Used by the mobile dock's Contact link (and anywhere else the theme links to \"get in touch\"). Auto-detect looks for a page slugged \"contact\" or \"iletisim\"."
 msgstr "Mobil dock’taki İletişim bağlantısı için kullanılır (temanın “bize ulaşın” bağlantısı verdiği her yerde). Otomatik algılama “contact” veya “iletisim” slug’lı bir sayfa arar."
-
-msgid "Used in"
-msgstr "Şurada kullanıldı"
 
 msgid "User settings could not be reset."
 msgstr "Kullanıcı ayarları sıfırlanamadı."

@@ -102,7 +102,7 @@ add_action( 'template_redirect', 'gnn_layout_preview_access', 0 );
  */
 function gnn_layout_preview_template( $template ) {
 	if ( is_singular( 'gnn_layout' ) && current_user_can( 'edit_post', get_queried_object_id() ) ) {
-		return GNN_CONTENT_PATH . 'templates/layout-preview.php';
+		return 'gnn' === get_template() ? get_template_directory() . '/page-templates/layout-preview.php' : GNN_CONTENT_PATH . 'templates/layout-preview.php';
 	}
 	return $template;
 }

@@ -104,7 +104,7 @@ function gnn_resolve_import_references( $result, $document ) {
 			$mapped = isset( $document->reference_map->$key ) && is_scalar( $document->reference_map->$key ) && ctype_digit( (string) $document->reference_map->$key ) ? absint( $document->reference_map->$key ) : 0;
 			$ref    = $document->references->$key ?? null;
 			if ( ! $mapped && is_object( $ref ) && isset( $ref->path, $ref->type ) && is_string( $ref->path ) && is_string( $ref->type ) ) {
-				if ( in_array( $ref->type, array( 'page', 'gnn_layout' ), true ) ) {
+				if ( in_array( $ref->type, array( 'page', 'gnn_layout' ), true ) && post_type_exists( $ref->type ) ) {
 					$post   = get_page_by_path( $ref->path, OBJECT, $ref->type );
 					$mapped = $post ? $post->ID : 0; } elseif ( 'attachment' === $ref->type && ! empty( $ref->sha256 ) && is_string( $ref->sha256 ) ) {
 					$posts = get_posts(
@@ -130,11 +130,11 @@ function gnn_resolve_import_references( $result, $document ) {
 				/* translators: %s: field name; %d: action position. */
 				return new WP_Error( 'gnn_reference', sprintf( __( 'Map the reference for %s on this site before importing. No settings were changed.', 'gnn' ), $key ) ); }
 			if ( 'hero_group' === $key ) {
-				if ( ! term_exists( $mapped, 'gnn_slide_group' ) ) {
+				if ( ! taxonomy_exists( 'gnn_slide_group' ) || ! term_exists( $mapped, 'gnn_slide_group' ) ) {
 					return new WP_Error( 'gnn_reference', __( 'The selected slider group does not exist.', 'gnn' ) ); }
 			} else {
 				$type = 'contact_page_id' === $key ? 'page' : ( false !== strpos( $key, '_template' ) ? 'gnn_layout' : 'attachment' );
-				if ( get_post_type( $mapped ) !== $type ) {
+				if ( ! post_type_exists( $type ) || get_post_type( $mapped ) !== $type ) {
 					return new WP_Error( 'gnn_reference', __( 'The selected reference has the wrong content type.', 'gnn' ) ); }
 				if ( 'local_font' === $key && 'font/woff2' !== get_post_mime_type( $mapped ) ) {
 					return new WP_Error( 'gnn_reference', __( 'The selected reference is not a WOFF2 font.', 'gnn' ) ); }

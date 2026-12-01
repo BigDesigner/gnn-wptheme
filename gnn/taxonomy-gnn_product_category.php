@@ -6,6 +6,11 @@
  */
 
 // phpcs:disable WordPress.Files.FileName -- WordPress template hierarchy requires the registered taxonomy key.
+if ( ! taxonomy_exists( 'gnn_product_category' ) || ! function_exists( 'gnn_render_module' ) ) {
+	get_template_part( 'archive' );
+	return;
+}
+
 get_header();
 ?>
 <main id="primary" class="gnn-project-canvas">

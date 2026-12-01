@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GNN 2.16.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 04:51+0000\n"
-"PO-Revision-Date: 2026-12-01 04:51+0000\n"
+"POT-Creation-Date: 2026-12-01 05:17+0000\n"
+"PO-Revision-Date: 2026-12-01 05:17+0000\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -24,7 +24,7 @@ msgstr ""
 msgid "$490"
 msgstr ""
 
-#: template-parts/hero-slider.php:25
+#: template-parts/hero-slider.php:29
 msgid "%1$d of %2$d"
 msgstr ""
 
@@ -142,11 +142,11 @@ msgstr ""
 msgid "1 °C precision"
 msgstr ""
 
-#: inc/demos/gnnpro.php:371
+#: inc/demos/gnnpro.php:370
 msgid "120+"
 msgstr ""
 
-#: inc/demos/gnnpro.php:372
+#: inc/demos/gnnpro.php:371
 msgid "14"
 msgstr ""
 
@@ -158,23 +158,23 @@ msgstr ""
 msgid "18 mo"
 msgstr ""
 
-#: inc/demos/gnnpro.php:141
+#: inc/demos/gnnpro.php:140
 msgid "18% more output on a packaging line after shift leads tackled changeover delays and standardised line checks."
 msgstr ""
 
-#: inc/demos/gnnpro.php:520
+#: inc/demos/gnnpro.php:519
 msgid "2016"
 msgstr ""
 
-#: inc/demos/gnnpro.php:521
+#: inc/demos/gnnpro.php:520
 msgid "2019"
 msgstr ""
 
-#: inc/demos/gnnpro.php:522
+#: inc/demos/gnnpro.php:521
 msgid "2022"
 msgstr ""
 
-#: inc/demos/gnnpro.php:523
+#: inc/demos/gnnpro.php:522
 msgid "2025"
 msgstr ""
 
@@ -190,15 +190,15 @@ msgstr ""
 msgid "3-column card grid"
 msgstr ""
 
-#: inc/demos/gnnpro.php:373
+#: inc/demos/gnnpro.php:372
 msgid "32"
 msgstr ""
 
-#: inc/demos/gnnpro.php:407
+#: inc/demos/gnnpro.php:406
 msgid "32%"
 msgstr ""
 
-#: inc/demos/gnnpro.php:129
+#: inc/demos/gnnpro.php:128
 msgid "32% less time from referral to triage after a hospital network introduced a single intake queue across four sites."
 msgstr ""
 
@@ -206,20 +206,20 @@ msgstr ""
 msgid "4-column card grid"
 msgstr ""
 
-#: inc/admin-panel.php:1138
+#: inc/admin-panel.php:1144
 msgid "404 description"
 msgstr ""
 
-#: inc/admin-panel.php:1141
+#: inc/admin-panel.php:1147
 msgid "404 image"
 msgstr ""
 
-#: inc/admin-panel.php:1136
+#: inc/admin-panel.php:1142
 #: inc/site-platform.php:152
 msgid "404 page"
 msgstr ""
 
-#: inc/admin-panel.php:1137
+#: inc/admin-panel.php:1143
 msgid "404 title"
 msgstr ""
 
@@ -227,11 +227,11 @@ msgstr ""
 msgid "42"
 msgstr ""
 
-#: inc/demos/gnnpro.php:135
+#: inc/demos/gnnpro.php:134
 msgid "48 workloads moved without unplanned downtime by sequencing a platform migration around customer usage and testing rollback criteria."
 msgstr ""
 
-#: inc/demos/gnnpro.php:123
+#: inc/demos/gnnpro.php:122
 msgid "5 days saved on each month-end close after a regional lender consolidated reconciliations across six business units."
 msgstr ""
 
@@ -245,7 +245,7 @@ msgstr ""
 msgid "5-year modular repair guarantee"
 msgstr ""
 
-#: inc/demos/gnnpro.php:374
+#: inc/demos/gnnpro.php:373
 msgid "78%"
 msgstr ""
 
@@ -277,7 +277,7 @@ msgstr ""
 msgid "A clear way of working"
 msgstr ""
 
-#: inc/demos/gnnagency.php:91
+#: inc/demos/gnnagency.php:90
 msgid "A cloud of lime ink dispersing in water"
 msgstr ""
 
@@ -289,7 +289,7 @@ msgstr ""
 msgid "A collaborative studio interested in how places can support everyday life."
 msgstr ""
 
-#: inc/demo/demo-site.php:501
+#: inc/demo/demo-site.php:504
 #: inc/templates/architecture.php:294
 msgid "A collection of places."
 msgstr ""
@@ -303,7 +303,7 @@ msgid "A complete design perspective."
 msgstr ""
 
 #: inc/architecture.php:301
-#: inc/demo/demo-site.php:362
+#: inc/demo/demo-site.php:365
 msgid "A considered approach"
 msgstr ""
 
@@ -315,7 +315,7 @@ msgstr ""
 msgid "A corporate website for consulting firms, professional services and growing companies."
 msgstr ""
 
-#: inc/demo/demo-site.php:345
+#: inc/demo/demo-site.php:348
 msgid "A courtyard as a shared room"
 msgstr ""
 
@@ -323,21 +323,21 @@ msgstr ""
 msgid "A database table could not be reset."
 msgstr ""
 
-#: inc/demos/gnnpro.php:517
+#: inc/demos/gnnpro.php:516
 msgid "A decade of working alongside clients."
 msgstr ""
 
-#: inc/demos/gnnpro.php:522
+#: inc/demos/gnnpro.php:521
 msgid "A dedicated analytics team makes measurement part of every delivery plan."
 msgstr ""
 
-#: inc/demos/gnnpro.php:295
+#: inc/demos/gnnpro.php:294
 msgid "A delivery plan and a governance rhythm"
 msgstr ""
 
 #: inc/demo/demo-profiles.php:102
-#: inc/demo/demo-reset.php:121
-#: inc/demo/demo-reset.php:126
+#: inc/demo/demo-reset.php:124
+#: inc/demo/demo-reset.php:129
 msgid "A demo image is missing. Reinstall the theme."
 msgstr ""
 
@@ -345,7 +345,7 @@ msgstr ""
 msgid "A design profile must not include site identity, tracking, code or media references."
 msgstr ""
 
-#: inc/demos/gnnagency.php:90
+#: inc/demos/gnnagency.php:89
 msgid "A designer sketching ideas on a tablet"
 msgstr ""
 
@@ -353,7 +353,7 @@ msgstr ""
 msgid "A draft could not be removed. Review the remaining list before retrying."
 msgstr ""
 
-#: inc/demos/gnnpro.php:122
+#: inc/demos/gnnpro.php:121
 msgid "A faster close for a regional lender"
 msgstr ""
 
@@ -369,7 +369,7 @@ msgstr ""
 msgid "A focused two-week review with a workshop and clear written roadmap."
 msgstr ""
 
-#: inc/demo/demo-site.php:225
+#: inc/demo/demo-site.php:228
 msgid "A garden residence shaped around outdoor living. Open family rooms, sheltered terraces and a restrained material palette connect the interior to a sequence of planted spaces."
 msgstr ""
 
@@ -377,7 +377,7 @@ msgstr ""
 msgid "A link action needs a valid URL."
 msgstr ""
 
-#: inc/demos/gnnpro.php:302
+#: inc/demos/gnnpro.php:301
 msgid "A manager toolkit and an adoption plan"
 msgstr ""
 
@@ -385,7 +385,7 @@ msgstr ""
 msgid "A mobile action is invalid."
 msgstr ""
 
-#: inc/demos/gnnagency.php:102
+#: inc/demos/gnnagency.php:101
 msgid "A modular identity and print system for a programme of exhibitions about the materials beneath our feet."
 msgstr ""
 
@@ -397,23 +397,23 @@ msgstr ""
 msgid "A new conversation"
 msgstr ""
 
-#: inc/demo/demo-site.php:466
+#: inc/demo/demo-site.php:469
 msgid "A new place starts with a conversation."
 msgstr ""
 
-#: inc/demos/gnnpro.php:339
+#: inc/demos/gnnpro.php:338
 msgid "A partner stays with every engagement."
 msgstr ""
 
-#: inc/demos/gnnpro.php:288
+#: inc/demos/gnnpro.php:287
 msgid "A performance baseline and a tested improvement plan"
 msgstr ""
 
-#: inc/demo/demo-site.php:223
+#: inc/demo/demo-site.php:226
 msgid "A planted courtyard brings daylight and shared outdoor space into a compact urban residence. Timber screens, deep balconies and natural stone create a quiet transition between street and home."
 msgstr ""
 
-#: inc/demo/demo-site.php:345
+#: inc/demo/demo-site.php:348
 msgid "A planted courtyard can become the social centre of a building. Clear thresholds, comfortable seating and views from the surrounding rooms help this outdoor space become part of daily life."
 msgstr ""
 
@@ -430,19 +430,19 @@ msgstr ""
 msgid "A reset is in progress. Continue to finish it."
 msgstr ""
 
-#: inc/demos/gnnagency.php:507
+#: inc/demos/gnnagency.php:506
 msgid "A rough prototype leaves room for the people using it to change its direction."
 msgstr ""
 
-#: inc/demos/gnnpro.php:523
+#: inc/demos/gnnpro.php:522
 msgid "A second office"
 msgstr ""
 
-#: inc/demos/gnnagency.php:106
+#: inc/demos/gnnagency.php:105
 msgid "A series of liquid chrome loops gives an experimental sound programme a distinct visual rhythm."
 msgstr ""
 
-#: inc/demo/demo-site.php:521
+#: inc/demo/demo-site.php:524
 #: inc/templates/architecture.php:236
 msgid "A shared design process."
 msgstr ""
@@ -451,7 +451,7 @@ msgstr ""
 msgid "A shared header is selected. Layout, row and element settings above do not apply to it. Use [gnn_header_menu] to place the menu inside a shared header."
 msgstr ""
 
-#: inc/demos/gnnpro.php:128
+#: inc/demos/gnnpro.php:127
 msgid "A shorter route to specialist care"
 msgstr ""
 
@@ -472,15 +472,15 @@ msgstr ""
 msgid "A small, senior team focused on steady craft."
 msgstr ""
 
-#: inc/demos/gnnpro.php:134
+#: inc/demos/gnnpro.php:133
 msgid "A staged data centre migration"
 msgstr ""
 
-#: inc/demo/demo-site.php:211
+#: inc/demo/demo-site.php:214
 msgid "A starter page was edited or removed. Review it before installing the complete site."
 msgstr ""
 
-#: inc/demos/gnnagency.php:103
+#: inc/demos/gnnagency.php:102
 msgid "A street campaign that uses floodlit typography to guide audiences to late-night screenings."
 msgstr ""
 
@@ -493,7 +493,7 @@ msgstr ""
 msgid "A versatile business website that suits almost any company or studio."
 msgstr ""
 
-#: inc/demo/demo-site.php:224
+#: inc/demo/demo-site.php:227
 msgid "A vertical neighbourhood organised around generous terraces and shared spaces. The glazed facade frames distant views while shaded balconies create comfortable outdoor rooms on every level."
 msgstr ""
 
@@ -523,22 +523,22 @@ msgstr ""
 msgid "About the event"
 msgstr ""
 
-#: inc/admin-panel.php:1168
+#: inc/admin-panel.php:1174
 #: inc/header/admin.php:726
 msgid "Accent"
 msgstr ""
 
-#: inc/admin-panel.php:1175
-#: inc/admin-screens.php:126
+#: inc/admin-panel.php:1181
+#: inc/admin-screens.php:125
 #: inc/customizer.php:59
 msgid "Accent color"
 msgstr ""
 
-#: inc/admin-panel.php:1182
+#: inc/admin-panel.php:1188
 msgid "Accent color — Dark"
 msgstr ""
 
-#: inc/admin-panel.php:1188
+#: inc/admin-panel.php:1194
 msgid "Accent color — Light"
 msgstr ""
 
@@ -554,24 +554,24 @@ msgstr ""
 msgid "Accessible markup"
 msgstr ""
 
-#: inc/platform.php:612
+#: inc/platform.php:620
 msgid "Action %d type"
 msgstr ""
 
-#: inc/platform.php:615
+#: inc/platform.php:623
 msgid "Action URL"
 msgstr ""
 
-#: inc/platform.php:617
+#: inc/platform.php:625
 msgid "Action editing requires JavaScript. Existing actions are preserved."
 msgstr ""
 
-#: inc/platform.php:615
+#: inc/platform.php:623
 msgid "Action label"
 msgstr ""
 
-#: inc/admin-screens.php:63
-#: inc/admin-screens.php:229
+#: inc/admin-screens.php:62
+#: inc/admin-screens.php:228
 msgid "Activate"
 msgstr ""
 
@@ -584,22 +584,18 @@ msgstr ""
 msgid "Activate Elementor to import pages."
 msgstr ""
 
-#: inc/content-modules.php:483
-msgid "Activate WooCommerce to display the live product collection."
+#: inc/content-bridge.php:42
+msgid "Activate GNN Content for portfolios, galleries and shared blocks."
 msgstr ""
 
-#: inc/admin-screens.php:62
-#: inc/admin-screens.php:227
+#: inc/content-bridge.php:32
+msgid "Activate GNN Content to install this demo."
+msgstr ""
+
+#: inc/admin-screens.php:61
+#: inc/admin-screens.php:226
 #: inc/admin-start.php:91
 msgid "Active"
-msgstr ""
-
-#: inc/slider.php:32
-msgid "Add New Slide"
-msgstr ""
-
-#: inc/slider.php:31
-msgid "Add Slide"
 msgstr ""
 
 #: inc/sections/pricing.php:468
@@ -622,7 +618,7 @@ msgstr ""
 msgid "Add a short, evocative introduction here. Replace this placeholder with your own copy describing the section, product or story."
 msgstr ""
 
-#: inc/admin-screens.php:218
+#: inc/admin-screens.php:217
 msgid "Add an online store and checkout."
 msgstr ""
 
@@ -636,22 +632,6 @@ msgstr ""
 
 #: inc/admin-start.php:39
 msgid "Add logo"
-msgstr ""
-
-#: inc/content-modules.php:112
-msgid "Add new album"
-msgstr ""
-
-#: inc/content-modules.php:67
-msgid "Add new product"
-msgstr ""
-
-#: inc/content-modules.php:22
-msgid "Add new project"
-msgstr ""
-
-#: inc/layout-system.php:20
-msgid "Add reusable block"
 msgstr ""
 
 #: inc/sections/hero.php:78
@@ -671,18 +651,18 @@ msgstr ""
 msgid "Add to cart"
 msgstr ""
 
-#: inc/authoring.php:337
+#: inc/authoring.php:261
 msgid "Add to saved templates"
 msgstr ""
 
-#: inc/demos/gnnagency.php:551
+#: inc/demos/gnnagency.php:550
 #: inc/sections/cta.php:177
 #: inc/templates/common.php:287
 msgid "Add your address here."
 msgstr ""
 
 #: inc/demos/gnndefault.php:1005
-#: inc/demos/gnnpro.php:746
+#: inc/demos/gnnpro.php:745
 #: inc/sections/cta.php:203
 msgid "Add your contact form here with the form plugin you use."
 msgstr ""
@@ -703,8 +683,8 @@ msgstr ""
 msgid "Add your newsletter form shortcode or block here with the form plugin you use."
 msgstr ""
 
-#: inc/authoring.php:141
-#: inc/authoring.php:173
+#: inc/authoring.php:65
+#: inc/authoring.php:97
 msgid "Add your own content."
 msgstr ""
 
@@ -739,11 +719,11 @@ msgstr ""
 msgid "Address"
 msgstr ""
 
-#: inc/admin-panel.php:1304
+#: inc/admin-panel.php:1310
 msgid "Adds the font stylesheet site-wide so .material-symbols-* classes render."
 msgstr ""
 
-#: inc/admin-screens.php:233
+#: inc/admin-screens.php:232
 msgid "Administrator access required."
 msgstr ""
 
@@ -753,7 +733,7 @@ msgstr ""
 msgid "Advanced"
 msgstr ""
 
-#: inc/demos/gnnpro.php:573
+#: inc/demos/gnnpro.php:572
 msgid "Advice built for decisions and delivery."
 msgstr ""
 
@@ -775,7 +755,7 @@ msgstr ""
 msgid "Advisory sprint"
 msgstr ""
 
-#: inc/admin-panel.php:1351
+#: inc/admin-panel.php:1357
 msgid "After <body> HTML"
 msgstr ""
 
@@ -787,25 +767,12 @@ msgstr ""
 msgid "After completion, you can choose scheduled check-ins or a monthly support arrangement."
 msgstr ""
 
-#: inc/demos/gnnpro.php:453
+#: inc/demos/gnnpro.php:452
 msgid "Agree the question, map the work and establish a baseline."
-msgstr ""
-
-#: inc/content-modules.php:111
-msgid "Album"
-msgstr ""
-
-#: inc/slider.php:34
-msgid "All Slides"
 msgstr ""
 
 #: inc/sections/content.php:226
 msgid "All articles"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:88
-#: inc/content-modules.php:463
-msgid "All categories"
 msgstr ""
 
 #: inc/demo/site-reset.php:70
@@ -824,17 +791,13 @@ msgstr ""
 msgid "All news"
 msgstr ""
 
-#: inc/admin-screens.php:199
+#: inc/admin-screens.php:198
 msgid "All pages, posts, projects, galleries, slides, menus, comments, orders and media files will be permanently deleted. Your active theme, plugins and user accounts will remain. The selected demo will be installed."
 msgstr ""
 
-#: inc/content-modules.php:599
-msgid "All products"
-msgstr ""
-
 #: inc/architecture.php:308
-#: inc/content-modules.php:539
-#: inc/demos/gnnagency.php:330
+#: inc/demos/gnnagency.php:329
+#: inc/demos/gnndefault.php:503
 msgid "All projects"
 msgstr ""
 
@@ -842,43 +805,39 @@ msgstr ""
 msgid "All services"
 msgstr ""
 
-#: inc/platform.php:562
+#: inc/platform.php:566
 msgid "All slides"
 msgstr ""
 
-#: inc/demo/demo-site.php:499
+#: inc/demo/demo-site.php:502
 msgid "All stories"
 msgstr ""
 
-#: inc/shared-library.php:147
-msgid "All uses"
-msgstr ""
-
-#: inc/admin-panel.php:1210
+#: inc/admin-panel.php:1216
 msgid "Alternate surface background"
 msgstr ""
 
-#: inc/demos/gnnpro.php:90
+#: inc/demos/gnnpro.php:89
 msgid "An audience facing a conference stage"
 msgstr ""
 
-#: inc/demos/gnnagency.php:104
+#: inc/demos/gnnagency.php:103
 msgid "An exhibition website that lets visitors trace twelve installations through sketches, film and installation notes."
 msgstr ""
 
-#: inc/demos/gnnagency.php:490
+#: inc/demos/gnnagency.php:489
 msgid "An idea earns its place when people can use it."
 msgstr ""
 
-#: inc/demos/gnnagency.php:470
+#: inc/demos/gnnagency.php:469
 msgid "An identity usually takes six to eight weeks. A combined identity and website typically takes twelve, depending on content and review time."
 msgstr ""
 
-#: inc/demos/gnnagency.php:486
+#: inc/demos/gnnagency.php:485
 msgid "An independent studio bringing strategy, design and production to the same table."
 msgstr ""
 
-#: inc/demos/gnnagency.php:101
+#: inc/demos/gnnagency.php:100
 msgid "An interface for city cyclists that keeps route changes and road closures legible at a glance."
 msgstr ""
 
@@ -894,7 +853,7 @@ msgstr ""
 msgid "An upload file could not be removed. Check file permissions."
 msgstr ""
 
-#: inc/admin-panel.php:1339
+#: inc/admin-panel.php:1345
 msgid "Analytics and consent"
 msgstr ""
 
@@ -902,7 +861,7 @@ msgstr ""
 msgid "Analytics delivery"
 msgstr ""
 
-#: inc/demos/gnnpro.php:638
+#: inc/demos/gnnpro.php:637
 msgid "Analytics lead"
 msgstr ""
 
@@ -919,13 +878,13 @@ msgstr ""
 msgid "Annual"
 msgstr ""
 
-#: inc/demos/gnnpro.php:686
+#: inc/demos/gnnpro.php:685
 msgid "Annual leave"
 msgstr ""
 
-#: inc/demo/demo-reset.php:134
-#: inc/demo/demo-reset.php:140
-#: inc/demo/demo-reset.php:178
+#: inc/demo/demo-reset.php:137
+#: inc/demo/demo-reset.php:143
+#: inc/demo/demo-reset.php:181
 msgid "Another operation is running."
 msgstr ""
 
@@ -954,11 +913,10 @@ msgid "Any two Series 01 devices"
 msgstr ""
 
 #: inc/admin-panel.php:917
-#: inc/class-gnn-elementor-module.php:232
 msgid "Appearance"
 msgstr ""
 
-#: inc/admin-panel.php:957
+#: inc/admin-panel.php:963
 msgid "Appearance and behavior"
 msgstr ""
 
@@ -970,11 +928,11 @@ msgstr ""
 msgid "Appears on archives and pages with a sidebar."
 msgstr ""
 
-#: inc/admin-panel.php:975
+#: inc/admin-panel.php:981
 msgid "Applies while the toggle is visible."
 msgstr ""
 
-#: inc/admin-screens.php:128
+#: inc/admin-screens.php:127
 msgid "Apply"
 msgstr ""
 
@@ -998,7 +956,7 @@ msgstr ""
 msgid "Approach"
 msgstr ""
 
-#: inc/demo/demo-site.php:521
+#: inc/demo/demo-site.php:524
 #: inc/templates/architecture.php:236
 msgid "Architects, interior designers and project coordinators work together from the first conversation. Each project grows through close dialogue with its users and a careful reading of its surroundings."
 msgstr ""
@@ -1023,11 +981,11 @@ msgstr ""
 msgid "Architecture / Design / Construction"
 msgstr ""
 
-#: inc/demo/demo-site.php:475
+#: inc/demo/demo-site.php:478
 msgid "Architecture / Interiors / Landscape"
 msgstr ""
 
-#: inc/demo/demo-reset.php:353
+#: inc/demo/demo-reset.php:359
 #: inc/templates/architecture.php:137
 msgid "Architecture / Selected projects"
 msgstr ""
@@ -1045,35 +1003,35 @@ msgstr ""
 msgid "Architecture and construction with a live two-column portfolio, gallery, studio and services."
 msgstr ""
 
-#: inc/demo/demo-site.php:522
+#: inc/demo/demo-site.php:525
 msgid "Architecture and planning lead the spatial strategy; interior design develops materials and daily use; project coordination brings specialists and construction teams together."
 msgstr ""
 
-#: inc/demo/demo-site.php:380
+#: inc/demo/demo-site.php:383
 msgid "Architecture footer"
 msgstr ""
 
-#: inc/architecture.php:560
+#: inc/architecture.php:562
 msgid "Architecture gallery"
 msgstr ""
 
-#: inc/demo/demo-site.php:300
+#: inc/demo/demo-site.php:303
 msgid "Architecture highlights"
 msgstr ""
 
-#: inc/demo/demo-site.php:404
+#: inc/demo/demo-site.php:407
 msgid "Architecture navigation"
 msgstr ""
 
-#: inc/architecture.php:561
+#: inc/architecture.php:563
 msgid "Architecture portfolio — two columns"
 msgstr ""
 
-#: inc/architecture.php:559
+#: inc/architecture.php:561
 msgid "Architecture services"
 msgstr ""
 
-#: inc/demo/demo-site.php:278
+#: inc/demo/demo-site.php:281
 #: inc/templates/architecture.php:113
 #: inc/templates/architecture.php:351
 msgid "Architecture studio: drawings, materials and places"
@@ -1087,7 +1045,7 @@ msgstr ""
 msgid "Architecture, interiors and landscape, shaped by light, material and the way people use space."
 msgstr ""
 
-#: inc/demo/demo-site.php:388
+#: inc/demo/demo-site.php:391
 msgid "Architecture, interiors and places for everyday life."
 msgstr ""
 
@@ -1111,23 +1069,19 @@ msgstr ""
 msgid "Archives"
 msgstr ""
 
-#: inc/demos/gnnagency.php:518
+#: inc/demos/gnnagency.php:517
 msgid "Around the table."
 msgstr ""
 
-#: inc/demos/gnnagency.php:258
+#: inc/demos/gnnagency.php:257
 msgid "Art direction"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:205
-msgid "Ascending"
 msgstr ""
 
 #: inc/demos/gnndefault.php:784
 msgid "Ask about this"
 msgstr ""
 
-#: inc/workspace.php:383
+#: inc/workspace.php:388
 msgid "Ask an administrator with plugin installation permission to install Elementor."
 msgstr ""
 
@@ -1139,11 +1093,11 @@ msgstr ""
 msgid "Assess current priorities, define clear objectives and agree on a practical roadmap."
 msgstr ""
 
-#: inc/demos/gnnpro.php:562
+#: inc/demos/gnnpro.php:561
 msgid "Assessments and defined projects use a fixed scope and fee. For ongoing advisory work, we agree a monthly allocation and review it with you before changing it."
 msgstr ""
 
-#: inc/header/render.php:251
+#: inc/header/render.php:250
 msgid "Assign a menu"
 msgstr ""
 
@@ -1165,7 +1119,7 @@ msgstr ""
 msgid "Assigned site settings"
 msgstr ""
 
-#: inc/demos/gnnagency.php:243
+#: inc/demos/gnnagency.php:242
 msgid "Audience research"
 msgstr ""
 
@@ -1178,15 +1132,15 @@ msgstr ""
 msgid "Authors"
 msgstr ""
 
-#: inc/admin-panel.php:1072
+#: inc/admin-panel.php:1078
 msgid "Auto-detect (default)"
 msgstr ""
 
-#: inc/admin-panel.php:986
+#: inc/admin-panel.php:992
 msgid "Autoplay"
 msgstr ""
 
-#: inc/admin-panel.php:987
+#: inc/admin-panel.php:993
 msgid "Autoplay interval (seconds)"
 msgstr ""
 
@@ -1194,7 +1148,7 @@ msgstr ""
 msgid "Available"
 msgstr ""
 
-#: inc/demos/gnnpro.php:737
+#: inc/demos/gnnpro.php:736
 msgid "Available Monday to Friday, 09:00 to 17:30 UK time."
 msgstr ""
 
@@ -1203,7 +1157,7 @@ msgid "BRAND."
 msgstr ""
 
 #: 404.php:18
-#: inc/admin-panel.php:1140
+#: inc/admin-panel.php:1146
 #: template-parts/content-none.php:33
 msgid "Back to Home"
 msgstr ""
@@ -1212,7 +1166,7 @@ msgstr ""
 msgid "Back to pre-order"
 msgstr ""
 
-#: inc/admin-panel.php:1256
+#: inc/admin-panel.php:1262
 #: inc/elementor-kit-sync.php:117
 #: inc/site-platform.php:94
 msgid "Background"
@@ -1224,14 +1178,6 @@ msgstr ""
 
 #: inc/sections/hero.php:27
 msgid "Background image"
-msgstr ""
-
-#: inc/slider.php:37
-msgid "Background image (1×)"
-msgstr ""
-
-#: inc/slider.php:152
-msgid "Background image (2× retina)"
 msgstr ""
 
 #: inc/frontend.php:183
@@ -1250,7 +1196,7 @@ msgstr ""
 msgid "Band"
 msgstr ""
 
-#: inc/demos/gnnagency.php:467
+#: inc/demos/gnnagency.php:466
 msgid "Before we start"
 msgstr ""
 
@@ -1258,7 +1204,7 @@ msgstr ""
 msgid "Below this screen width, in px, the mobile menu is used."
 msgstr ""
 
-#: inc/demos/gnnagency.php:486
+#: inc/demos/gnnagency.php:485
 msgid "Better in the room."
 msgstr ""
 
@@ -1270,13 +1216,7 @@ msgstr ""
 msgid "Blank Canvas (no header/footer)"
 msgstr ""
 
-#: inc/authoring.php:30
-#: inc/authoring.php:41
-#: inc/authoring.php:70
-msgid "Block role"
-msgstr ""
-
-#: inc/admin-panel.php:982
+#: inc/admin-panel.php:988
 msgid "Blocks fade in as they scroll into view."
 msgstr ""
 
@@ -1302,7 +1242,7 @@ msgstr ""
 msgid "Blog image height (px)"
 msgstr ""
 
-#: inc/admin-panel.php:1152
+#: inc/admin-panel.php:1158
 #: inc/platform.php:482
 msgid "Blog listing"
 msgstr ""
@@ -1325,12 +1265,12 @@ msgid "Bold heading, paragraph & button"
 msgstr ""
 
 #: inc/demos/gnnpro.php:44
-#: inc/demos/gnnpro.php:239
-#: inc/demos/gnnpro.php:392
+#: inc/demos/gnnpro.php:238
+#: inc/demos/gnnpro.php:391
 msgid "Book a consultation"
 msgstr ""
 
-#: inc/admin-panel.php:1258
+#: inc/admin-panel.php:1264
 #: inc/elementor-kit-sync.php:118
 #: inc/site-platform.php:96
 msgid "Border"
@@ -1348,11 +1288,11 @@ msgstr ""
 msgid "Borders"
 msgstr ""
 
-#: inc/admin-panel.php:1218
+#: inc/admin-panel.php:1224
 msgid "Borders / dividers"
 msgstr ""
 
-#: inc/admin-panel.php:1111
+#: inc/admin-panel.php:1117
 #: inc/blog.php:60
 #: inc/blog.php:93
 msgid "Bottom"
@@ -1366,7 +1306,7 @@ msgstr ""
 msgid "Boxed (max 1200px)"
 msgstr ""
 
-#: inc/admin-panel.php:1089
+#: inc/admin-panel.php:1095
 msgid "Boxed template max width (px)"
 msgstr ""
 
@@ -1388,27 +1328,27 @@ msgstr ""
 msgid "Brand dot"
 msgstr ""
 
-#: inc/demos/gnnagency.php:248
+#: inc/demos/gnnagency.php:247
 msgid "Brand guidelines"
 msgstr ""
 
-#: inc/demos/gnnagency.php:246
+#: inc/demos/gnnagency.php:245
 msgid "Brand identity"
 msgstr ""
 
-#: inc/demos/gnnagency.php:243
+#: inc/demos/gnnagency.php:242
 msgid "Brand positioning"
 msgstr ""
 
-#: inc/demos/gnnagency.php:522
+#: inc/demos/gnnagency.php:521
 msgid "Brand strategist"
 msgstr ""
 
-#: inc/demos/gnnagency.php:102
+#: inc/demos/gnnagency.php:101
 msgid "Branding"
 msgstr ""
 
-#: inc/integrations.php:169
+#: inc/integrations.php:120
 #: inc/template-tags.php:41
 #: inc/woocommerce.php:115
 msgid "Breadcrumb"
@@ -1422,11 +1362,11 @@ msgstr ""
 msgid "Bring documentation, specialist input and decisions together."
 msgstr ""
 
-#: inc/demos/gnnpro.php:560
+#: inc/demos/gnnpro.php:559
 msgid "Bring the background you already have and name the people closest to the work. We agree any further data requests, access and handling requirements before analysis begins."
 msgstr ""
 
-#: inc/demos/gnnpro.php:573
+#: inc/demos/gnnpro.php:572
 msgid "Bring us a strategic choice, a process that keeps slowing down, or a programme that needs direction."
 msgstr ""
 
@@ -1446,11 +1386,11 @@ msgstr ""
 msgid "Browse specifications and details across our product line."
 msgstr ""
 
-#: inc/demos/gnnpro.php:278
+#: inc/demos/gnnpro.php:277
 msgid "Build a shared set of measures leaders and delivery teams can use."
 msgstr ""
 
-#: inc/admin-screens.php:217
+#: inc/admin-screens.php:216
 msgid "Build and edit pages visually."
 msgstr ""
 
@@ -1458,7 +1398,7 @@ msgstr ""
 msgid "Build and refine the work iteratively with transparent progress check-ins."
 msgstr ""
 
-#: inc/demos/gnnagency.php:509
+#: inc/demos/gnnagency.php:508
 msgid "Build assets your team can edit under a real deadline."
 msgstr ""
 
@@ -1478,7 +1418,7 @@ msgstr ""
 msgid "Built to stay out of the way."
 msgstr ""
 
-#: inc/demos/gnnpro.php:92
+#: inc/demos/gnnpro.php:91
 msgid "Business district seen from above at dusk"
 msgstr ""
 
@@ -1490,11 +1430,10 @@ msgstr ""
 msgid "Button"
 msgstr ""
 
-#: inc/admin-panel.php:1222
+#: inc/admin-panel.php:1228
 msgid "Button Styles"
 msgstr ""
 
-#: inc/slider.php:172
 #: inc/header/admin.php:652
 msgid "Button URL"
 msgstr ""
@@ -1503,7 +1442,6 @@ msgstr ""
 msgid "Button corner radius"
 msgstr ""
 
-#: inc/slider.php:168
 #: inc/header/admin.php:651
 msgid "Button label"
 msgstr ""
@@ -1520,11 +1458,11 @@ msgstr ""
 msgid "Button vertical padding"
 msgstr ""
 
-#: inc/platform.php:599
+#: inc/platform.php:607
 msgid "Call"
 msgstr ""
 
-#: inc/authoring.php:97
+#: inc/authoring.php:21
 #: inc/starters.php:261
 #: inc/sections/cta.php:327
 msgid "Call to action"
@@ -1547,7 +1485,7 @@ msgstr ""
 msgid "Calm, considered work for businesses that value craft."
 msgstr ""
 
-#: inc/demos/gnnagency.php:103
+#: inc/demos/gnnagency.php:102
 msgid "Campaign"
 msgstr ""
 
@@ -1563,28 +1501,28 @@ msgstr ""
 msgid "Can we update text and images ourselves afterwards?"
 msgstr ""
 
-#: inc/demos/gnnagency.php:471
+#: inc/demos/gnnagency.php:470
 msgid "Can you work with our existing brand?"
 msgstr ""
 
-#: inc/demos/gnnpro.php:561
+#: inc/demos/gnnpro.php:560
 msgid "Can you work with our internal programme team?"
 msgstr ""
 
-#: inc/admin-screens.php:201
+#: inc/admin-screens.php:200
 msgid "Cancel"
 msgstr ""
 
-#: inc/demo/demo-site.php:223
+#: inc/demo/demo-site.php:226
 msgid "Canopy Residences"
 msgstr ""
 
-#: inc/demos/gnnagency.php:369
-#: inc/demos/gnnagency.php:462
+#: inc/demos/gnnagency.php:368
+#: inc/demos/gnnagency.php:461
 msgid "Capabilities"
 msgstr ""
 
-#: inc/admin-panel.php:1209
+#: inc/admin-panel.php:1215
 msgid "Card / panel background"
 msgstr ""
 
@@ -1620,21 +1558,21 @@ msgstr ""
 msgid "Cards above form"
 msgstr ""
 
-#: inc/demos/gnnpro.php:71
+#: inc/demos/gnnpro.php:70
 msgid "Careers"
 msgstr ""
 
-#: inc/demo/demo-site.php:270
+#: inc/demo/demo-site.php:273
 msgid "Carefully placed openings bring natural light deep into the plan. Durable surfaces, tactile finishes and sheltered outdoor spaces support everyday use throughout the seasons."
 msgstr ""
 
 #: inc/integrations.php:81
-#: inc/platform.php:602
+#: inc/platform.php:610
 #: inc/header/admin.php:115
 msgid "Cart"
 msgstr ""
 
-#: inc/demos/gnnpro.php:70
+#: inc/demos/gnnpro.php:69
 msgid "Case studies"
 msgstr ""
 
@@ -1656,12 +1594,7 @@ msgid "Categories"
 msgstr ""
 
 #: archive.php:43
-#: inc/content-modules.php:463
 msgid "Category"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:102
-msgid "Category or slider group"
 msgstr ""
 
 #: inc/demos/gnndefault.php:123
@@ -1670,7 +1603,7 @@ msgstr ""
 
 #: inc/admin-panel.php:598
 #: inc/admin-panel.php:612
-#: inc/admin-panel.php:1043
+#: inc/admin-panel.php:1049
 msgid "Center"
 msgstr ""
 
@@ -1688,11 +1621,7 @@ msgstr ""
 msgid "Centered layout uses Header left (%1$s) and Header right (%2$s)."
 msgstr ""
 
-#: inc/class-gnn-elementor-module.php:64
-msgid "Central content source"
-msgstr ""
-
-#: inc/demos/gnnpro.php:298
+#: inc/demos/gnnpro.php:297
 msgid "Change and capability"
 msgstr ""
 
@@ -1700,19 +1629,19 @@ msgstr ""
 msgid "Change history"
 msgstr ""
 
-#: inc/workspace.php:268
+#: inc/workspace.php:273
 msgid "Changed fields (%d)"
 msgstr ""
 
-#: inc/admin-screens.php:669
+#: inc/admin-screens.php:674
 msgid "Changes saved."
 msgstr ""
 
-#: inc/authoring.php:444
+#: inc/authoring.php:368
 msgid "Check Elementor activation and the shared block preview route."
 msgstr ""
 
-#: inc/admin-panel.php:1529
+#: inc/admin-panel.php:1535
 msgid "Check GitHub for new releases"
 msgstr ""
 
@@ -1724,11 +1653,11 @@ msgstr ""
 msgid "Check for updates"
 msgstr ""
 
-#: inc/authoring.php:434
+#: inc/authoring.php:358
 msgid "Check media directory permissions."
 msgstr ""
 
-#: inc/authoring.php:427
+#: inc/authoring.php:351
 msgid "Check site URLs and server access rules."
 msgstr ""
 
@@ -1737,8 +1666,7 @@ msgid "Checklist left, image right"
 msgstr ""
 
 #: inc/admin-start.php:33
-#: inc/class-gnn-elementor-block.php:32
-#: inc/demos/gnnpro.php:454
+#: inc/demos/gnnpro.php:453
 msgid "Choose"
 msgstr ""
 
@@ -1754,12 +1682,8 @@ msgstr ""
 msgid "Choose a home page"
 msgstr ""
 
-#: inc/admin-screens.php:598
+#: inc/admin-screens.php:603
 msgid "Choose a published block."
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:159
-msgid "Choose a published project, product or album"
 msgstr ""
 
 #: inc/import-preview.php:55
@@ -1774,12 +1698,8 @@ msgstr ""
 msgid "Choose a single service or work with the studio from the first sketch to the keys."
 msgstr ""
 
-#: template-parts/hero-slider.php:79
+#: template-parts/hero-slider.php:83
 msgid "Choose a slide"
-msgstr ""
-
-#: inc/content-modules.php:290
-msgid "Choose and order gallery images"
 msgstr ""
 
 #: inc/platform.php:305
@@ -1798,7 +1718,7 @@ msgstr ""
 msgid "Choose font"
 msgstr ""
 
-#: inc/platform.php:582
+#: inc/platform.php:590
 msgid "Choose local WOFF2 font"
 msgstr ""
 
@@ -1806,7 +1726,7 @@ msgstr ""
 msgid "Choose plan"
 msgstr ""
 
-#: inc/demos/gnnpro.php:578
+#: inc/demos/gnnpro.php:577
 msgid "Choose the support your team needs."
 msgstr ""
 
@@ -1818,7 +1738,7 @@ msgstr ""
 msgid "Civic Gallery"
 msgstr ""
 
-#: inc/demos/gnnpro.php:271
+#: inc/demos/gnnpro.php:270
 msgid "Clarify who owns key decisions and how work moves between teams."
 msgstr ""
 
@@ -1882,10 +1802,6 @@ msgstr ""
 msgid "Clear scope, practical execution and measurable outcomes across every stage."
 msgstr ""
 
-#: inc/content-modules.php:290
-msgid "Clear selection"
-msgstr ""
-
 #: inc/sections/hero.php:109
 msgid "Clear structure for your next page."
 msgstr ""
@@ -1902,14 +1818,13 @@ msgstr ""
 msgid "Client director"
 msgstr ""
 
-#: inc/authoring.php:145
-#: inc/authoring.php:145
-#: inc/authoring.php:145
+#: inc/authoring.php:69
+#: inc/authoring.php:69
+#: inc/authoring.php:69
 msgid "Client logo"
 msgstr ""
 
-#: single-gnn_project.php:23
-#: inc/content-modules.php:299
+#: single-gnn_project.php:28
 msgid "Client or project context"
 msgstr ""
 
@@ -1918,12 +1833,12 @@ msgid "Clients who return for a second stage"
 msgstr ""
 
 #: inc/admin-panel.php:246
-#: inc/admin-screens.php:64
-#: inc/content-modules.php:649
+#: inc/admin-screens.php:63
+#: inc/header/render.php:279
 msgid "Close"
 msgstr ""
 
-#: inc/header/render.php:270
+#: inc/header/render.php:269
 msgid "Close menu"
 msgstr ""
 
@@ -1935,7 +1850,7 @@ msgstr ""
 msgid "Closed"
 msgstr ""
 
-#: inc/demos/gnnpro.php:93
+#: inc/demos/gnnpro.php:92
 msgid "Colleagues in discussion around a shared table"
 msgstr ""
 
@@ -1964,10 +1879,6 @@ msgstr ""
 msgid "Column gap"
 msgstr ""
 
-#: inc/class-gnn-elementor-module.php:239
-msgid "Columns"
-msgstr ""
-
 #: inc/admin-start.php:78
 msgid "Columns, contact and legal text"
 msgstr ""
@@ -1988,7 +1899,7 @@ msgstr ""
 msgid "Common questions about scope, timelines and how we work."
 msgstr ""
 
-#: inc/demos/gnnagency.php:467
+#: inc/demos/gnnagency.php:466
 msgid "Common questions."
 msgstr ""
 
@@ -2037,16 +1948,16 @@ msgstr ""
 msgid "Completed brand and web projects"
 msgstr ""
 
-#: inc/admin-screens.php:70
+#: inc/admin-screens.php:69
 msgid "Completed."
 msgstr ""
 
-#: inc/demos/gnnagency.php:253
+#: inc/demos/gnnagency.php:252
 msgid "Component libraries"
 msgstr ""
 
-#: inc/demo/demo-site.php:267
-#: inc/demo/demo-site.php:314
+#: inc/demo/demo-site.php:270
+#: inc/demo/demo-site.php:317
 msgid "Concept location"
 msgstr ""
 
@@ -2055,7 +1966,7 @@ msgstr ""
 msgid "Concept study"
 msgstr ""
 
-#: inc/workspace.php:236
+#: inc/workspace.php:241
 msgid "Configuration revision"
 msgstr ""
 
@@ -2079,15 +1990,15 @@ msgstr ""
 msgid "Confirm the complete site installation."
 msgstr ""
 
-#: inc/demos/gnnpro.php:456
+#: inc/demos/gnnpro.php:455
 msgid "Confirm the results and hand over ownership, tools and routines."
 msgstr ""
 
-#: inc/authoring.php:461
+#: inc/authoring.php:385
 msgid "Connection and editor checks"
 msgstr ""
 
-#: inc/authoring.php:427
+#: inc/authoring.php:351
 msgid "Connection failed. Check server access rules."
 msgstr ""
 
@@ -2104,12 +2015,12 @@ msgid "Consistent styling"
 msgstr ""
 
 #: inc/architecture.php:392
-#: inc/authoring.php:96
-#: inc/authoring.php:235
+#: inc/authoring.php:20
+#: inc/authoring.php:159
 msgid "Contact"
 msgstr ""
 
-#: inc/integrations.php:184
+#: inc/integrations.php:135
 msgid "Contact Form 7 not active"
 msgstr ""
 
@@ -2117,11 +2028,11 @@ msgstr ""
 msgid "Contact information"
 msgstr ""
 
-#: inc/demos/gnnpro.php:706
+#: inc/demos/gnnpro.php:705
 msgid "Contact our team"
 msgstr ""
 
-#: inc/admin-panel.php:1078
+#: inc/admin-panel.php:1084
 msgid "Contact page"
 msgstr ""
 
@@ -2136,18 +2047,13 @@ msgstr ""
 msgid "Contact with social links"
 msgstr ""
 
-#: inc/class-gnn-elementor-module.php:289
 #: inc/platform.php:192
 msgid "Contain"
 msgstr ""
 
-#: inc/slider.php:181
-msgid "Contain (fit, no crop)"
-msgstr ""
-
 #: inc/admin-panel.php:644
 #: inc/admin-panel.php:658
-#: inc/admin-panel.php:1101
+#: inc/admin-panel.php:1107
 msgid "Contain (show the whole image)"
 msgstr ""
 
@@ -2167,21 +2073,21 @@ msgstr ""
 msgid "Content & layout architecture"
 msgstr ""
 
-#: inc/admin-panel.php:1144
+#: inc/admin-panel.php:1150
 #: inc/platform.php:478
 msgid "Content and blog layout"
 msgstr ""
 
-#: inc/admin-panel.php:1084
+#: inc/admin-panel.php:1090
 msgid "Content bottom spacing (px)"
 msgstr ""
 
-#: inc/demo/demo-reset.php:304
-#: inc/demo/demo-reset.php:327
+#: inc/demo/demo-reset.php:310
+#: inc/demo/demo-reset.php:333
 msgid "Content could not be deleted. Check the server and retry."
 msgstr ""
 
-#: inc/admin-panel.php:932
+#: inc/admin-panel.php:933
 msgid "Content library"
 msgstr ""
 
@@ -2191,7 +2097,7 @@ msgstr ""
 msgid "Content replacement is unavailable for this database."
 msgstr ""
 
-#: inc/admin-panel.php:1083
+#: inc/admin-panel.php:1089
 msgid "Content top spacing (px)"
 msgstr ""
 
@@ -2199,7 +2105,7 @@ msgstr ""
 msgid "Context first. People always."
 msgstr ""
 
-#: inc/admin-screens.php:210
+#: inc/admin-screens.php:209
 msgid "Continue installation"
 msgstr ""
 
@@ -2211,7 +2117,7 @@ msgstr ""
 msgid "Continue the demo installation from Setup wizard."
 msgstr ""
 
-#: inc/admin-panel.php:1032
+#: inc/admin-panel.php:1038
 msgid "Controls logo height while preserving aspect ratio (default: 40px). Very wide banner-style logos may render slightly shorter if the footer column is narrow."
 msgstr ""
 
@@ -2227,11 +2133,11 @@ msgstr ""
 msgid "Copyright text"
 msgstr ""
 
-#: inc/demos/gnnagency.php:105
+#: inc/demos/gnnagency.php:104
 msgid "Coral cartons and large batch codes turn small-run pantry goods into a family that is easy to spot on the shelf."
 msgstr ""
 
-#: inc/demos/gnnagency.php:86
+#: inc/demos/gnnagency.php:85
 msgid "Coral red packaging boxes arranged in a stack"
 msgstr ""
 
@@ -2239,12 +2145,11 @@ msgstr ""
 msgid "Core setup and configuration"
 msgstr ""
 
-#: inc/class-gnn-elementor-module.php:297
 #: inc/site-platform.php:47
 msgid "Corner radius"
 msgstr ""
 
-#: inc/admin-panel.php:1517
+#: inc/admin-panel.php:1523
 msgid "Could not reach GitHub to check for updates."
 msgstr ""
 
@@ -2260,35 +2165,18 @@ msgstr ""
 msgid "Courtyard residence concept illustration"
 msgstr ""
 
-#: inc/class-gnn-elementor-module.php:288
 #: inc/platform.php:191
 msgid "Cover"
 msgstr ""
 
 #: inc/admin-panel.php:640
 #: inc/admin-panel.php:654
-#: inc/admin-panel.php:1100
+#: inc/admin-panel.php:1106
 msgid "Cover (fill and crop)"
-msgstr ""
-
-#: inc/slider.php:180
-msgid "Cover (fill, cropped)"
-msgstr ""
-
-#: inc/slider.php:183
-msgid "Cover — bottom"
-msgstr ""
-
-#: inc/slider.php:184
-msgid "Cover — centered"
 msgstr ""
 
 #: inc/patterns.php:61
 msgid "Cover — gradient text"
-msgstr ""
-
-#: inc/slider.php:182
-msgid "Cover — top"
 msgstr ""
 
 #: inc/elementor-templates.php:618
@@ -2314,7 +2202,7 @@ msgstr ""
 msgid "Create an off-site database/files backup, rehearse upgrade and recovery on staging."
 msgstr ""
 
-#: inc/workspace.php:254
+#: inc/workspace.php:259
 msgid "Create configuration snapshot"
 msgstr ""
 
@@ -2326,7 +2214,7 @@ msgstr ""
 msgid "Create the menu"
 msgstr ""
 
-#: inc/demos/gnnagency.php:521
+#: inc/demos/gnnagency.php:520
 msgid "Creative director"
 msgstr ""
 
@@ -2338,26 +2226,26 @@ msgstr ""
 msgid "Curated pieces chosen for everyday use."
 msgstr ""
 
-#: inc/demo/demo-site.php:520
+#: inc/demo/demo-site.php:523
 #: inc/templates/architecture.php:227
 msgid "Curiosity. Clarity. Care."
 msgstr ""
 
-#: inc/authoring.php:146
+#: inc/authoring.php:70
 #: inc/sections/pricing.php:130
 msgid "Custom"
 msgstr ""
 
-#: inc/admin-panel.php:1335
-#: inc/admin-panel.php:1336
+#: inc/admin-panel.php:1341
+#: inc/admin-panel.php:1342
 msgid "Custom CSS"
 msgstr ""
 
-#: inc/admin-panel.php:1346
+#: inc/admin-panel.php:1352
 msgid "Custom JavaScript — footer"
 msgstr ""
 
-#: inc/admin-panel.php:1345
+#: inc/admin-panel.php:1351
 msgid "Custom JavaScript — head"
 msgstr ""
 
@@ -2365,7 +2253,7 @@ msgstr ""
 msgid "Custom code"
 msgstr ""
 
-#: inc/platform.php:601
+#: inc/platform.php:609
 msgid "Custom link"
 msgstr ""
 
@@ -2388,7 +2276,7 @@ msgstr ""
 
 #: inc/admin-panel.php:796
 #: inc/admin-panel.php:798
-#: inc/admin-panel.php:964
+#: inc/admin-panel.php:970
 msgid "Dark"
 msgstr ""
 
@@ -2405,12 +2293,12 @@ msgstr ""
 msgid "Dark mode (2×)"
 msgstr ""
 
-#: inc/demos/gnnpro.php:277
-#: inc/demos/gnnpro.php:638
+#: inc/demos/gnnpro.php:276
+#: inc/demos/gnnpro.php:637
 msgid "Data and analytics"
 msgstr ""
 
-#: inc/demos/gnnpro.php:522
+#: inc/demos/gnnpro.php:521
 msgid "Data practice"
 msgstr ""
 
@@ -2422,11 +2310,7 @@ msgstr ""
 msgid "Database inventory is unavailable."
 msgstr ""
 
-#: inc/class-gnn-elementor-module.php:192
-msgid "Date"
-msgstr ""
-
-#: inc/demo/demo-site.php:344
+#: inc/demo/demo-site.php:347
 msgid "Daylight shapes how a room feels throughout the day. We begin with orientation, depth and the movement of the sun, then tune each opening to balance brightness, privacy and summer shade."
 msgstr ""
 
@@ -2434,11 +2318,11 @@ msgstr ""
 msgid "Debug"
 msgstr ""
 
-#: inc/demos/gnnpro.php:264
+#: inc/demos/gnnpro.php:263
 msgid "Decide where to invest, what to prioritise and how to measure progress."
 msgstr ""
 
-#: inc/demos/gnnpro.php:274
+#: inc/demos/gnnpro.php:273
 msgid "Decision rights and a tested operating model"
 msgstr ""
 
@@ -2452,20 +2336,16 @@ msgstr ""
 msgid "Default (%s)"
 msgstr ""
 
-#: inc/class-gnn-elementor-module.php:69
-msgid "Default columns"
-msgstr ""
-
-#: inc/admin-panel.php:961
+#: inc/admin-panel.php:967
 #: inc/customizer.php:101
 msgid "Default mode"
 msgstr ""
 
-#: inc/admin-panel.php:1065
+#: inc/admin-panel.php:1071
 msgid "Default sidebar position"
 msgstr ""
 
-#: inc/demos/gnnagency.php:289
+#: inc/demos/gnnagency.php:288
 msgid "Define"
 msgstr ""
 
@@ -2473,11 +2353,11 @@ msgstr ""
 msgid "Define the scope, milestones, timeline and responsibilities in plain language."
 msgstr ""
 
-#: inc/admin-screens.php:201
+#: inc/admin-screens.php:200
 msgid "Delete and apply"
 msgstr ""
 
-#: inc/workspace.php:261
+#: inc/workspace.php:266
 msgid "Delete local recovery history"
 msgstr ""
 
@@ -2485,13 +2365,13 @@ msgstr ""
 msgid "Delete the listed data and reset WordPress."
 msgstr ""
 
-#: inc/admin-screens.php:66
+#: inc/admin-screens.php:65
 msgid "Deleting site content…"
 msgstr ""
 
 #: inc/architecture.php:325
-#: inc/demos/gnnagency.php:291
-#: inc/demos/gnnpro.php:455
+#: inc/demos/gnnagency.php:290
+#: inc/demos/gnnpro.php:454
 msgid "Deliver"
 msgstr ""
 
@@ -2499,7 +2379,7 @@ msgstr ""
 msgid "Deliver and review"
 msgstr ""
 
-#: inc/authoring.php:143
+#: inc/authoring.php:67
 msgid "Delivery"
 msgstr ""
 
@@ -2507,24 +2387,20 @@ msgstr ""
 msgid "Delivery & support"
 msgstr ""
 
-#: inc/admin-screens.php:210
+#: inc/admin-screens.php:209
 msgid "Demo installation"
 msgstr ""
 
-#: inc/demo/demo-package-admin.php:124
+#: inc/demo/demo-package-admin.php:131
 msgid "Demo package"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:206
-msgid "Descending"
 msgstr ""
 
 #: inc/starter-layouts.php:44
 msgid "Describe the scope, who it helps and what a client can expect. Add your own process and relevant examples."
 msgstr ""
 
-#: inc/authoring.php:143
-#: inc/demos/gnnagency.php:290
+#: inc/authoring.php:67
+#: inc/demos/gnnagency.php:289
 msgid "Design"
 msgstr ""
 
@@ -2544,7 +2420,7 @@ msgstr ""
 msgid "Design Profile Showcase"
 msgstr ""
 
-#: inc/demos/gnnagency.php:395
+#: inc/demos/gnnagency.php:394
 msgid "Design annual"
 msgstr ""
 
@@ -2552,7 +2428,7 @@ msgstr ""
 msgid "Design changes preserve identity and content. Starter installation only adds missing draft pages; it does not publish them or replace your homepage or menus."
 msgstr ""
 
-#: inc/demos/gnnagency.php:523
+#: inc/demos/gnnagency.php:522
 msgid "Design director"
 msgstr ""
 
@@ -2560,12 +2436,12 @@ msgstr ""
 msgid "Design focus"
 msgstr ""
 
-#: inc/demos/gnnagency.php:509
+#: inc/demos/gnnagency.php:508
 msgid "Design for handover"
 msgstr ""
 
 #: inc/demos/gnnagency.php:28
-#: inc/demos/gnnagency.php:350
+#: inc/demos/gnnagency.php:349
 msgid "Design in motion."
 msgstr ""
 
@@ -2581,7 +2457,7 @@ msgstr ""
 msgid "Design replacement and cleanup"
 msgstr ""
 
-#: inc/admin-screens.php:18
+#: inc/admin-screens.php:17
 msgid "Design system"
 msgstr ""
 
@@ -2593,15 +2469,15 @@ msgstr ""
 msgid "Designed around the details customers notice"
 msgstr ""
 
-#: inc/demos/gnnagency.php:88
+#: inc/demos/gnnagency.php:87
 msgid "Designers at work in the studio after dark"
 msgstr ""
 
-#: inc/demos/gnnagency.php:382
+#: inc/demos/gnnagency.php:381
 msgid "Designers, strategists and a producer work side by side from the first workshop to the final proof."
 msgstr ""
 
-#: inc/demo/demo-site.php:344
+#: inc/demo/demo-site.php:347
 msgid "Designing around daylight"
 msgstr ""
 
@@ -2630,7 +2506,7 @@ msgstr ""
 msgid "Develop"
 msgstr ""
 
-#: inc/demos/gnnpro.php:453
+#: inc/demos/gnnpro.php:452
 msgid "Diagnose"
 msgstr ""
 
@@ -2638,7 +2514,7 @@ msgstr ""
 msgid "Diagnostics"
 msgstr ""
 
-#: inc/workspace.php:225
+#: inc/workspace.php:230
 msgid "Diagnostics and integration status"
 msgstr ""
 
@@ -2647,21 +2523,20 @@ msgstr ""
 msgid "Digital & Web"
 msgstr ""
 
-#: inc/demos/gnnagency.php:251
+#: inc/demos/gnnagency.php:250
 msgid "Digital design"
 msgstr ""
 
-#: inc/demos/gnnagency.php:524
+#: inc/demos/gnnagency.php:523
 msgid "Digital designer"
 msgstr ""
 
-#: inc/demos/gnnagency.php:101
-#: inc/demos/gnnagency.php:104
+#: inc/demos/gnnagency.php:100
+#: inc/demos/gnnagency.php:103
 msgid "Digital product"
 msgstr ""
 
-#: single-gnn_product.php:23
-#: inc/content-modules.php:308
+#: single-gnn_product.php:28
 msgid "Dimensions"
 msgstr ""
 
@@ -2669,7 +2544,7 @@ msgstr ""
 msgid "Direct collaboration with experienced specialists"
 msgstr ""
 
-#: inc/demos/gnnpro.php:507
+#: inc/demos/gnnpro.php:506
 #: inc/sections/hero.php:48
 msgid "Direct communication"
 msgstr ""
@@ -2684,7 +2559,7 @@ msgstr ""
 
 #: inc/admin-screens.php:566
 #: inc/platform.php:158
-#: inc/workspace.php:241
+#: inc/workspace.php:246
 msgid "Disabled"
 msgstr ""
 
@@ -2697,7 +2572,7 @@ msgid "Disciplines"
 msgstr ""
 
 #: inc/architecture.php:322
-#: inc/demos/gnnagency.php:288
+#: inc/demos/gnnagency.php:287
 #: inc/sections/services.php:413
 msgid "Discover"
 msgstr ""
@@ -2706,7 +2581,7 @@ msgstr ""
 msgid "Discovery call & audit"
 msgstr ""
 
-#: inc/demos/gnnpro.php:530
+#: inc/demos/gnnpro.php:529
 msgid "Discuss your priorities with a partner who would be involved in the work."
 msgstr ""
 
@@ -2722,7 +2597,7 @@ msgstr ""
 msgid "Do the devices require an app or subscription?"
 msgstr ""
 
-#: inc/demos/gnnpro.php:655
+#: inc/demos/gnnpro.php:654
 msgid "Do work you can see through."
 msgstr ""
 
@@ -2746,24 +2621,20 @@ msgstr ""
 msgid "Done"
 msgstr ""
 
-#: inc/admin-panel.php:1411
+#: inc/admin-panel.php:1417
 msgid "Download all GNN Theme settings as a JSON file for backup or transfer."
 msgstr ""
 
-#: inc/demo/demo-package-admin.php:144
+#: inc/demo/demo-package-admin.php:151
 msgid "Download demo package"
 msgstr ""
 
-#: inc/workspace.php:247
+#: inc/workspace.php:252
 msgid "Download masked support summary"
 msgstr ""
 
 #: inc/admin-screens.php:576
 msgid "Download support summary"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:117
-msgid "Dropdown"
 msgstr ""
 
 #: inc/demos/gnnonepage.php:385
@@ -2776,22 +2647,6 @@ msgstr ""
 
 #: inc/sections/shop.php:235
 msgid "Easy returns"
-msgstr ""
-
-#: inc/slider.php:33
-msgid "Edit Slide"
-msgstr ""
-
-#: inc/content-modules.php:113
-msgid "Edit album"
-msgstr ""
-
-#: inc/content-modules.php:68
-msgid "Edit product"
-msgstr ""
-
-#: inc/content-modules.php:23
-msgid "Edit project"
 msgstr ""
 
 #: inc/admin-screens.php:364
@@ -2811,7 +2666,7 @@ msgstr ""
 msgid "Editable in Elementor"
 msgstr ""
 
-#: inc/demos/gnnagency.php:473
+#: inc/demos/gnnagency.php:472
 msgid "Editable source files, exported assets and usage notes. We also run a walkthrough with the people who will maintain the work."
 msgstr ""
 
@@ -2823,7 +2678,7 @@ msgstr ""
 msgid "Editorial list"
 msgstr ""
 
-#: inc/admin-panel.php:997
+#: inc/admin-panel.php:1003
 msgid "Elementor"
 msgstr ""
 
@@ -2840,16 +2695,16 @@ msgstr ""
 msgid "Elementor could not save the starter. Retry adding missing draft pages."
 msgstr ""
 
-#: inc/workspace.php:377
+#: inc/workspace.php:382
 msgid "Elementor is active."
 msgstr ""
 
-#: inc/admin-panel.php:1470
-#: inc/admin-panel.php:1473
+#: inc/admin-panel.php:1476
+#: inc/admin-panel.php:1479
 msgid "Elementor templates"
 msgstr ""
 
-#: inc/admin-panel.php:1693
+#: inc/admin-panel.php:1699
 msgid "Elementor templates refreshed. Edited templates were preserved."
 msgstr ""
 
@@ -2865,25 +2720,25 @@ msgstr ""
 msgid "Elevated surface"
 msgstr ""
 
-#: inc/demos/gnnpro.php:310
+#: inc/demos/gnnpro.php:309
 msgid "Elias Varen"
 msgstr ""
 
-#: inc/demos/gnnpro.php:86
+#: inc/demos/gnnpro.php:85
 msgid "Elias Varen wearing a grey suit"
 msgstr ""
 
-#: inc/platform.php:600
+#: inc/platform.php:608
 #: inc/workspace.php:169
 #: inc/sections/cta.php:160
 msgid "Email"
 msgstr ""
 
-#: inc/demos/gnnpro.php:771
+#: inc/demos/gnnpro.php:770
 msgid "Email our team"
 msgstr ""
 
-#: inc/demos/gnnpro.php:770
+#: inc/demos/gnnpro.php:769
 msgid "Email our team to arrange a visit and get directions for your appointment."
 msgstr ""
 
@@ -2891,15 +2746,15 @@ msgstr ""
 msgid "Email support"
 msgstr ""
 
-#: inc/demos/gnnagency.php:575
+#: inc/demos/gnnagency.php:574
 msgid "Email your brief"
 msgstr ""
 
-#: inc/demos/gnnagency.php:105
+#: inc/demos/gnnagency.php:104
 msgid "Ember Parcel"
 msgstr ""
 
-#: inc/admin-screens.php:201
+#: inc/admin-screens.php:200
 msgid "Enable JavaScript to install a demo."
 msgstr ""
 
@@ -2907,12 +2762,12 @@ msgstr ""
 msgid "Enable maintenance mode for visitors"
 msgstr ""
 
-#: inc/demo/demo-package-admin.php:115
-#: inc/demo/demo-package-admin.php:139
+#: inc/demo/demo-package-admin.php:122
+#: inc/demo/demo-package-admin.php:146
 msgid "Enable the PHP ZIP extension to use demo packages."
 msgstr ""
 
-#: inc/admin-panel.php:1526
+#: inc/admin-panel.php:1532
 msgid "Enable theme updates"
 msgstr ""
 
@@ -2921,27 +2776,27 @@ msgid "Enable top bar"
 msgstr ""
 
 #: inc/admin-screens.php:566
-#: inc/workspace.php:241
+#: inc/workspace.php:246
 msgid "Enabled"
 msgstr ""
 
-#: inc/demos/gnnagency.php:463
+#: inc/demos/gnnagency.php:462
 msgid "Engagement"
 msgstr ""
 
-#: inc/demos/gnnpro.php:578
+#: inc/demos/gnnpro.php:577
 msgid "Engagement models"
 msgstr ""
 
-#: inc/demos/gnnpro.php:371
+#: inc/demos/gnnpro.php:370
 msgid "Engagements completed"
 msgstr ""
 
-#: inc/demos/gnnpro.php:648
+#: inc/demos/gnnpro.php:647
 msgid "Enquire about %s"
 msgstr ""
 
-#: inc/admin-screens.php:635
+#: inc/admin-screens.php:640
 msgid "Enter a valid color."
 msgstr ""
 
@@ -2958,7 +2813,7 @@ msgstr ""
 msgid "Entire site"
 msgstr ""
 
-#: inc/authoring.php:146
+#: inc/authoring.php:70
 msgid "Essential"
 msgstr ""
 
@@ -2986,7 +2841,7 @@ msgstr ""
 msgid "Every Series 01 enclosure opens with standard hex screws, carries replaceable gaskets and runs local firmware that continues working even if you never connect it to the internet."
 msgstr ""
 
-#: inc/demo/demo-site.php:362
+#: inc/demo/demo-site.php:365
 msgid "Every brief begins with listening. We study the place, discuss the ways it will be used and develop a clear sequence of design decisions. Drawings, models and material samples keep the conversation grounded in the experience of the finished building."
 msgstr ""
 
@@ -3002,7 +2857,7 @@ msgstr ""
 msgid "Every grid and split view adjusts cleanly from wide desktop screens to mobile devices."
 msgstr ""
 
-#: inc/demo/demo-site.php:538
+#: inc/demo/demo-site.php:541
 #: inc/templates/architecture.php:67
 #: inc/templates/architecture.php:342
 msgid "Every project begins with a conversation."
@@ -3032,7 +2887,7 @@ msgstr ""
 msgid "Everything needed to run smoothly, presented in a structure your team and visitors can follow."
 msgstr ""
 
-#: inc/demos/gnnpro.php:506
+#: inc/demos/gnnpro.php:505
 msgid "Evidence in the open"
 msgstr ""
 
@@ -3042,14 +2897,6 @@ msgstr ""
 
 #: inc/admin-screens.php:398
 msgid "Exclude from search"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:213
-msgid "Excluded product IDs"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:213
-msgid "Excluded project IDs"
 msgstr ""
 
 #: inc/sections/services.php:421
@@ -3065,15 +2912,11 @@ msgstr ""
 msgid "Existing layout"
 msgstr ""
 
-#: inc/content-modules.php:666
-msgid "Expand: %s"
-msgstr ""
-
 #: inc/starters.php:262
 msgid "Experience and credentials"
 msgstr ""
 
-#: inc/demos/gnnagency.php:538
+#: inc/demos/gnnagency.php:537
 msgid "Experiments, materials and decisions from the studio floor."
 msgstr ""
 
@@ -3091,16 +2934,16 @@ msgstr ""
 msgid "Explore options with drawings and models."
 msgstr ""
 
-#: inc/demo/demo-site.php:362
+#: inc/demo/demo-site.php:365
 msgid "Explore our projects"
 msgstr ""
 
-#: inc/demos/gnnagency.php:371
-#: inc/demos/gnnpro.php:393
+#: inc/demos/gnnagency.php:370
+#: inc/demos/gnnpro.php:392
 msgid "Explore our services"
 msgstr ""
 
-#: inc/demos/gnnagency.php:355
+#: inc/demos/gnnagency.php:354
 msgid "Explore our work"
 msgstr ""
 
@@ -3124,33 +2967,33 @@ msgstr ""
 msgid "Explore the family"
 msgstr ""
 
-#: inc/demos/gnnpro.php:616
+#: inc/demos/gnnpro.php:615
 msgid "Explore the projects"
 msgstr ""
 
-#: inc/admin-panel.php:1424
+#: inc/admin-panel.php:1430
 msgid "Export JSON"
 msgstr ""
 
-#: inc/demo/demo-package-admin.php:139
-#: inc/demo/demo-package-admin.php:142
+#: inc/demo/demo-package-admin.php:146
+#: inc/demo/demo-package-admin.php:149
 msgid "Export demo package"
 msgstr ""
 
-#: inc/admin-panel.php:1417
+#: inc/admin-panel.php:1423
 msgid "Export scope"
 msgstr ""
 
-#: inc/admin-panel.php:1407
-#: inc/admin-panel.php:1410
+#: inc/admin-panel.php:1413
+#: inc/admin-panel.php:1416
 msgid "Export settings"
 msgstr ""
 
-#: inc/integrations.php:187
+#: inc/integrations.php:138
 msgid "External consent bridge required when analytics is used"
 msgstr ""
 
-#: inc/admin-panel.php:1350
+#: inc/admin-panel.php:1356
 msgid "Extra <head> HTML (meta/verification tags)"
 msgstr ""
 
@@ -3164,7 +3007,7 @@ msgstr ""
 msgid "FAQs"
 msgstr ""
 
-#: inc/demos/gnnpro.php:687
+#: inc/demos/gnnpro.php:686
 msgid "Family leave"
 msgstr ""
 
@@ -3176,7 +3019,7 @@ msgstr ""
 msgid "Fast, readable websites designed around your customers and simple for your team to update."
 msgstr ""
 
-#: inc/admin-panel.php:976
+#: inc/admin-panel.php:982
 msgid "Favicon (site icon, 512×512)"
 msgstr ""
 
@@ -3204,7 +3047,7 @@ msgstr ""
 msgid "Featured card (second level)"
 msgstr ""
 
-#: inc/admin-panel.php:1093
+#: inc/admin-panel.php:1099
 msgid "Featured image"
 msgstr ""
 
@@ -3234,46 +3077,38 @@ msgstr ""
 msgid "Field"
 msgstr ""
 
-#: inc/demos/gnnpro.php:715
+#: inc/demos/gnnpro.php:714
 msgid "Field notes on better decisions."
 msgstr ""
 
 #: inc/admin-panel.php:648
 #: inc/admin-panel.php:662
-#: inc/admin-panel.php:1102
+#: inc/admin-panel.php:1108
 msgid "Fill (stretch)"
 msgstr ""
 
-#: inc/admin-panel.php:1313
+#: inc/admin-panel.php:1319
 msgid "Filled"
 msgstr ""
 
-#: inc/admin-panel.php:988
+#: inc/admin-panel.php:994
 msgid "Fills the screen below the header."
-msgstr ""
-
-#: inc/content-modules.php:467
-msgid "Filter"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:112
-msgid "Filter display"
 msgstr ""
 
 #: inc/demos/gnndefault.php:842
 msgid "Final quotes are tailored to your scope and agreed upfront."
 msgstr ""
 
-#: inc/demos/gnnpro.php:82
+#: inc/demos/gnnpro.php:81
 msgid "Finance operations room with rows of workstations"
 msgstr ""
 
-#: inc/demos/gnnpro.php:124
-#: inc/demos/gnnpro.php:360
+#: inc/demos/gnnpro.php:123
+#: inc/demos/gnnpro.php:359
 msgid "Financial services"
 msgstr ""
 
-#: inc/demos/gnnagency.php:242
+#: inc/demos/gnnagency.php:241
 msgid "Find the idea that holds the work together."
 msgstr ""
 
@@ -3281,7 +3116,7 @@ msgstr ""
 msgid "Finish the reset before changing settings."
 msgstr ""
 
-#: inc/demos/gnnpro.php:517
+#: inc/demos/gnnpro.php:516
 msgid "Firm history"
 msgstr ""
 
@@ -3314,7 +3149,7 @@ msgstr ""
 msgid "Focus width"
 msgstr ""
 
-#: inc/demos/gnnpro.php:581
+#: inc/demos/gnnpro.php:580
 msgid "Focused assessment"
 msgstr ""
 
@@ -3335,15 +3170,15 @@ msgstr ""
 msgid "Follow us"
 msgstr ""
 
-#: inc/admin-panel.php:1292
+#: inc/admin-panel.php:1298
 msgid "Font family"
 msgstr ""
 
-#: inc/admin-panel.php:1322
+#: inc/admin-panel.php:1328
 msgid "Font files and sizes"
 msgstr ""
 
-#: inc/admin-panel.php:1277
+#: inc/admin-panel.php:1283
 msgid "Font loading"
 msgstr ""
 
@@ -3351,7 +3186,7 @@ msgstr ""
 msgid "Font size"
 msgstr ""
 
-#: inc/admin-panel.php:1293
+#: inc/admin-panel.php:1299
 msgid "Font weight"
 msgstr ""
 
@@ -3360,7 +3195,7 @@ msgstr ""
 msgid "Fonts"
 msgstr ""
 
-#: inc/admin-panel.php:1287
+#: inc/admin-panel.php:1293
 msgid "Fonts by element"
 msgstr ""
 
@@ -3390,47 +3225,47 @@ msgstr ""
 msgid "Footer Column 4"
 msgstr ""
 
-#: inc/admin-panel.php:1019
+#: inc/admin-panel.php:1025
 msgid "Footer brand"
 msgstr ""
 
-#: inc/admin-panel.php:1014
+#: inc/admin-panel.php:1020
 msgid "Footer branding"
 msgstr ""
 
-#: inc/admin-panel.php:1049
+#: inc/admin-panel.php:1055
 msgid "Footer copyright line"
 msgstr ""
 
-#: inc/admin-panel.php:1051
+#: inc/admin-panel.php:1057
 #: inc/customizer.php:76
 msgid "Footer legal text"
 msgstr ""
 
-#: inc/admin-panel.php:1032
+#: inc/admin-panel.php:1038
 #: inc/workspace.php:182
 msgid "Footer logo max height (px)"
 msgstr ""
 
-#: inc/admin-panel.php:1030
+#: inc/admin-panel.php:1036
 #: inc/workspace.php:177
 msgid "Footer logo — dark mode (1×)"
 msgstr ""
 
-#: inc/admin-panel.php:1031
+#: inc/admin-panel.php:1037
 msgid "Footer logo — dark mode (2× retina)"
 msgstr ""
 
-#: inc/admin-panel.php:1028
+#: inc/admin-panel.php:1034
 #: inc/workspace.php:176
 msgid "Footer logo — light mode (1×)"
 msgstr ""
 
-#: inc/admin-panel.php:1029
+#: inc/admin-panel.php:1035
 msgid "Footer logo — light mode (2× retina)"
 msgstr ""
 
-#: inc/admin-panel.php:1040
+#: inc/admin-panel.php:1046
 msgid "Footer menu alignment"
 msgstr ""
 
@@ -3438,12 +3273,12 @@ msgstr ""
 msgid "Footer style"
 msgstr ""
 
-#: inc/admin-panel.php:1034
+#: inc/admin-panel.php:1040
 #: inc/workspace.php:170
 msgid "Footer tagline"
 msgstr ""
 
-#: inc/admin-panel.php:1010
+#: inc/admin-panel.php:1016
 msgid "Footer visibility"
 msgstr ""
 
@@ -3451,11 +3286,11 @@ msgstr ""
 msgid "Footer widget columns"
 msgstr ""
 
-#: inc/demos/gnnagency.php:556
+#: inc/demos/gnnagency.php:555
 msgid "For commissions, collaborations and questions about our work."
 msgstr ""
 
-#: inc/demos/gnnpro.php:726
+#: inc/demos/gnnpro.php:725
 msgid "For project enquiries, share the decision or delivery problem, who is involved and any timing constraints."
 msgstr ""
 
@@ -3493,7 +3328,7 @@ msgstr ""
 msgid "Four numbers worth reviewing each quarter"
 msgstr ""
 
-#: inc/demos/gnnpro.php:450
+#: inc/demos/gnnpro.php:449
 msgid "Four steps, with a decision at each."
 msgstr ""
 
@@ -3534,15 +3369,15 @@ msgstr ""
 msgid "From bedside and desk to the molded-pulp box they arrive in."
 msgstr ""
 
-#: inc/demos/gnnpro.php:421
+#: inc/demos/gnnpro.php:420
 msgid "From board decisions to frontline results."
 msgstr ""
 
-#: inc/demos/gnnagency.php:285
+#: inc/demos/gnnagency.php:284
 msgid "From brief to launch."
 msgstr ""
 
-#: inc/demos/gnnagency.php:461
+#: inc/demos/gnnagency.php:460
 msgid "From idea to form."
 msgstr ""
 
@@ -3550,7 +3385,7 @@ msgstr ""
 msgid "From packaging hierarchy to page layout, we strip away clutter so your product and message carry the room on their own."
 msgstr ""
 
-#: inc/demo/demo-site.php:346
+#: inc/demo/demo-site.php:349
 msgid "From sketch to material"
 msgstr ""
 
@@ -3558,7 +3393,7 @@ msgstr ""
 msgid "From the first site reading to a clear spatial concept, we shape buildings around their place and the people who use them."
 msgstr ""
 
-#: inc/demo/demo-site.php:493
+#: inc/demo/demo-site.php:496
 #: inc/templates/architecture.php:198
 msgid "From the first sketch to the final detail."
 msgstr ""
@@ -3568,7 +3403,7 @@ msgstr ""
 msgid "From the first sketch to the finished building."
 msgstr ""
 
-#: inc/demo/demo-site.php:499
+#: inc/demo/demo-site.php:502
 msgid "From the journal"
 msgstr ""
 
@@ -3580,7 +3415,7 @@ msgstr ""
 msgid "Full"
 msgstr ""
 
-#: inc/admin-panel.php:1090
+#: inc/admin-panel.php:1096
 msgid "Full Width template max width (px)"
 msgstr ""
 
@@ -3596,11 +3431,11 @@ msgstr ""
 msgid "Full width"
 msgstr ""
 
-#: inc/admin-panel.php:988
+#: inc/admin-panel.php:994
 msgid "Full-height slider"
 msgstr ""
 
-#: inc/admin-panel.php:994
+#: inc/admin-panel.php:1000
 msgid "Full-screen loading overlay"
 msgstr ""
 
@@ -3612,41 +3447,15 @@ msgstr ""
 msgid "Full: edge-to-edge bar. Floating: rounded bar with space around it."
 msgstr ""
 
-#: inc/demo/demo-import.php:125
-msgid "GNN Demo"
-msgstr ""
-
 #: inc/page-meta.php:81
 msgid "GNN Display Options"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:30
-msgid "GNN Gallery"
 msgstr ""
 
 #: inc/patterns.php:157
 msgid "GNN Pill"
 msgstr ""
 
-#: inc/class-gnn-elementor-module.php:28
-msgid "GNN Portfolio"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:29
-msgid "GNN Product catalogue"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:31
-msgid "GNN Products"
-msgstr ""
-
-#: inc/class-gnn-elementor-block.php:19
-msgid "GNN Shared Block"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:32
 #: inc/platform.php:146
-#: inc/slider.php:29
 msgid "GNN Slider"
 msgstr ""
 
@@ -3690,7 +3499,7 @@ msgstr ""
 
 #: inc/architecture.php:317
 #: inc/architecture.php:391
-#: inc/content-modules.php:108
+#: inc/starter-editors.php:346
 msgid "Gallery"
 msgstr ""
 
@@ -3698,27 +3507,15 @@ msgstr ""
 msgid "Gallery columns"
 msgstr ""
 
-#: inc/content-modules.php:277
-msgid "Gallery images"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:148
-msgid "Gallery source"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:254
-msgid "Gap"
-msgstr ""
-
-#: inc/admin-panel.php:1083
+#: inc/admin-panel.php:1089
 msgid "Gap between the header and the page content — or between the featured image and the content, when the page has one."
 msgstr ""
 
-#: inc/admin-panel.php:1084
+#: inc/admin-panel.php:1090
 msgid "Gap between the page content and the footer."
 msgstr ""
 
-#: inc/demo/demo-site.php:225
+#: inc/demo/demo-site.php:228
 msgid "Garden homes"
 msgstr ""
 
@@ -3729,11 +3526,6 @@ msgstr ""
 
 #: inc/admin-panel.php:835
 msgid "General"
-msgstr ""
-
-#: inc/authoring.php:14
-#: inc/authoring.php:83
-msgid "General purpose"
 msgstr ""
 
 #: inc/patterns.php:91
@@ -3754,11 +3546,11 @@ msgstr ""
 msgid "Get started"
 msgstr ""
 
-#: inc/demos/gnnagency.php:257
+#: inc/demos/gnnagency.php:256
 msgid "Give launches a visual rhythm across formats."
 msgstr ""
 
-#: inc/demos/gnnagency.php:252
+#: inc/demos/gnnagency.php:251
 msgid "Give people a clear path through websites and products."
 msgstr ""
 
@@ -3774,7 +3566,7 @@ msgstr ""
 msgid "Global container width"
 msgstr ""
 
-#: template-parts/hero-slider.php:82
+#: template-parts/hero-slider.php:86
 msgid "Go to slide %d"
 msgstr ""
 
@@ -3790,11 +3582,11 @@ msgstr ""
 msgid "Good work is rarely loud. It is clear, well-proportioned and built to stay useful long after launch day."
 msgstr ""
 
-#: inc/admin-panel.php:1340
+#: inc/admin-panel.php:1346
 msgid "Google Analytics 4 ID"
 msgstr ""
 
-#: inc/admin-panel.php:1341
+#: inc/admin-panel.php:1347
 msgid "Google Tag Manager ID"
 msgstr ""
 
@@ -3834,7 +3626,7 @@ msgstr ""
 msgid "H6"
 msgstr ""
 
-#: inc/admin-panel.php:1034
+#: inc/admin-panel.php:1040
 msgid "HTML tags allowed (e.g. <a>, <br>, <strong>, <span>). Leave empty to use the site tagline."
 msgstr ""
 
@@ -3906,12 +3698,12 @@ msgid "Header height"
 msgstr ""
 
 #: inc/header/admin.php:418
-#: inc/header/render.php:199
+#: inc/header/render.php:198
 msgid "Header left"
 msgstr ""
 
 #: inc/header/admin.php:419
-#: inc/header/render.php:199
+#: inc/header/render.php:198
 msgid "Header right"
 msgstr ""
 
@@ -3961,12 +3753,12 @@ msgstr ""
 msgid "Headline."
 msgstr ""
 
-#: inc/demos/gnnpro.php:130
-#: inc/demos/gnnpro.php:360
+#: inc/demos/gnnpro.php:129
+#: inc/demos/gnnpro.php:359
 msgid "Healthcare"
 msgstr ""
 
-#: inc/demos/gnnpro.php:521
+#: inc/demos/gnnpro.php:520
 msgid "Healthcare practice"
 msgstr ""
 
@@ -3982,11 +3774,11 @@ msgstr ""
 msgid "Held over a weekend, the event is structured around a series of exhibitions, workshops, and panel discussions. Replace this copy with your own."
 msgstr ""
 
-#: inc/demos/gnnpro.php:299
+#: inc/demos/gnnpro.php:298
 msgid "Help managers and teams adopt new routines and sustain them after handover."
 msgstr ""
 
-#: inc/authoring.php:91
+#: inc/authoring.php:15
 #: inc/sections/hero.php:21
 msgid "Hero"
 msgstr ""
@@ -3995,7 +3787,7 @@ msgstr ""
 msgid "Hero layout"
 msgstr ""
 
-#: inc/admin-panel.php:985
+#: inc/admin-panel.php:991
 msgid "Hero slider"
 msgstr ""
 
@@ -4004,7 +3796,7 @@ msgid "Hero with cards"
 msgstr ""
 
 #: inc/admin-panel.php:634
-#: inc/admin-panel.php:1024
+#: inc/admin-panel.php:1030
 #: inc/admin-screens.php:335
 msgid "Hide"
 msgstr ""
@@ -4038,11 +3830,11 @@ msgstr ""
 msgid "Highlight"
 msgstr ""
 
-#: template-parts/hero-slider.php:21
+#: template-parts/hero-slider.php:25
 msgid "Highlights"
 msgstr ""
 
-#: inc/workspace.php:260
+#: inc/workspace.php:265
 msgid "History management"
 msgstr ""
 
@@ -4051,12 +3843,12 @@ msgid "Hold any temperature between 60 °C and 100 °C in one-degree steps. The 
 msgstr ""
 
 #: inc/integrations.php:78
-#: inc/platform.php:596
+#: inc/platform.php:604
 #: inc/starter-editors.php:331
 msgid "Home"
 msgstr ""
 
-#: inc/demo/demo-site.php:224
+#: inc/demo/demo-site.php:227
 msgid "Horizon Tower"
 msgstr ""
 
@@ -4064,7 +3856,7 @@ msgstr ""
 msgid "Horizontal steps"
 msgstr ""
 
-#: inc/demos/gnnpro.php:83
+#: inc/demos/gnnpro.php:82
 msgid "Hospital corridor with treatment rooms on either side"
 msgstr ""
 
@@ -4081,7 +3873,7 @@ msgid "Hover text"
 msgstr ""
 
 #: inc/demos/gnndefault.php:804
-#: inc/demos/gnnpro.php:562
+#: inc/demos/gnnpro.php:561
 msgid "How are fees structured?"
 msgstr ""
 
@@ -4089,7 +3881,7 @@ msgstr ""
 msgid "How do we get started?"
 msgstr ""
 
-#: inc/demos/gnnpro.php:559
+#: inc/demos/gnnpro.php:558
 msgid "How do you scope the work?"
 msgstr ""
 
@@ -4105,7 +3897,7 @@ msgstr ""
 msgid "How it works"
 msgstr ""
 
-#: inc/demos/gnnagency.php:470
+#: inc/demos/gnnagency.php:469
 msgid "How long does a project take?"
 msgstr ""
 
@@ -4121,25 +3913,25 @@ msgstr ""
 msgid "How we can help"
 msgstr ""
 
-#: inc/demos/gnnpro.php:680
+#: inc/demos/gnnpro.php:679
 msgid "How we support your work."
 msgstr ""
 
-#: inc/demo/demo-site.php:522
+#: inc/demo/demo-site.php:525
 #: inc/demos/gnndefault.php:527
-#: inc/demos/gnnpro.php:450
+#: inc/demos/gnnpro.php:449
 msgid "How we work"
 msgstr ""
 
-#: inc/demos/gnnagency.php:504
+#: inc/demos/gnnagency.php:503
 msgid "How we work together."
 msgstr ""
 
-#: inc/demos/gnnpro.php:563
+#: inc/demos/gnnpro.php:562
 msgid "How will we know whether the work succeeded?"
 msgstr ""
 
-#: inc/demos/gnnpro.php:683
+#: inc/demos/gnnpro.php:682
 msgid "Hybrid working"
 msgstr ""
 
@@ -4159,34 +3951,25 @@ msgstr ""
 msgid "I reviewed the selected records and deletion method."
 msgstr ""
 
-#: inc/admin-panel.php:1308
+#: inc/admin-panel.php:1314
 msgid "Icon style"
 msgstr ""
 
-#: inc/admin-panel.php:1303
+#: inc/admin-panel.php:1309
 msgid "Icons"
 msgstr ""
 
-#: inc/demos/gnnagency.php:423
+#: inc/demos/gnnagency.php:422
 msgid "Identities, digital products and campaigns made to be used, seen and remembered."
 msgstr ""
 
-#: inc/demos/gnnagency.php:84
+#: inc/demos/gnnagency.php:83
 msgid "Illuminated Night Circuit campaign billboard after dark"
 msgstr ""
 
-#: inc/content-modules.php:663
-msgid "Image"
-msgstr ""
-
 #: inc/admin-panel.php:630
-#: inc/admin-panel.php:1023
+#: inc/admin-panel.php:1029
 msgid "Image + text"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:284
-#: inc/slider.php:176
-msgid "Image fit"
 msgstr ""
 
 #: inc/sections/services.php:739
@@ -4198,16 +3981,12 @@ msgid "Image left, numbered points right"
 msgstr ""
 
 #: inc/admin-panel.php:626
-#: inc/admin-panel.php:1022
+#: inc/admin-panel.php:1028
 msgid "Image logo"
 msgstr ""
 
 #: inc/sections/shop.php:312
 msgid "Image overlay"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:268
-msgid "Image ratio"
 msgstr ""
 
 #: inc/admin-screens.php:397
@@ -4218,21 +3997,21 @@ msgstr ""
 msgid "Import Elementor starter pages"
 msgstr ""
 
-#: inc/admin-panel.php:1691
+#: inc/admin-panel.php:1697
 #: inc/settings-transfer.php:42
 msgid "Import failed: the file is not a valid GNN settings export."
 msgstr ""
 
-#: inc/admin-panel.php:1430
-#: inc/admin-panel.php:1433
+#: inc/admin-panel.php:1436
+#: inc/admin-panel.php:1439
 msgid "Import settings"
 msgstr ""
 
-#: inc/demos/gnnpro.php:490
+#: inc/demos/gnnpro.php:489
 msgid "In 2016 they formed a firm where the same team can build the evidence, make the case and deliver the work alongside the client."
 msgstr ""
 
-#: inc/demo/demo-site.php:510
+#: inc/demo/demo-site.php:513
 #: inc/templates/architecture.php:329
 msgid "In the details."
 msgstr ""
@@ -4245,19 +4024,15 @@ msgstr ""
 msgid "Includes Olen Hub ambient dock"
 msgstr ""
 
-#: inc/demo/demo-package-admin.php:142
+#: inc/demo/demo-package-admin.php:149
 msgid "Includes site content, media, menus and appearance. Accounts, comments, orders and integration keys are excluded."
 msgstr ""
 
-#: inc/demos/gnnpro.php:477
+#: inc/demos/gnnpro.php:476
 msgid "Independent advice. Shared responsibility."
 msgstr ""
 
-#: inc/class-gnn-elementor-module.php:154
-msgid "Independent album"
-msgstr ""
-
-#: inc/demos/gnnagency.php:349
+#: inc/demos/gnnagency.php:348
 msgid "Independent creative studio"
 msgstr ""
 
@@ -4265,11 +4040,11 @@ msgstr ""
 msgid "Independent image width (px)"
 msgstr ""
 
-#: inc/demos/gnnpro.php:505
+#: inc/demos/gnnpro.php:504
 msgid "Independent judgement"
 msgstr ""
 
-#: inc/demos/gnnagency.php:396
+#: inc/demos/gnnagency.php:395
 msgid "Independent print review"
 msgstr ""
 
@@ -4289,13 +4064,13 @@ msgstr ""
 msgid "Industrial designer holding a hand-shaped clay prototype in the studio"
 msgstr ""
 
-#: inc/demos/gnnagency.php:253
+#: inc/demos/gnnagency.php:252
 msgid "Information architecture"
 msgstr ""
 
 #: inc/admin-screens.php:333
-#: inc/layout-system.php:202
-#: inc/layout-system.php:223
+#: inc/layout-system.php:88
+#: inc/layout-system.php:114
 msgid "Inherit"
 msgstr ""
 
@@ -4307,8 +4082,8 @@ msgstr ""
 msgid "Input variables"
 msgstr ""
 
-#: inc/demos/gnnpro.php:72
-#: inc/demos/gnnpro.php:466
+#: inc/demos/gnnpro.php:71
+#: inc/demos/gnnpro.php:465
 msgid "Insights"
 msgstr ""
 
@@ -4316,12 +4091,12 @@ msgstr ""
 msgid "Insights from the team"
 msgstr ""
 
-#: inc/admin-screens.php:231
+#: inc/admin-screens.php:230
 msgid "Install"
 msgstr ""
 
 #: inc/admin-start.php:66
-#: inc/workspace.php:381
+#: inc/workspace.php:386
 msgid "Install Elementor"
 msgstr ""
 
@@ -4329,13 +4104,9 @@ msgstr ""
 msgid "Install a complete design"
 msgstr ""
 
-#: inc/demo/demo-import.php:127
-msgid "Install and activate WooCommerce first so the demo products import correctly."
-msgstr ""
-
-#: inc/admin-screens.php:191
-#: inc/admin-screens.php:199
-#: inc/demo/demo-package-admin.php:119
+#: inc/admin-screens.php:190
+#: inc/admin-screens.php:198
+#: inc/demo/demo-package-admin.php:126
 msgid "Install demo site"
 msgstr ""
 
@@ -4343,35 +4114,35 @@ msgstr ""
 msgid "Install the plugin for this widget before loading the package: %s"
 msgstr ""
 
-#: inc/admin-screens.php:286
+#: inc/admin-screens.php:285
 msgid "Installation failed."
 msgstr ""
 
-#: inc/demo/demo-reset.php:401
+#: inc/demo/demo-reset.php:407
 msgid "Installation stopped. Check the server and retry."
 msgstr ""
 
-#: inc/admin-panel.php:1500
+#: inc/admin-panel.php:1506
 msgid "Installed version: %s"
 msgstr ""
 
-#: inc/admin-screens.php:67
+#: inc/admin-screens.php:66
 msgid "Installing demo…"
 msgstr ""
 
-#: inc/workspace.php:231
+#: inc/workspace.php:236
 msgid "Integrations"
 msgstr ""
 
-#: inc/admin-panel.php:979
+#: inc/admin-panel.php:985
 msgid "Interactions"
 msgstr ""
 
-#: inc/demos/gnnagency.php:253
+#: inc/demos/gnnagency.php:252
 msgid "Interactive prototypes"
 msgstr ""
 
-#: inc/demos/gnnpro.php:704
+#: inc/demos/gnnpro.php:703
 msgid "Interested in working with us?"
 msgstr ""
 
@@ -4409,7 +4180,7 @@ msgstr ""
 msgid "Invalid operation."
 msgstr ""
 
-#: inc/workspace.php:311
+#: inc/workspace.php:316
 msgid "Invalid operational field."
 msgstr ""
 
@@ -4422,34 +4193,33 @@ msgstr ""
 msgid "Invalid value for %s. No settings were changed."
 msgstr ""
 
-#: inc/demos/gnnpro.php:267
+#: inc/demos/gnnpro.php:266
 msgid "Investment choices and a three-year roadmap"
 msgstr ""
 
-#: inc/class-gnn-elementor-module.php:80
 #: inc/platform.php:171
 msgid "Items per page"
 msgstr ""
 
-#: inc/demos/gnnagency.php:522
+#: inc/demos/gnnagency.php:521
 msgid "Ivo Fenmere"
 msgstr ""
 
-#: inc/admin-panel.php:1344
+#: inc/admin-panel.php:1350
 msgid "JavaScript"
 msgstr ""
 
-#: inc/demos/gnnpro.php:655
+#: inc/demos/gnnpro.php:654
 msgid "Join advisers who stay close to clients, share what they learn and take responsibility for what changes."
 msgstr ""
 
-#: inc/demos/gnnpro.php:582
+#: inc/demos/gnnpro.php:581
 msgid "Joint delivery team"
 msgstr ""
 
-#: inc/demo/demo-site.php:338
-#: inc/demos/gnnagency.php:73
-#: inc/demos/gnnagency.php:408
+#: inc/demo/demo-site.php:341
+#: inc/demos/gnnagency.php:72
+#: inc/demos/gnnagency.php:407
 msgid "Journal"
 msgstr ""
 
@@ -4461,10 +4231,6 @@ msgstr ""
 msgid "Key capabilities"
 msgstr ""
 
-#: inc/slider.php:160
-msgid "Kicker"
-msgstr ""
-
 #: inc/templates/architecture.php:180
 #: inc/templates/architecture.php:277
 msgid "Landscape"
@@ -4474,11 +4240,11 @@ msgstr ""
 msgid "Language"
 msgstr ""
 
-#: inc/demos/gnnpro.php:89
+#: inc/demos/gnnpro.php:88
 msgid "Laptop and working materials on an office desk"
 msgstr ""
 
-#: inc/demos/gnnagency.php:85
+#: inc/demos/gnnagency.php:84
 msgid "Laptop displaying the Open Form exhibition website"
 msgstr ""
 
@@ -4504,11 +4270,11 @@ msgstr ""
 msgid "Large image threshold"
 msgstr ""
 
-#: inc/workspace.php:235
+#: inc/workspace.php:240
 msgid "Last update check"
 msgstr ""
 
-#: inc/demos/gnnpro.php:716
+#: inc/demos/gnnpro.php:715
 #: inc/sections/content.php:220
 msgid "Latest articles"
 msgstr ""
@@ -4529,7 +4295,7 @@ msgstr ""
 msgid "Launch & team training"
 msgstr ""
 
-#: inc/demos/gnnagency.php:258
+#: inc/demos/gnnagency.php:257
 msgid "Launch assets"
 msgstr ""
 
@@ -4539,7 +4305,6 @@ msgid "Launch checklist"
 msgstr ""
 
 #: inc/admin-screens.php:392
-#: inc/layout-system.php:19
 #: inc/header/admin.php:528
 msgid "Layout"
 msgstr ""
@@ -4548,19 +4313,19 @@ msgstr ""
 msgid "Layout settings version"
 msgstr ""
 
-#: inc/admin-panel.php:1087
+#: inc/admin-panel.php:1093
 msgid "Layout widths"
 msgstr ""
 
-#: inc/admin-screens.php:17
+#: inc/admin-screens.php:16
 msgid "Layouts"
 msgstr ""
 
-#: inc/demos/gnnpro.php:330
+#: inc/demos/gnnpro.php:329
 msgid "Leadership"
 msgstr ""
 
-#: inc/demos/gnnpro.php:310
+#: inc/demos/gnnpro.php:309
 msgid "Leads strategy and operating model work for complex service organisations."
 msgstr ""
 
@@ -4574,7 +4339,7 @@ msgstr ""
 msgid "Learn more"
 msgstr ""
 
-#: inc/demos/gnnpro.php:684
+#: inc/demos/gnnpro.php:683
 msgid "Learning budget"
 msgstr ""
 
@@ -4600,7 +4365,7 @@ msgstr ""
 msgid "Left aligned"
 msgstr ""
 
-#: inc/demos/gnnagency.php:523
+#: inc/demos/gnnagency.php:522
 msgid "Lena Ashquill"
 msgstr ""
 
@@ -4616,12 +4381,12 @@ msgstr ""
 msgid "Let’s see if we are a good fit."
 msgstr ""
 
-#: inc/demo/demo-site.php:388
+#: inc/demo/demo-site.php:391
 msgid "Let’s shape your next space."
 msgstr ""
 
 #: inc/architecture.php:354
-#: inc/demo/demo-site.php:538
+#: inc/demo/demo-site.php:541
 #: inc/templates/architecture.php:342
 msgid "Let’s talk about your project."
 msgstr ""
@@ -4630,13 +4395,13 @@ msgstr ""
 msgid "Let’s talk about your site."
 msgstr ""
 
-#: inc/demos/gnnagency.php:230
+#: inc/demos/gnnagency.php:229
 msgid "Let’s talk."
 msgstr ""
 
 #: inc/admin-panel.php:803
 #: inc/admin-panel.php:805
-#: inc/admin-panel.php:968
+#: inc/admin-panel.php:974
 msgid "Light"
 msgstr ""
 
@@ -4664,11 +4429,7 @@ msgstr ""
 msgid "Link: icon that opens the search page. Overlay: search box over the page. Field: search box in the header."
 msgstr ""
 
-#: inc/class-gnn-elementor-module.php:116
-msgid "Links"
-msgstr ""
-
-#: inc/demos/gnnagency.php:87
+#: inc/demos/gnnagency.php:86
 msgid "Liquid chrome forms from the Viscous Matter motion study"
 msgstr ""
 
@@ -4689,7 +4450,7 @@ msgstr ""
 msgid "Listen and define"
 msgstr ""
 
-#: inc/demo/demo-site.php:522
+#: inc/demo/demo-site.php:525
 msgid "Listen to the brief. Understand the site. Test the possibilities. Develop the details. Follow the work through construction."
 msgstr ""
 
@@ -4697,7 +4458,7 @@ msgstr ""
 msgid "Listing content width (px, 0 = global container)"
 msgstr ""
 
-#: inc/admin-panel.php:1155
+#: inc/admin-panel.php:1161
 #: inc/platform.php:483
 msgid "Listing images"
 msgstr ""
@@ -4710,15 +4471,15 @@ msgstr ""
 msgid "Live preview"
 msgstr ""
 
-#: inc/admin-panel.php:1304
+#: inc/admin-panel.php:1310
 msgid "Load Google Material Symbols"
 msgstr ""
 
-#: inc/demo/demo-package-admin.php:113
+#: inc/demo/demo-package-admin.php:116
 msgid "Load demo package"
 msgstr ""
 
-#: inc/admin-panel.php:992
+#: inc/admin-panel.php:998
 msgid "Loading"
 msgstr ""
 
@@ -4726,11 +4487,11 @@ msgstr ""
 msgid "Loading fonts…"
 msgstr ""
 
-#: inc/admin-panel.php:1282
+#: inc/admin-panel.php:1288
 msgid "Loads the selected fonts from Google. Empty fields use the local font."
 msgstr ""
 
-#: inc/platform.php:582
+#: inc/platform.php:590
 msgid "Local WOFF2 font"
 msgstr ""
 
@@ -4798,13 +4559,13 @@ msgstr ""
 msgid "Logo, menu and top bar"
 msgstr ""
 
-#: inc/demos/gnnpro.php:756
-#: inc/demos/gnnpro.php:779
+#: inc/demos/gnnpro.php:755
+#: inc/demos/gnnpro.php:778
 msgid "London"
 msgstr ""
 
-#: inc/demos/gnnpro.php:636
-#: inc/demos/gnnpro.php:638
+#: inc/demos/gnnpro.php:635
+#: inc/demos/gnnpro.php:637
 msgid "London, hybrid"
 msgstr ""
 
@@ -4821,7 +4582,7 @@ msgid "Main row height"
 msgstr ""
 
 #: inc/admin-panel.php:839
-#: inc/admin-screens.php:20
+#: inc/admin-screens.php:19
 msgid "Maintenance"
 msgstr ""
 
@@ -4830,8 +4591,8 @@ msgstr ""
 msgid "Maintenance and compatibility"
 msgstr ""
 
-#: inc/site-platform.php:447
-#: inc/site-platform.php:457
+#: inc/site-platform.php:397
+#: inc/site-platform.php:407
 #: inc/demo/site-reset.php:287
 msgid "Maintenance in progress."
 msgstr ""
@@ -4840,20 +4601,20 @@ msgstr ""
 msgid "Maintenance message"
 msgstr ""
 
-#: inc/workspace.php:233
+#: inc/workspace.php:238
 msgid "Maintenance mode"
 msgstr ""
 
-#: inc/demos/gnnagency.php:508
+#: inc/demos/gnnagency.php:507
 msgid "Make room for dissent"
 msgstr ""
 
-#: inc/demos/gnnagency.php:247
+#: inc/demos/gnnagency.php:246
 msgid "Make that idea recognisable across print, packaging and screen."
 msgstr ""
 
 #: inc/demos/gnnpro.php:49
-#: inc/demos/gnnpro.php:387
+#: inc/demos/gnnpro.php:386
 msgid "Make the hard decisions count."
 msgstr ""
 
@@ -4865,27 +4626,27 @@ msgstr ""
 msgid "Managed entirely outside the theme"
 msgstr ""
 
-#: inc/demos/gnnpro.php:310
+#: inc/demos/gnnpro.php:309
 #: inc/sections/pricing.php:308
 msgid "Managing partner"
 msgstr ""
 
-#: inc/demos/gnnpro.php:757
-#: inc/demos/gnnpro.php:778
+#: inc/demos/gnnpro.php:756
+#: inc/demos/gnnpro.php:777
 msgid "Manchester"
 msgstr ""
 
-#: inc/demos/gnnpro.php:637
-#: inc/demos/gnnpro.php:639
+#: inc/demos/gnnpro.php:636
+#: inc/demos/gnnpro.php:638
 msgid "Manchester, hybrid"
 msgstr ""
 
-#: inc/demos/gnnagency.php:490
+#: inc/demos/gnnagency.php:489
 msgid "Manifesto"
 msgstr ""
 
-#: inc/demos/gnnpro.php:142
-#: inc/demos/gnnpro.php:360
+#: inc/demos/gnnpro.php:141
+#: inc/demos/gnnpro.php:359
 msgid "Manufacturing"
 msgstr ""
 
@@ -4893,11 +4654,11 @@ msgstr ""
 msgid "Map the reference for %s on this site before importing. No settings were changed."
 msgstr ""
 
-#: inc/demos/gnnagency.php:521
+#: inc/demos/gnnagency.php:520
 msgid "Mara Bellfold"
 msgstr ""
 
-#: inc/demos/gnnpro.php:372
+#: inc/demos/gnnpro.php:371
 msgid "Markets served"
 msgstr ""
 
@@ -4905,12 +4666,11 @@ msgstr ""
 msgid "Match content width"
 msgstr ""
 
-#: single-gnn_product.php:22
-#: inc/content-modules.php:307
+#: single-gnn_product.php:27
 msgid "Material"
 msgstr ""
 
-#: inc/demo/demo-site.php:270
+#: inc/demo/demo-site.php:273
 msgid "Material and light"
 msgstr ""
 
@@ -4922,7 +4682,7 @@ msgstr ""
 msgid "Materials Studio"
 msgstr ""
 
-#: inc/demo/demo-site.php:510
+#: inc/demo/demo-site.php:513
 #: inc/templates/architecture.php:329
 msgid "Materials, rooms and landscape from our projects and studio."
 msgstr ""
@@ -4957,25 +4717,25 @@ msgstr ""
 msgid "Media & text (image right)"
 msgstr ""
 
-#: inc/demo/demo-package-import.php:277
+#: inc/demo/demo-package-import.php:280
 msgid "Media could not be saved. Check available disk space and retry."
 msgstr ""
 
-#: inc/authoring.php:432
+#: inc/authoring.php:356
 msgid "Media write test"
 msgstr ""
 
-#: inc/demos/gnnpro.php:685
+#: inc/demos/gnnpro.php:684
 msgid "Meet regularly with a mentor outside your project team to discuss your development."
 msgstr ""
 
-#: inc/demos/gnnpro.php:330
+#: inc/demos/gnnpro.php:329
 msgid "Meet the people who lead the work."
 msgstr ""
 
 #: inc/architecture.php:301
-#: inc/demo/demo-site.php:475
-#: inc/demos/gnnagency.php:383
+#: inc/demo/demo-site.php:478
+#: inc/demos/gnnagency.php:382
 msgid "Meet the studio"
 msgstr ""
 
@@ -4983,11 +4743,11 @@ msgstr ""
 msgid "Meet the team"
 msgstr ""
 
-#: inc/demos/gnnpro.php:530
+#: inc/demos/gnnpro.php:529
 msgid "Meet the team behind your project."
 msgstr ""
 
-#: inc/demos/gnnagency.php:288
+#: inc/demos/gnnagency.php:287
 msgid "Meet the team, review the existing work and agree what needs to change."
 msgstr ""
 
@@ -4999,7 +4759,7 @@ msgstr ""
 msgid "Memory limit"
 msgstr ""
 
-#: inc/header/render.php:260
+#: inc/header/render.php:259
 msgid "Menu"
 msgstr ""
 
@@ -5011,10 +4771,6 @@ msgstr ""
 msgid "Menu layout"
 msgstr ""
 
-#: inc/class-gnn-elementor-module.php:194
-msgid "Menu order"
-msgstr ""
-
 #: inc/header/admin.php:579
 #: inc/header/config.php:24
 msgid "Menu overflow"
@@ -5024,7 +4780,7 @@ msgstr ""
 msgid "Menus"
 msgstr ""
 
-#: inc/demos/gnnpro.php:281
+#: inc/demos/gnnpro.php:280
 msgid "Metric definitions and a reporting prototype"
 msgstr ""
 
@@ -5073,7 +4829,7 @@ msgstr ""
 msgid "Mobile actions"
 msgstr ""
 
-#: inc/platform.php:594
+#: inc/platform.php:602
 msgid "Mobile actions in display order (leave labels empty to use the existing dock)"
 msgstr ""
 
@@ -5134,7 +4890,7 @@ msgstr ""
 msgid "Monthly planning check-in"
 msgstr ""
 
-#: inc/header/render.php:212
+#: inc/header/render.php:211
 msgid "More"
 msgstr ""
 
@@ -5143,7 +4899,7 @@ msgstr ""
 msgid "More about us"
 msgstr ""
 
-#: inc/admin-panel.php:1055
+#: inc/admin-panel.php:1061
 msgid "More footer options"
 msgstr ""
 
@@ -5151,7 +4907,7 @@ msgstr ""
 msgid "More menu"
 msgstr ""
 
-#: inc/demos/gnnpro.php:140
+#: inc/demos/gnnpro.php:139
 msgid "More output from an existing line"
 msgstr ""
 
@@ -5163,23 +4919,23 @@ msgstr ""
 msgid "Most multi-page sites take between four and eight weeks from kick-off to launch, depending on how ready the copy and photography are."
 msgstr ""
 
-#: inc/demos/gnnagency.php:106
+#: inc/demos/gnnagency.php:105
 msgid "Motion"
 msgstr ""
 
-#: inc/demos/gnnagency.php:256
+#: inc/demos/gnnagency.php:255
 msgid "Motion and campaigns"
 msgstr ""
 
-#: inc/demos/gnnagency.php:525
+#: inc/demos/gnnagency.php:524
 msgid "Motion designer"
 msgstr ""
 
-#: inc/demos/gnnagency.php:397
+#: inc/demos/gnnagency.php:396
 msgid "Motion selection, 2024"
 msgstr ""
 
-#: inc/demos/gnnagency.php:258
+#: inc/demos/gnnagency.php:257
 msgid "Motion toolkits"
 msgstr ""
 
@@ -5192,15 +4948,15 @@ msgid "Move %s up"
 msgstr ""
 
 #: inc/admin-screens.php:565
-#: inc/workspace.php:230
+#: inc/workspace.php:235
 msgid "Multisite"
 msgstr ""
 
-#: inc/admin-panel.php:1217
+#: inc/admin-panel.php:1223
 msgid "Muted text"
 msgstr ""
 
-#: inc/admin-panel.php:1254
+#: inc/admin-panel.php:1260
 msgid "Name (e.g. Primary) — leave empty to skip"
 msgstr ""
 
@@ -5210,21 +4966,16 @@ msgstr ""
 msgid "Name Surname"
 msgstr ""
 
-#: inc/demos/gnnpro.php:685
+#: inc/demos/gnnpro.php:684
 msgid "Named mentor"
 msgstr ""
 
-#: inc/demos/gnnagency.php:243
+#: inc/demos/gnnagency.php:242
 msgid "Naming and messaging"
 msgstr ""
 
-#: inc/layout-system.php:204
+#: inc/layout-system.php:90
 msgid "Native theme / builder fallback"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:271
-#: inc/class-gnn-elementor-module.php:272
-msgid "Natural"
 msgstr ""
 
 #: inc/platform.php:182
@@ -5235,7 +4986,7 @@ msgstr ""
 msgid "Near-field tuned"
 msgstr ""
 
-#: inc/authoring.php:468
+#: inc/authoring.php:392
 msgid "Needs attention"
 msgstr ""
 
@@ -5243,11 +4994,11 @@ msgstr ""
 msgid "New"
 msgstr ""
 
-#: inc/demos/gnnagency.php:229
+#: inc/demos/gnnagency.php:228
 msgid "New projects"
 msgstr ""
 
-#: inc/workspace.php:339
+#: inc/workspace.php:344
 msgid "New ready-made sites use Elementor."
 msgstr ""
 
@@ -5270,16 +5021,11 @@ msgstr ""
 msgid "Newsletter"
 msgstr ""
 
-#: inc/content-modules.php:740
-msgid "Next product"
-msgstr ""
-
 #: inc/architecture.php:352
-#: inc/content-modules.php:717
 msgid "Next project"
 msgstr ""
 
-#: template-parts/hero-slider.php:75
+#: template-parts/hero-slider.php:79
 msgid "Next slide"
 msgstr ""
 
@@ -5292,7 +5038,7 @@ msgstr ""
 msgid "Next →"
 msgstr ""
 
-#: inc/demos/gnnagency.php:103
+#: inc/demos/gnnagency.php:102
 msgid "Night Circuit"
 msgstr ""
 
@@ -5314,7 +5060,7 @@ msgid "No eligible demo drafts are available. Review the protection reasons belo
 msgstr ""
 
 #: inc/admin-panel.php:253
-#: inc/platform.php:582
+#: inc/platform.php:590
 msgid "No font selected"
 msgstr ""
 
@@ -5331,8 +5077,8 @@ msgid "No menu is assigned to the header. Assign a menu in Appearance > Menus."
 msgstr ""
 
 #: inc/admin-panel.php:254
-#: inc/admin-panel.php:1360
-#: inc/workspace.php:219
+#: inc/admin-panel.php:1366
+#: inc/workspace.php:224
 msgid "No pending changes"
 msgstr ""
 
@@ -5340,19 +5086,11 @@ msgstr ""
 msgid "No posts have been published yet. Publish an article from Posts to replace this placeholder card automatically."
 msgstr ""
 
-#: inc/content-modules.php:615
-msgid "No products have been published in this selection yet."
-msgstr ""
-
-#: inc/content-modules.php:557
-msgid "No projects have been published in this selection yet."
-msgstr ""
-
 #: template-parts/content-none.php:15
 msgid "No results found"
 msgstr ""
 
-#: inc/admin-screens.php:127
+#: inc/admin-screens.php:126
 msgid "No sample content will be added."
 msgstr ""
 
@@ -5373,12 +5111,8 @@ msgid "No side menus are assigned. Primary menu (%s) is split between left and r
 msgstr ""
 
 #: inc/admin-panel.php:588
-#: inc/admin-panel.php:1069
+#: inc/admin-panel.php:1075
 msgid "No sidebar"
-msgstr ""
-
-#: inc/slider.php:36
-msgid "No slides yet."
 msgstr ""
 
 #: inc/platform.php:135
@@ -5397,11 +5131,11 @@ msgstr ""
 msgid "No. Every device operates completely offline with its physical controls. Connecting to the Olen Hub adds optional local scheduling over your home Wi-Fi with no account or monthly fee."
 msgstr ""
 
-#: inc/demos/gnnpro.php:311
+#: inc/demos/gnnpro.php:310
 msgid "Nolan Merrow"
 msgstr ""
 
-#: inc/demos/gnnpro.php:87
+#: inc/demos/gnnpro.php:86
 msgid "Nolan Merrow wearing a navy sweater"
 msgstr ""
 
@@ -5410,7 +5144,7 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: inc/demos/gnnagency.php:525
+#: inc/demos/gnnagency.php:524
 msgid "Noor Flintmere"
 msgstr ""
 
@@ -5422,7 +5156,6 @@ msgstr ""
 msgid "Not active"
 msgstr ""
 
-#: inc/shared-library.php:150
 #: inc/header/admin.php:438
 msgid "Not assigned"
 msgstr ""
@@ -5439,11 +5172,11 @@ msgstr ""
 msgid "Notes from the studio"
 msgstr ""
 
-#: inc/demos/gnnpro.php:466
+#: inc/demos/gnnpro.php:465
 msgid "Notes from the work."
 msgstr ""
 
-#: inc/demos/gnnagency.php:538
+#: inc/demos/gnnagency.php:537
 msgid "Notes in the margins."
 msgstr ""
 
@@ -5472,7 +5205,7 @@ msgstr ""
 msgid "Off"
 msgstr ""
 
-#: inc/admin-panel.php:1123
+#: inc/admin-panel.php:1129
 msgid "Off by default. Replaces the normal title above the content with a centered title overlaid on the featured image itself. Any page can override this individually — see \"Title over featured image\" in its GNN Display Options box."
 msgstr ""
 
@@ -5528,7 +5261,7 @@ msgstr ""
 msgid "Olen started in a small industrial design studio tired of appliances that looked like server racks. We spent a year carving full-scale clay forms to get the weight, curve and finger feel right before choosing internal components."
 msgstr ""
 
-#: inc/demo/demo-site.php:225
+#: inc/demo/demo-site.php:228
 msgid "Olive Garden House"
 msgstr ""
 
@@ -5537,7 +5270,7 @@ msgstr ""
 msgid "On"
 msgstr ""
 
-#: inc/demos/gnnagency.php:392
+#: inc/demos/gnnagency.php:391
 msgid "On the record."
 msgstr ""
 
@@ -5545,7 +5278,7 @@ msgstr ""
 msgid "One Series 01 device of your choice"
 msgstr ""
 
-#: inc/demos/gnnagency.php:110
+#: inc/demos/gnnagency.php:109
 msgid "One colour, five materials"
 msgstr ""
 
@@ -5557,7 +5290,7 @@ msgstr ""
 msgid "One-thumb tactile control"
 msgstr ""
 
-#: inc/demos/gnnpro.php:583
+#: inc/demos/gnnpro.php:582
 msgid "Ongoing advisory"
 msgstr ""
 
@@ -5577,7 +5310,7 @@ msgstr ""
 msgid "Only Header right (%s) is assigned. The left side will stay empty until Header left is assigned."
 msgstr ""
 
-#: inc/demo/demo-reset.php:265
+#: inc/demo/demo-reset.php:268
 msgid "Only the administrator who started this installation can continue."
 msgstr ""
 
@@ -5593,11 +5326,11 @@ msgstr ""
 msgid "Open Appearance > Menus"
 msgstr ""
 
-#: inc/workspace.php:379
+#: inc/workspace.php:384
 msgid "Open Elementor activation"
 msgstr ""
 
-#: inc/demos/gnnagency.php:104
+#: inc/demos/gnnagency.php:103
 msgid "Open Form Archive"
 msgstr ""
 
@@ -5605,7 +5338,7 @@ msgstr ""
 msgid "Open colors"
 msgstr ""
 
-#: inc/admin-screens.php:219
+#: inc/admin-screens.php:218
 msgid "Open gallery images in a lightbox."
 msgstr ""
 
@@ -5625,7 +5358,7 @@ msgstr ""
 msgid "Open plugins"
 msgstr ""
 
-#: inc/demos/gnnpro.php:697
+#: inc/demos/gnnpro.php:696
 msgid "Open roles"
 msgstr ""
 
@@ -5643,15 +5376,15 @@ msgstr ""
 msgid "Opening hours"
 msgstr ""
 
-#: inc/demos/gnnpro.php:270
+#: inc/demos/gnnpro.php:269
 msgid "Operating model design"
 msgstr ""
 
-#: inc/demos/gnnpro.php:637
+#: inc/demos/gnnpro.php:636
 msgid "Operations"
 msgstr ""
 
-#: inc/demos/gnnpro.php:637
+#: inc/demos/gnnpro.php:636
 msgid "Operations consultant"
 msgstr ""
 
@@ -5659,20 +5392,12 @@ msgstr ""
 msgid "Operations director, independent retail group"
 msgstr ""
 
-#: inc/admin-screens.php:218
+#: inc/admin-screens.php:217
 msgid "Optional; required for an online store."
 msgstr ""
 
-#: inc/admin-screens.php:219
+#: inc/admin-screens.php:218
 msgid "Optional; required for lightbox viewing."
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:201
-msgid "Order"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:187
-msgid "Order by"
 msgstr ""
 
 #: inc/sections/shop.php:234
@@ -5687,15 +5412,7 @@ msgstr ""
 msgid "Original proportions"
 msgstr ""
 
-#: inc/class-gnn-elementor-block.php:66
-msgid "Other block ID"
-msgstr ""
-
-#: inc/class-gnn-elementor-block.php:57
-msgid "Other block ID overrides the selected block."
-msgstr ""
-
-#: inc/admin-screens.php:161
+#: inc/admin-screens.php:160
 msgid "Other designs"
 msgstr ""
 
@@ -5703,11 +5420,11 @@ msgstr ""
 msgid "Our approach"
 msgstr ""
 
-#: inc/demos/gnnagency.php:109
+#: inc/demos/gnnagency.php:108
 msgid "Our first sketches usually repeat an assumption from the brief. Drawing six variations before opening the design file helps us see which parts of the idea are worth keeping."
 msgstr ""
 
-#: inc/demos/gnnpro.php:489
+#: inc/demos/gnnpro.php:488
 msgid "Our founders had led operations and transformation teams. They saw decisions lose momentum when the people who designed a change stepped away before it reached the teams doing the work."
 msgstr ""
 
@@ -5715,15 +5432,15 @@ msgstr ""
 msgid "Our interests span homes, workplaces, public buildings and interior environments. We value simple ideas, careful coordination and an honest use of materials."
 msgstr ""
 
-#: inc/demos/gnnpro.php:756
+#: inc/demos/gnnpro.php:755
 msgid "Our main office supports clients in London and southern England. Meetings by appointment."
 msgstr ""
 
-#: inc/demos/gnnpro.php:757
+#: inc/demos/gnnpro.php:756
 msgid "Our northern office supports clients across the region. Meetings by appointment."
 msgstr ""
 
-#: inc/demos/gnnpro.php:753
+#: inc/demos/gnnpro.php:752
 msgid "Our offices"
 msgstr ""
 
@@ -5731,7 +5448,7 @@ msgstr ""
 msgid "Our principles"
 msgstr ""
 
-#: inc/demo/demo-site.php:493
+#: inc/demo/demo-site.php:496
 msgid "Our services"
 msgstr ""
 
@@ -5739,15 +5456,15 @@ msgstr ""
 msgid "Our story"
 msgstr ""
 
-#: inc/demo/demo-site.php:493
+#: inc/demo/demo-site.php:496
 msgid "Our studio works across architecture, interior design and landscape. We stay close to each project through research, design development and coordination on site."
 msgstr ""
 
-#: inc/demo/demo-site.php:522
+#: inc/demo/demo-site.php:525
 msgid "Our team"
 msgstr ""
 
-#: inc/demos/gnnpro.php:428
+#: inc/demos/gnnpro.php:427
 msgid "Our work in numbers"
 msgstr ""
 
@@ -5755,7 +5472,7 @@ msgstr ""
 msgid "Outline"
 msgstr ""
 
-#: inc/admin-panel.php:1310
+#: inc/admin-panel.php:1316
 msgid "Outlined"
 msgstr ""
 
@@ -5773,15 +5490,15 @@ msgstr ""
 msgid "Overlay logo"
 msgstr ""
 
-#: inc/admin-panel.php:1126
+#: inc/admin-panel.php:1132
 msgid "Overlay title background color"
 msgstr ""
 
-#: inc/admin-panel.php:1127
+#: inc/admin-panel.php:1133
 msgid "Overlay title background opacity (%)"
 msgstr ""
 
-#: inc/admin-panel.php:1125
+#: inc/admin-panel.php:1131
 msgid "Overlay title font size (px)"
 msgstr ""
 
@@ -5789,7 +5506,7 @@ msgstr ""
 msgid "Overlays the header on the page only when the first section is a hero."
 msgstr ""
 
-#: inc/demos/gnnpro.php:311
+#: inc/demos/gnnpro.php:310
 msgid "Oversees delivery programmes and helps teams build the skills to run them."
 msgstr ""
 
@@ -5803,23 +5520,23 @@ msgstr ""
 msgid "Ownership"
 msgstr ""
 
-#: inc/demos/gnnpro.php:508
+#: inc/demos/gnnpro.php:507
 msgid "Ownership through handover"
 msgstr ""
 
-#: inc/workspace.php:229
+#: inc/workspace.php:234
 msgid "PHP version"
 msgstr ""
 
-#: inc/demo/demo-package-admin.php:123
+#: inc/demo/demo-package-admin.php:130
 msgid "Packages can contain scripts. Upload only packages from sources you trust."
 msgstr ""
 
-#: inc/demos/gnnagency.php:105
+#: inc/demos/gnnagency.php:104
 msgid "Packaging"
 msgstr ""
 
-#: inc/demos/gnnagency.php:396
+#: inc/demos/gnnagency.php:395
 msgid "Packaging selection, 2025"
 msgstr ""
 
@@ -5840,28 +5557,28 @@ msgstr ""
 msgid "Page architecture and editorial copy support"
 msgstr ""
 
-#: inc/admin-panel.php:1208
+#: inc/admin-panel.php:1214
 msgid "Page background"
 msgstr ""
 
-#: inc/admin-panel.php:1107
+#: inc/admin-panel.php:1113
 msgid "Page image alignment"
 msgstr ""
 
-#: inc/admin-panel.php:1098
+#: inc/admin-panel.php:1104
 msgid "Page image fit"
 msgstr ""
 
-#: inc/admin-panel.php:1094
+#: inc/admin-panel.php:1100
 msgid "Page image height (px)"
 msgstr ""
 
 #: 404.php:16
-#: inc/admin-panel.php:1137
+#: inc/admin-panel.php:1143
 msgid "Page not found"
 msgstr ""
 
-#: inc/admin-panel.php:1061
+#: inc/admin-panel.php:1067
 msgid "Page structure"
 msgstr ""
 
@@ -5870,7 +5587,7 @@ msgid "Page template"
 msgstr ""
 
 #: inc/admin-panel.php:833
-#: inc/admin-screens.php:16
+#: inc/admin-screens.php:15
 msgid "Page templates"
 msgstr ""
 
@@ -5889,7 +5606,7 @@ msgstr ""
 msgid "Paragraph (body text)"
 msgstr ""
 
-#: inc/demos/gnnpro.php:311
+#: inc/demos/gnnpro.php:310
 msgid "Partner, transformation"
 msgstr ""
 
@@ -5897,21 +5614,21 @@ msgstr ""
 msgid "Partners and clients"
 msgstr ""
 
-#: inc/authoring.php:434
-#: inc/authoring.php:444
-#: inc/authoring.php:468
+#: inc/authoring.php:358
+#: inc/authoring.php:368
+#: inc/authoring.php:392
 msgid "Passed"
 msgstr ""
 
-#: template-parts/hero-slider.php:77
+#: template-parts/hero-slider.php:81
 msgid "Pause slides"
 msgstr ""
 
-#: inc/demos/gnnpro.php:688
+#: inc/demos/gnnpro.php:687
 msgid "Pension and wellbeing"
 msgstr ""
 
-#: inc/demos/gnnpro.php:80
+#: inc/demos/gnnpro.php:79
 msgid "People crossing a glass atrium in an office tower"
 msgstr ""
 
@@ -5919,7 +5636,7 @@ msgstr ""
 msgid "People you will work with"
 msgstr ""
 
-#: inc/demos/gnnpro.php:284
+#: inc/demos/gnnpro.php:283
 msgid "Performance improvement"
 msgstr ""
 
@@ -5927,9 +5644,9 @@ msgstr ""
 msgid "Permanently delete selected demo drafts and their metadata instead of moving to Trash. This cannot be undone; a settings snapshot does not back up pages."
 msgstr ""
 
-#: inc/admin-panel.php:1564
-#: inc/admin-panel.php:1582
-#: inc/admin-panel.php:1614
+#: inc/admin-panel.php:1570
+#: inc/admin-panel.php:1588
+#: inc/admin-panel.php:1620
 msgid "Permission denied."
 msgstr ""
 
@@ -5942,7 +5659,7 @@ msgstr ""
 msgid "Phone"
 msgstr ""
 
-#: inc/demo/demo-site.php:346
+#: inc/demo/demo-site.php:349
 msgid "Physical samples and working models connect an early idea to the finished space. Testing junctions, textures and proportions together helps the team make deliberate decisions before construction begins."
 msgstr ""
 
@@ -5950,7 +5667,7 @@ msgstr ""
 msgid "Physical volume ring"
 msgstr ""
 
-#: inc/demos/gnnpro.php:157
+#: inc/demos/gnnpro.php:156
 msgid "Pick one group that can try the new way of working in a fortnight. Give it a clear success measure and name the person who can remove obstacles. Use the results to decide what to expand, what to adjust and what to stop before committing more capacity."
 msgstr ""
 
@@ -5958,7 +5675,7 @@ msgstr ""
 msgid "Placeholder article image"
 msgstr ""
 
-#: inc/admin-panel.php:1049
+#: inc/admin-panel.php:1055
 msgid "Placeholders: %year% and %site%. Leave empty for the default."
 msgstr ""
 
@@ -5975,11 +5692,11 @@ msgstr ""
 msgid "Plan"
 msgstr ""
 
-#: inc/demos/gnnagency.php:232
+#: inc/demos/gnnagency.php:231
 msgid "Plan a project"
 msgstr ""
 
-#: inc/demos/gnnpro.php:769
+#: inc/demos/gnnpro.php:768
 msgid "Plan an office visit."
 msgstr ""
 
@@ -5987,11 +5704,11 @@ msgstr ""
 msgid "Plan and collaborate"
 msgstr ""
 
-#: inc/demos/gnnpro.php:582
+#: inc/demos/gnnpro.php:581
 msgid "Plan and deliver a defined programme together, with milestones and a joint handover."
 msgstr ""
 
-#: inc/demos/gnnpro.php:683
+#: inc/demos/gnnpro.php:682
 msgid "Plan office, client and home days with your team around the work you need to do together."
 msgstr ""
 
@@ -6003,7 +5720,7 @@ msgstr ""
 msgid "Planning something similar?"
 msgstr ""
 
-#: inc/demos/gnnpro.php:156
+#: inc/demos/gnnpro.php:155
 msgid "Planning the first 90 days of change"
 msgstr ""
 
@@ -6011,12 +5728,12 @@ msgstr ""
 msgid "Platform uptime SLA"
 msgstr ""
 
-#: inc/admin-screens.php:277
+#: inc/admin-screens.php:276
 msgid "Plugin download unavailable."
 msgstr ""
 
 #: inc/admin-panel.php:837
-#: inc/admin-screens.php:19
+#: inc/admin-screens.php:18
 #: inc/admin-start.php:84
 msgid "Plugins"
 msgstr ""
@@ -6025,13 +5742,13 @@ msgstr ""
 msgid "Popular right now"
 msgstr ""
 
-#: inc/admin-panel.php:1419
+#: inc/admin-panel.php:1425
 msgid "Portable design profile (no site identity or code)"
 msgstr ""
 
-#: inc/content-modules.php:18
-#: inc/content-modules.php:20
-#: inc/content-modules.php:526
+#: inc/starter-layouts.php:28
+#: inc/demos/gnnagency.php:328
+#: inc/sections/content.php:363
 msgid "Portfolio"
 msgstr ""
 
@@ -6092,7 +5809,7 @@ msgstr ""
 msgid "Practical support for every stage of your business."
 msgstr ""
 
-#: inc/demos/gnnpro.php:715
+#: inc/demos/gnnpro.php:714
 msgid "Practical ways to set a baseline, organise change and make progress visible to the people doing the work."
 msgstr ""
 
@@ -6118,7 +5835,7 @@ msgstr ""
 msgid "Preload theme fonts"
 msgstr ""
 
-#: inc/demos/gnnagency.php:291
+#: inc/demos/gnnagency.php:290
 msgid "Prepare the assets, test the rollout and walk your team through the handover."
 msgstr ""
 
@@ -6130,7 +5847,7 @@ msgstr ""
 msgid "Preview device"
 msgstr ""
 
-#: inc/admin-panel.php:1444
+#: inc/admin-panel.php:1450
 msgid "Preview import"
 msgstr ""
 
@@ -6138,20 +5855,15 @@ msgstr ""
 msgid "Preview installed design"
 msgstr ""
 
-#: inc/content-modules.php:740
-msgid "Previous product"
-msgstr ""
-
 #: inc/architecture.php:352
-#: inc/content-modules.php:717
 msgid "Previous project"
 msgstr ""
 
-#: template-parts/hero-slider.php:74
+#: template-parts/hero-slider.php:78
 msgid "Previous slide"
 msgstr ""
 
-#: inc/authoring.php:95
+#: inc/authoring.php:19
 #: inc/demos/gnnonepage.php:43
 #: inc/sections/pricing.php:98
 msgid "Pricing"
@@ -6162,7 +5874,7 @@ msgid "Pricing plans"
 msgstr ""
 
 #: inc/design-system.php:289
-#: inc/header/render.php:199
+#: inc/header/render.php:198
 msgid "Primary"
 msgstr ""
 
@@ -6174,12 +5886,12 @@ msgstr ""
 msgid "Primary menu"
 msgstr ""
 
-#: inc/admin-panel.php:1216
+#: inc/admin-panel.php:1222
 #: inc/workspace.php:188
 msgid "Primary text"
 msgstr ""
 
-#: inc/demos/gnnagency.php:83
+#: inc/demos/gnnagency.php:82
 msgid "Print pieces from the Silt Assembly identity laid side by side"
 msgstr ""
 
@@ -6195,12 +5907,11 @@ msgstr ""
 msgid "Priority response times"
 msgstr ""
 
-#: inc/demos/gnnagency.php:374
+#: inc/demos/gnnagency.php:373
 #: inc/sections/services.php:722
 msgid "Process"
 msgstr ""
 
-#: inc/content-modules.php:66
 #: template-parts/content-search.php:11
 msgid "Product"
 msgstr ""
@@ -6209,48 +5920,29 @@ msgstr ""
 msgid "Product catalog"
 msgstr ""
 
-#: inc/class-gnn-elementor-module.php:138
-#: inc/content-modules.php:91
-#: inc/content-modules.php:599
+#: inc/sections/shop.php:283
 msgid "Product categories"
 msgstr ""
 
-#: inc/class-gnn-elementor-module.php:102
-msgid "Product category"
-msgstr ""
-
-#: single-gnn_product.php:21
-#: inc/content-modules.php:306
+#: single-gnn_product.php:26
 msgid "Product code"
-msgstr ""
-
-#: inc/content-modules.php:739
-msgid "Product navigation"
-msgstr ""
-
-#: inc/content-modules.php:619
-msgid "Product pages"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:183
-msgid "Product selection"
 msgstr ""
 
 #: inc/sections/content.php:327
 msgid "Product showcase"
 msgstr ""
 
-#: inc/class-gnn-elementor-module.php:137
-#: inc/content-modules.php:63
-#: inc/content-modules.php:65
+#: inc/site-platform.php:28
+#: inc/site-platform.php:146
+#: inc/header/config.php:26
 msgid "Products"
 msgstr ""
 
-#: inc/admin-panel.php:1132
+#: inc/admin-panel.php:1138
 msgid "Products per page"
 msgstr ""
 
-#: inc/authoring.php:146
+#: inc/authoring.php:70
 #: inc/sections/pricing.php:118
 msgid "Professional"
 msgstr ""
@@ -6259,26 +5951,16 @@ msgstr ""
 msgid "Profile actions"
 msgstr ""
 
-#: inc/demos/gnnpro.php:639
+#: inc/demos/gnnpro.php:638
 msgid "Programme analyst"
 msgstr ""
 
-#: inc/content-modules.php:21
-msgid "Project"
-msgstr ""
-
-#: inc/demos/gnnagency.php:427
+#: inc/demos/gnnagency.php:426
 msgid "Project archive"
 msgstr ""
 
 #: inc/architecture.php:499
-#: inc/content-modules.php:46
-#: inc/content-modules.php:539
 msgid "Project categories"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:151
-msgid "Project category"
 msgstr ""
 
 #: inc/architecture.php:267
@@ -6291,43 +5973,25 @@ msgid "Project detail maximum width"
 msgstr ""
 
 #: inc/architecture.php:355
-#: inc/demo/demo-site.php:532
-#: inc/demos/gnnagency.php:573
+#: inc/demo/demo-site.php:535
+#: inc/demos/gnnagency.php:572
 msgid "Project enquiries"
 msgstr ""
 
-#: single-gnn_project.php:21
-#: inc/content-modules.php:297
+#: single-gnn_project.php:26
 msgid "Project location"
-msgstr ""
-
-#: inc/content-modules.php:716
-msgid "Project navigation"
 msgstr ""
 
 #: inc/starters.php:259
 msgid "Project overview"
 msgstr ""
 
-#: inc/content-modules.php:561
-msgid "Project pages"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:183
-msgid "Project selection"
-msgstr ""
-
 #: inc/architecture.php:340
 msgid "Project stage"
 msgstr ""
 
-#: single-gnn_project.php:22
-#: inc/content-modules.php:298
+#: single-gnn_project.php:27
 msgid "Project year"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:174
-msgid "Project, product or album"
 msgstr ""
 
 #: inc/site-platform.php:27
@@ -6386,7 +6050,7 @@ msgstr ""
 msgid "Publish your first article"
 msgstr ""
 
-#: inc/demos/gnnpro.php:717
+#: inc/demos/gnnpro.php:716
 msgid "Put an idea to work."
 msgstr ""
 
@@ -6418,7 +6082,7 @@ msgstr ""
 msgid "Questions"
 msgstr ""
 
-#: inc/demos/gnnpro.php:592
+#: inc/demos/gnnpro.php:591
 msgid "Questions before we start"
 msgstr ""
 
@@ -6426,11 +6090,11 @@ msgstr ""
 msgid "Quote cards"
 msgstr ""
 
-#: inc/authoring.php:413
+#: inc/authoring.php:337
 msgid "REST API"
 msgstr ""
 
-#: inc/admin-panel.php:1345
+#: inc/admin-panel.php:1351
 msgid "Raw JS, printed inside a <script> tag in <head>. Requires the unfiltered_html capability."
 msgstr ""
 
@@ -6442,7 +6106,7 @@ msgstr ""
 msgid "Reach us directly using the details below or send a message through your contact form."
 msgstr ""
 
-#: inc/demos/gnnpro.php:466
+#: inc/demos/gnnpro.php:465
 msgid "Read all insights"
 msgstr ""
 
@@ -6451,7 +6115,7 @@ msgstr ""
 msgid "Read article"
 msgstr ""
 
-#: inc/demo/demo-site.php:497
+#: inc/demo/demo-site.php:500
 #: inc/templates/architecture.php:106
 msgid "Read story"
 msgstr ""
@@ -6460,7 +6124,7 @@ msgstr ""
 msgid "Read the full article for details."
 msgstr ""
 
-#: inc/demos/gnnagency.php:409
+#: inc/demos/gnnagency.php:408
 msgid "Read the journal"
 msgstr ""
 
@@ -6476,7 +6140,7 @@ msgstr ""
 msgid "Ready to talk it through?"
 msgstr ""
 
-#: inc/admin-screens.php:110
+#: inc/admin-screens.php:109
 msgid "Ready-made site"
 msgstr ""
 
@@ -6485,7 +6149,7 @@ msgstr ""
 msgid "Ready-made sites"
 msgstr ""
 
-#: inc/workspace.php:375
+#: inc/workspace.php:380
 msgid "Ready-made sites use Elementor Free. Install or activate it before importing a design. Nothing is installed automatically."
 msgstr ""
 
@@ -6497,11 +6161,11 @@ msgstr ""
 msgid "Realistic schedules produce better work than rushed sprints and late surprises."
 msgstr ""
 
-#: inc/demos/gnnpro.php:688
+#: inc/demos/gnnpro.php:687
 msgid "Receive employer pension contributions and access to confidential wellbeing support."
 msgstr ""
 
-#: inc/workspace.php:265
+#: inc/workspace.php:270
 msgid "Recent configuration changes"
 msgstr ""
 
@@ -6515,7 +6179,7 @@ msgstr ""
 msgid "Recent projects"
 msgstr ""
 
-#: inc/demos/gnnagency.php:392
+#: inc/demos/gnnagency.php:391
 msgid "Recognition"
 msgstr ""
 
@@ -6523,29 +6187,29 @@ msgstr ""
 msgid "Recommended"
 msgstr ""
 
-#: inc/demos/gnnpro.php:149
+#: inc/demos/gnnpro.php:148
 msgid "Record who made each decision, what evidence they had and when they will revisit it. After a quarter, look for decisions that repeatedly stall at the same level. That pattern tells you where to clarify authority or bring better evidence into the room."
 msgstr ""
 
-#: inc/workspace.php:256
+#: inc/workspace.php:261
 msgid "Recovery actions"
 msgstr ""
 
 #: inc/workspace.php:124
-#: inc/workspace.php:232
-#: inc/workspace.php:253
+#: inc/workspace.php:237
+#: inc/workspace.php:258
 msgid "Recovery snapshots"
 msgstr ""
 
-#: inc/authoring.php:94
+#: inc/authoring.php:18
 msgid "References"
 msgstr ""
 
-#: inc/admin-panel.php:1480
+#: inc/admin-panel.php:1486
 msgid "Refresh Elementor templates"
 msgstr ""
 
-#: inc/admin-panel.php:1474
+#: inc/admin-panel.php:1480
 msgid "Refresh untouched GNN Saved Templates and add missing sections. Your edited templates and their IDs are preserved. Legacy templates without a baseline are preserved."
 msgstr ""
 
@@ -6553,25 +6217,16 @@ msgstr ""
 msgid "Refundable at any time before dispatch. No subscriptions or hidden software fees."
 msgstr ""
 
-#: inc/class-gnn-elementor-module.php:221
-msgid "Related products"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:221
-msgid "Related projects"
-msgstr ""
-
-#: inc/workspace.php:264
+#: inc/workspace.php:269
 msgid "Release abandoned settings lock"
 msgstr ""
 
-#: inc/admin-panel.php:975
+#: inc/admin-panel.php:981
 msgid "Remember each visitor's choice"
 msgstr ""
 
 #: inc/admin-panel.php:494
-#: inc/platform.php:582
-#: inc/slider.php:156
+#: inc/platform.php:590
 msgid "Remove"
 msgstr ""
 
@@ -6596,15 +6251,15 @@ msgstr ""
 msgid "Remove upload folder symlinks before resetting."
 msgstr ""
 
-#: inc/demos/gnnagency.php:526
+#: inc/demos/gnnagency.php:525
 msgid "Remy Wrenfield"
 msgstr ""
 
-#: inc/demos/gnnpro.php:374
+#: inc/demos/gnnpro.php:373
 msgid "Repeat client engagements"
 msgstr ""
 
-#: inc/demos/gnnpro.php:88
+#: inc/demos/gnnpro.php:87
 msgid "Repeating bays across a glass office facade"
 msgstr ""
 
@@ -6632,15 +6287,15 @@ msgstr ""
 msgid "Replace this introduction with a short summary of what you offer and who it helps."
 msgstr ""
 
-#: inc/authoring.php:212
+#: inc/authoring.php:136
 msgid "Request a quote"
 msgstr ""
 
-#: inc/admin-screens.php:217
+#: inc/admin-screens.php:216
 msgid "Required for ready-made sites."
 msgstr ""
 
-#: inc/workspace.php:375
+#: inc/workspace.php:380
 msgid "Required plugins"
 msgstr ""
 
@@ -6660,7 +6315,7 @@ msgstr ""
 msgid "Reserve or send a note"
 msgstr ""
 
-#: inc/demos/gnnpro.php:583
+#: inc/demos/gnnpro.php:582
 msgid "Reserve regular time with a partner to test decisions and review outcomes."
 msgstr ""
 
@@ -6672,7 +6327,7 @@ msgstr ""
 msgid "Reset WordPress"
 msgstr ""
 
-#: inc/admin-panel.php:1457
+#: inc/admin-panel.php:1463
 msgid "Reset all GNN Theme settings to defaults?"
 msgstr ""
 
@@ -6696,8 +6351,8 @@ msgstr ""
 msgid "Reset presentation settings when applying a new profile. Identity, integrations, customer code and central content are preserved. A configuration snapshot is created first."
 msgstr ""
 
-#: inc/admin-panel.php:1450
-#: inc/admin-panel.php:1453
+#: inc/admin-panel.php:1456
+#: inc/admin-panel.php:1459
 msgid "Reset settings"
 msgstr ""
 
@@ -6705,7 +6360,7 @@ msgstr ""
 msgid "Reset stopped. Check the server and retry."
 msgstr ""
 
-#: inc/admin-panel.php:1463
+#: inc/admin-panel.php:1469
 msgid "Reset to defaults"
 msgstr ""
 
@@ -6715,7 +6370,7 @@ msgstr ""
 msgid "Residential"
 msgstr ""
 
-#: inc/demo/demo-site.php:501
+#: inc/demo/demo-site.php:504
 #: inc/templates/architecture.php:294
 msgid "Residential architecture, interiors and shared spaces. Explore the projects by category."
 msgstr ""
@@ -6724,7 +6379,7 @@ msgstr ""
 msgid "Residential building with planted terraces"
 msgstr ""
 
-#: inc/demo/demo-site.php:224
+#: inc/demo/demo-site.php:227
 msgid "Residential towers"
 msgstr ""
 
@@ -6744,7 +6399,7 @@ msgstr ""
 msgid "Restore"
 msgstr ""
 
-#: inc/admin-panel.php:1454
+#: inc/admin-panel.php:1460
 msgid "Restore panel settings, accent color, default mode and footer legal text. Site icon and update preferences are preserved. This cannot be undone."
 msgstr ""
 
@@ -6752,7 +6407,7 @@ msgstr ""
 msgid "Restore the Architecture starter home from Trash before adding missing pages."
 msgstr ""
 
-#: inc/workspace.php:257
+#: inc/workspace.php:262
 msgid "Restore this configuration"
 msgstr ""
 
@@ -6764,12 +6419,11 @@ msgstr ""
 msgid "Retail"
 msgstr ""
 
-#: inc/admin-screens.php:69
+#: inc/admin-screens.php:68
 msgid "Retry"
 msgstr ""
 
-#: inc/admin-panel.php:933
-#: inc/layout-system.php:18
+#: inc/admin-panel.php:935
 msgid "Reusable blocks"
 msgstr ""
 
@@ -6781,7 +6435,7 @@ msgstr ""
 msgid "Reusable header"
 msgstr ""
 
-#: inc/admin-panel.php:982
+#: inc/admin-panel.php:988
 msgid "Reveal blocks on scroll"
 msgstr ""
 
@@ -6793,7 +6447,7 @@ msgstr ""
 msgid "Review & optimisation"
 msgstr ""
 
-#: inc/workspace.php:306
+#: inc/workspace.php:311
 msgid "Review and confirm the operation first."
 msgstr ""
 
@@ -6820,7 +6474,7 @@ msgstr ""
 msgid "Right Sidebar"
 msgstr ""
 
-#: inc/demos/gnnpro.php:85
+#: inc/demos/gnnpro.php:84
 msgid "Robotic equipment on a manufacturing line"
 msgstr ""
 
@@ -6839,15 +6493,15 @@ msgstr ""
 msgid "Rooms planned around daily use, light and materials."
 msgstr ""
 
-#: inc/admin-panel.php:1311
+#: inc/admin-panel.php:1317
 msgid "Rounded"
 msgstr ""
 
-#: inc/authoring.php:463
+#: inc/authoring.php:387
 msgid "Run checks"
 msgstr ""
 
-#: inc/demos/gnnpro.php:455
+#: inc/demos/gnnpro.php:454
 msgid "Run the work with your teams and review progress against the baseline."
 msgstr ""
 
@@ -6863,18 +6517,18 @@ msgstr ""
 msgid "Saturday – Sunday"
 msgstr ""
 
-#: inc/admin-panel.php:1530
+#: inc/admin-panel.php:1536
 #: inc/admin-screens.php:371
 #: inc/admin-screens.php:470
 msgid "Save"
 msgstr ""
 
 #: inc/admin-panel.php:873
-#: inc/admin-panel.php:1361
+#: inc/admin-panel.php:1367
 msgid "Save Settings"
 msgstr ""
 
-#: inc/workspace.php:220
+#: inc/workspace.php:225
 msgid "Save assigned settings"
 msgstr ""
 
@@ -6886,7 +6540,7 @@ msgstr ""
 msgid "Saving settings…"
 msgstr ""
 
-#: inc/authoring.php:207
+#: inc/authoring.php:131
 msgid "Schedule"
 msgstr ""
 
@@ -6894,7 +6548,7 @@ msgstr ""
 msgid "Scheduled review sessions"
 msgstr ""
 
-#: inc/authoring.php:199
+#: inc/authoring.php:123
 msgid "Scope"
 msgstr ""
 
@@ -6902,11 +6556,11 @@ msgstr ""
 msgid "Scope WooCommerce assets to pages that need them"
 msgstr ""
 
-#: inc/demos/gnnpro.php:605
+#: inc/demos/gnnpro.php:604
 msgid "Scope the work with us."
 msgstr ""
 
-#: inc/demos/gnnagency.php:397
+#: inc/demos/gnnagency.php:396
 msgid "Screen and type showcase"
 msgstr ""
 
@@ -6943,8 +6597,8 @@ msgstr ""
 msgid "Search scope"
 msgstr ""
 
-#: inc/admin-panel.php:945
-#: inc/admin-panel.php:945
+#: inc/admin-panel.php:951
+#: inc/admin-panel.php:951
 msgid "Search settings…"
 msgstr ""
 
@@ -6968,7 +6622,7 @@ msgstr ""
 msgid "Secondary text"
 msgstr ""
 
-#: inc/authoring.php:333
+#: inc/authoring.php:257
 msgid "Section library"
 msgstr ""
 
@@ -6976,7 +6630,7 @@ msgstr ""
 msgid "Section spacing"
 msgstr ""
 
-#: inc/demos/gnnpro.php:417
+#: inc/demos/gnnpro.php:416
 msgid "Sectors we serve"
 msgstr ""
 
@@ -6984,7 +6638,7 @@ msgstr ""
 msgid "Secure payment"
 msgstr ""
 
-#: inc/demos/gnnpro.php:612
+#: inc/demos/gnnpro.php:611
 msgid "See how clients in four sectors improved the way they operate, from shortening a financial close to moving critical workloads."
 msgstr ""
 
@@ -6996,17 +6650,8 @@ msgstr ""
 msgid "Select"
 msgstr ""
 
-#: inc/content-modules.php:670
-msgid "Select an album or publish projects with gallery images to populate this collection."
-msgstr ""
-
 #: inc/admin-panel.php:490
-#: inc/slider.php:155
 msgid "Select image"
-msgstr ""
-
-#: inc/content-modules.php:294
-msgid "Select images in display order. Removing a selection never deletes media from the library."
 msgstr ""
 
 #: inc/starter-maintenance.php:158
@@ -7017,7 +6662,7 @@ msgstr ""
 msgid "Select the unchanged demo drafts you want to remove."
 msgstr ""
 
-#: inc/demo/demo-site.php:478
+#: inc/demo/demo-site.php:481
 #: inc/demos/gnndefault.php:877
 msgid "Selected projects"
 msgstr ""
@@ -7028,7 +6673,7 @@ msgstr ""
 msgid "Selected work"
 msgstr ""
 
-#: inc/demos/gnnagency.php:329
+#: inc/demos/gnnagency.php:328
 msgid "Selected work."
 msgstr ""
 
@@ -7037,7 +6682,7 @@ msgid "Self-sufficiency"
 msgstr ""
 
 #: inc/demos/gnndefault.php:1004
-#: inc/demos/gnnpro.php:745
+#: inc/demos/gnnpro.php:744
 #: inc/sections/cta.php:202
 msgid "Send a message"
 msgstr ""
@@ -7046,28 +6691,28 @@ msgstr ""
 msgid "Send a short note about your timeline and goals and we will suggest a sensible starting point."
 msgstr ""
 
-#: inc/demos/gnnpro.php:636
+#: inc/demos/gnnpro.php:635
 msgid "Senior consultant"
 msgstr ""
 
-#: inc/workspace.php:271
+#: inc/workspace.php:276
 msgid "Sensitive field values are never included in the change log or support summary."
 msgstr ""
 
-#: inc/admin-screens.php:72
+#: inc/admin-screens.php:71
 msgid "Server busy. Waiting to continue…"
 msgstr ""
 
-#: inc/admin-screens.php:73
+#: inc/admin-screens.php:72
 msgid "Server connection interrupted. Retry to continue."
 msgstr ""
 
-#: inc/demos/gnnpro.php:84
+#: inc/demos/gnnpro.php:83
 msgid "Server racks lining a data centre aisle"
 msgstr ""
 
 #: inc/architecture.php:389
-#: inc/authoring.php:92
+#: inc/authoring.php:16
 #: inc/starter-editors.php:333
 msgid "Services"
 msgstr ""
@@ -7080,12 +6725,8 @@ msgstr ""
 msgid "Services tailored to your goals"
 msgstr ""
 
-#: inc/demos/gnnpro.php:152
+#: inc/demos/gnnpro.php:151
 msgid "Set a baseline your teams can agree on"
-msgstr ""
-
-#: inc/slider.php:38
-msgid "Set background image"
 msgstr ""
 
 #: inc/admin-start.php:42
@@ -7096,12 +6737,8 @@ msgstr ""
 msgid "Set size to 0 to inherit. Letter spacing starts at 0."
 msgstr ""
 
-#: inc/demos/gnnagency.php:289
+#: inc/demos/gnnagency.php:288
 msgid "Set the creative direction and agree how we will judge the work."
-msgstr ""
-
-#: inc/slider.php:149
-msgid "Set the main image in Featured Image. The optional 2× image is used on high-density screens."
 msgstr ""
 
 #: inc/admin-start.php:112
@@ -7112,7 +6749,7 @@ msgstr ""
 msgid "Setting groups"
 msgstr ""
 
-#: inc/admin-panel.php:1443
+#: inc/admin-panel.php:1449
 msgid "Settings JSON file"
 msgstr ""
 
@@ -7128,7 +6765,7 @@ msgstr ""
 msgid "Settings changed after this form was opened. Your changes were not applied. Reload the latest settings before trying again."
 msgstr ""
 
-#: inc/demo/demo-reset.php:137
+#: inc/demo/demo-reset.php:140
 msgid "Settings changed. Reload and try again."
 msgstr ""
 
@@ -7140,11 +6777,11 @@ msgstr ""
 msgid "Settings exceed the 1 MB limit. Nothing was changed."
 msgstr ""
 
-#: inc/admin-panel.php:1690
+#: inc/admin-panel.php:1696
 msgid "Settings imported successfully."
 msgstr ""
 
-#: inc/admin-panel.php:1692
+#: inc/admin-panel.php:1698
 msgid "Settings reset to defaults."
 msgstr ""
 
@@ -7179,7 +6816,7 @@ msgstr ""
 msgid "Shaped in clay before a circuit was drawn."
 msgstr ""
 
-#: inc/admin-panel.php:1270
+#: inc/admin-panel.php:1276
 msgid "Shapes and spacing"
 msgstr ""
 
@@ -7187,7 +6824,7 @@ msgstr ""
 msgid "Share a short outline of what you are planning. We reply within one working day."
 msgstr ""
 
-#: inc/demos/gnnpro.php:605
+#: inc/demos/gnnpro.php:604
 msgid "Share what is changing and when you need to decide. We can recommend a starting point."
 msgstr ""
 
@@ -7195,16 +6832,11 @@ msgstr ""
 msgid "Share your goals and timeline through the contact page. We review your request and suggest the next step."
 msgstr ""
 
-#: inc/class-gnn-elementor-block.php:31
-#: inc/class-gnn-elementor-block.php:47
-msgid "Shared block"
-msgstr ""
-
-#: inc/authoring.php:442
+#: inc/authoring.php:366
 msgid "Shared block preview"
 msgstr ""
 
-#: inc/admin-panel.php:1312
+#: inc/admin-panel.php:1318
 msgid "Sharp"
 msgstr ""
 
@@ -7218,7 +6850,7 @@ msgstr ""
 msgid "Shop by category"
 msgstr ""
 
-#: inc/admin-panel.php:1131
+#: inc/admin-panel.php:1137
 msgid "Shop columns"
 msgstr ""
 
@@ -7234,15 +6866,15 @@ msgstr ""
 msgid "Short articles on planning, design and running a clear business website."
 msgstr ""
 
-#: inc/demos/gnnpro.php:285
+#: inc/demos/gnnpro.php:284
 msgid "Shorten cycle times and free capacity in the processes you already run."
 msgstr ""
 
-#: inc/demos/gnnpro.php:408
+#: inc/demos/gnnpro.php:407
 msgid "Shorter referral-to-triage time across four hospitals"
 msgstr ""
 
-#: inc/demos/gnnagency.php:395
+#: inc/demos/gnnagency.php:394
 msgid "Shortlist, 2025"
 msgstr ""
 
@@ -7251,7 +6883,7 @@ msgstr ""
 msgid "Show"
 msgstr ""
 
-#: inc/admin-panel.php:1139
+#: inc/admin-panel.php:1145
 msgid "Show a search box on the 404 page"
 msgstr ""
 
@@ -7267,40 +6899,36 @@ msgstr ""
 msgid "Show card excerpts"
 msgstr ""
 
-#: inc/class-gnn-elementor-module.php:124
-msgid "Show category filters"
-msgstr ""
-
 #: inc/platform.php:43
 msgid "Show contact information in the header"
 msgstr ""
 
-#: inc/admin-panel.php:1015
+#: inc/admin-panel.php:1021
 #: inc/platform.php:61
 msgid "Show footer brand"
 msgstr ""
 
-#: inc/admin-panel.php:1035
+#: inc/admin-panel.php:1041
 #: inc/platform.php:63
 msgid "Show footer columns"
 msgstr ""
 
-#: inc/admin-panel.php:1036
+#: inc/admin-panel.php:1042
 #: inc/platform.php:64
 msgid "Show footer contact details"
 msgstr ""
 
-#: inc/admin-panel.php:1047
+#: inc/admin-panel.php:1053
 #: inc/platform.php:65
 msgid "Show footer copyright"
 msgstr ""
 
-#: inc/admin-panel.php:1050
+#: inc/admin-panel.php:1056
 #: inc/platform.php:66
 msgid "Show footer legal text"
 msgstr ""
 
-#: inc/admin-panel.php:1033
+#: inc/admin-panel.php:1039
 #: inc/platform.php:62
 msgid "Show footer tagline"
 msgstr ""
@@ -7333,7 +6961,7 @@ msgstr ""
 msgid "Show search field in the header"
 msgstr ""
 
-#: inc/admin-panel.php:1011
+#: inc/admin-panel.php:1017
 #: inc/platform.php:59
 msgid "Show shared footer"
 msgstr ""
@@ -7358,24 +6986,24 @@ msgstr ""
 msgid "Show the language switcher when supported"
 msgstr ""
 
-#: inc/admin-panel.php:1122
+#: inc/admin-panel.php:1128
 msgid "Show the page title centered inside the featured image"
 msgstr ""
 
-#: inc/demos/gnnagency.php:507
+#: inc/demos/gnnagency.php:506
 msgid "Show the work early"
 msgstr ""
 
-#: inc/admin-panel.php:981
+#: inc/admin-panel.php:987
 msgid "Show the “Scroll to top” button"
 msgstr ""
 
-#: inc/admin-panel.php:1012
+#: inc/admin-panel.php:1018
 #: inc/platform.php:60
 msgid "Show theme footer with shared footer"
 msgstr ""
 
-#: inc/admin-panel.php:1051
+#: inc/admin-panel.php:1057
 msgid "Shown bottom-right in the footer. Leave empty to hide."
 msgstr ""
 
@@ -7412,15 +7040,15 @@ msgstr ""
 msgid "Sidebar"
 msgstr ""
 
-#: inc/admin-panel.php:1088
+#: inc/admin-panel.php:1094
 msgid "Sidebar column width."
 msgstr ""
 
-#: inc/admin-panel.php:1088
+#: inc/admin-panel.php:1094
 msgid "Sidebar width (px)"
 msgstr ""
 
-#: inc/demos/gnnagency.php:102
+#: inc/demos/gnnagency.php:101
 msgid "Silt Assembly"
 msgstr ""
 
@@ -7444,7 +7072,7 @@ msgstr ""
 msgid "Single column"
 msgstr ""
 
-#: inc/admin-panel.php:1161
+#: inc/admin-panel.php:1167
 #: inc/platform.php:485
 msgid "Single featured image"
 msgstr ""
@@ -7461,7 +7089,7 @@ msgstr ""
 msgid "Single image sizing"
 msgstr ""
 
-#: inc/integrations.php:185
+#: inc/integrations.php:136
 msgid "Single language"
 msgstr ""
 
@@ -7481,17 +7109,9 @@ msgstr ""
 msgid "Single post header override"
 msgstr ""
 
-#: inc/admin-panel.php:1158
+#: inc/admin-panel.php:1164
 #: inc/platform.php:484
 msgid "Single post layout and details"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:153
-msgid "Single product"
-msgstr ""
-
-#: inc/class-gnn-elementor-module.php:152
-msgid "Single project"
 msgstr ""
 
 #: inc/admin-panel.php:921
@@ -7499,7 +7119,7 @@ msgstr ""
 msgid "Site"
 msgstr ""
 
-#: inc/admin-panel.php:1000
+#: inc/admin-panel.php:1006
 #: inc/platform.php:164
 msgid "Site design"
 msgstr ""
@@ -7512,7 +7132,7 @@ msgstr ""
 msgid "Site layout"
 msgstr ""
 
-#: inc/layout-system.php:183
+#: inc/layout-system.php:69
 msgid "Site layout overrides"
 msgstr ""
 
@@ -7520,11 +7140,11 @@ msgstr ""
 msgid "Site platform"
 msgstr ""
 
-#: inc/authoring.php:412
+#: inc/authoring.php:336
 msgid "Site response"
 msgstr ""
 
-#: inc/admin-panel.php:1420
+#: inc/admin-panel.php:1426
 msgid "Site settings (includes private configuration)"
 msgstr ""
 
@@ -7536,11 +7156,11 @@ msgstr ""
 msgid "Site title"
 msgstr ""
 
-#: inc/demos/gnnagency.php:382
+#: inc/demos/gnnagency.php:381
 msgid "Six people. One room."
 msgstr ""
 
-#: inc/demos/gnnagency.php:109
+#: inc/demos/gnnagency.php:108
 msgid "Sketching past the obvious"
 msgstr ""
 
@@ -7548,16 +7168,7 @@ msgstr ""
 msgid "Skip to content"
 msgstr ""
 
-#: inc/slider.php:30
-msgid "Slide"
-msgstr ""
-
-#: inc/slider.php:129
-msgid "Slide Details"
-msgstr ""
-
-#: inc/admin-panel.php:934
-#: inc/slider.php:35
+#: inc/admin-panel.php:938
 msgid "Slider"
 msgstr ""
 
@@ -7577,10 +7188,6 @@ msgstr ""
 msgid "Slider group"
 msgstr ""
 
-#: inc/layout-system.php:38
-msgid "Slider groups"
-msgstr ""
-
 #: inc/platform.php:141
 msgid "Slider source"
 msgstr ""
@@ -7589,15 +7196,15 @@ msgstr ""
 msgid "Slow the Heartbeat API to 60s"
 msgstr ""
 
-#: inc/demos/gnnpro.php:666
+#: inc/demos/gnnpro.php:665
 msgid "Small teams, shared ownership."
 msgstr ""
 
-#: inc/demos/gnnagency.php:82
+#: inc/demos/gnnagency.php:81
 msgid "Smartphone displaying the cycling app interface"
 msgstr ""
 
-#: inc/admin-panel.php:980
+#: inc/admin-panel.php:986
 msgid "Smooth scroll for anchor links"
 msgstr ""
 
@@ -7621,12 +7228,8 @@ msgstr ""
 msgid "Solid: filled background. Glass: see-through with blur. Transparent: no background."
 msgstr ""
 
-#: inc/admin-panel.php:1694
+#: inc/admin-panel.php:1700
 msgid "Some Elementor templates could not be saved. Please retry."
-msgstr ""
-
-#: inc/layout-system.php:81
-msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
 #: inc/blog.php:44
@@ -7639,11 +7242,11 @@ msgstr ""
 msgid "Space. Light. Life."
 msgstr ""
 
-#: inc/demo/demo-site.php:475
+#: inc/demo/demo-site.php:478
 msgid "Spaces for the way we live."
 msgstr ""
 
-#: inc/demo/demo-site.php:292
+#: inc/demo/demo-site.php:295
 msgid "Spaces, details and the work behind each project."
 msgstr ""
 
@@ -7655,7 +7258,7 @@ msgstr ""
 msgid "Spatial identity, signage and e-commerce storefront for an independent homewares shop."
 msgstr ""
 
-#: inc/demos/gnnpro.php:373
+#: inc/demos/gnnpro.php:372
 msgid "Specialist advisers"
 msgstr ""
 
@@ -7716,12 +7319,12 @@ msgstr ""
 msgid "Start a conversation"
 msgstr ""
 
-#: inc/demo/demo-site.php:466
+#: inc/demo/demo-site.php:469
 #: inc/templates/architecture.php:67
 msgid "Start a project"
 msgstr ""
 
-#: inc/admin-screens.php:111
+#: inc/admin-screens.php:110
 msgid "Start from scratch"
 msgstr ""
 
@@ -7729,7 +7332,7 @@ msgstr ""
 msgid "Start with one room—choose Mist, Tone or Pour."
 msgstr ""
 
-#: inc/demos/gnnpro.php:153
+#: inc/demos/gnnpro.php:152
 msgid "Start with one unit of work and define exactly when the clock starts and stops. Sample a few real cases with the people who run the process. Comparing their readings before you set a target will surface local exceptions that an average can hide."
 msgstr ""
 
@@ -7775,10 +7378,6 @@ msgstr ""
 msgid "Stoneware product bottle displayed on a natural stone plinth"
 msgstr ""
 
-#: inc/class-gnn-elementor-module.php:134
-msgid "Store collection"
-msgstr ""
-
 #: inc/sections/shop.php:322
 msgid "Store highlights"
 msgstr ""
@@ -7787,9 +7386,9 @@ msgstr ""
 msgid "Story"
 msgstr ""
 
-#: inc/authoring.php:143
-#: inc/demos/gnnagency.php:241
-#: inc/demos/gnnpro.php:636
+#: inc/authoring.php:67
+#: inc/demos/gnnagency.php:240
+#: inc/demos/gnnpro.php:635
 msgid "Strategy"
 msgstr ""
 
@@ -7801,15 +7400,15 @@ msgstr ""
 msgid "Strategy and assessment"
 msgstr ""
 
-#: inc/demos/gnnpro.php:263
+#: inc/demos/gnnpro.php:262
 msgid "Strategy and growth"
 msgstr ""
 
-#: inc/demos/gnnpro.php:386
+#: inc/demos/gnnpro.php:385
 msgid "Strategy and operations consulting"
 msgstr ""
 
-#: inc/demos/gnnagency.php:364
+#: inc/demos/gnnagency.php:363
 msgid "Strategy ✳ Identity ✳ Digital ✳ Campaigns ✳ Motion"
 msgstr ""
 
@@ -7829,15 +7428,15 @@ msgstr ""
 
 #: inc/architecture.php:388
 #: inc/starter-editors.php:343
-#: inc/demos/gnnagency.php:72
+#: inc/demos/gnnagency.php:71
 msgid "Studio"
 msgstr ""
 
-#: inc/demo/demo-site.php:284
+#: inc/demo/demo-site.php:287
 msgid "Studio Journal"
 msgstr ""
 
-#: inc/demos/gnnagency.php:564
+#: inc/demos/gnnagency.php:563
 #: inc/demos/gnndefault.php:987
 msgid "Studio details"
 msgstr ""
@@ -7847,27 +7446,27 @@ msgstr ""
 msgid "Studio drawings and material samples"
 msgstr ""
 
-#: inc/demos/gnnagency.php:408
+#: inc/demos/gnnagency.php:407
 msgid "Studio notes."
 msgstr ""
 
-#: inc/demos/gnnagency.php:526
+#: inc/demos/gnnagency.php:525
 msgid "Studio producer"
 msgstr ""
 
-#: inc/demo/demo-site.php:537
+#: inc/demo/demo-site.php:540
 msgid "Studio visits by appointment."
 msgstr ""
 
-#: inc/demos/gnnagency.php:89
+#: inc/demos/gnnagency.php:88
 msgid "Studio wall covered with references and colour studies"
 msgstr ""
 
-#: inc/admin-panel.php:1249
+#: inc/admin-panel.php:1255
 msgid "Style %d"
 msgstr ""
 
-#: inc/admin-panel.php:1232
+#: inc/admin-panel.php:1238
 msgid "Style %d name"
 msgstr ""
 
@@ -7883,7 +7482,7 @@ msgstr ""
 msgid "Summarize a key service, product area or priority in one short sentence."
 msgstr ""
 
-#: inc/authoring.php:203
+#: inc/authoring.php:127
 msgid "Support"
 msgstr ""
 
@@ -7905,11 +7504,11 @@ msgstr ""
 msgid "Surface shadow"
 msgstr ""
 
-#: inc/admin-panel.php:1206
+#: inc/admin-panel.php:1212
 msgid "Surfaces"
 msgstr ""
 
-#: inc/demos/gnnagency.php:101
+#: inc/demos/gnnagency.php:100
 msgid "Switchback Index"
 msgstr ""
 
@@ -7950,16 +7549,16 @@ msgstr ""
 msgid "Tailored scope, dedicated coordination and ongoing advisory."
 msgstr ""
 
-#: inc/demos/gnnpro.php:686
+#: inc/demos/gnnpro.php:685
 msgid "Take 28 days of paid leave, plus local public holidays."
 msgstr ""
 
-#: inc/demos/gnnagency.php:524
+#: inc/demos/gnnagency.php:523
 msgid "Tari Vellstrand"
 msgstr ""
 
-#: inc/authoring.php:93
-#: inc/demos/gnnagency.php:518
+#: inc/authoring.php:17
+#: inc/demos/gnnagency.php:517
 #: inc/sections/pricing.php:298
 msgid "Team"
 msgstr ""
@@ -7968,9 +7567,9 @@ msgstr ""
 msgid "Team introduction"
 msgstr ""
 
-#: inc/authoring.php:144
-#: inc/authoring.php:144
-#: inc/authoring.php:144
+#: inc/authoring.php:68
+#: inc/authoring.php:68
+#: inc/authoring.php:68
 msgid "Team member"
 msgstr ""
 
@@ -7978,16 +7577,16 @@ msgstr ""
 msgid "Team members"
 msgstr ""
 
-#: inc/demos/gnnpro.php:667
+#: inc/demos/gnnpro.php:666
 msgid "Teams mix consultants, analysts and delivery leads. Everyone gets time with the client and sees how the work is used."
 msgstr ""
 
-#: inc/workspace.php:244
+#: inc/workspace.php:249
 msgid "Technical details"
 msgstr ""
 
-#: inc/demos/gnnpro.php:136
-#: inc/demos/gnnpro.php:360
+#: inc/demos/gnnpro.php:135
+#: inc/demos/gnnpro.php:359
 msgid "Technology"
 msgstr ""
 
@@ -8003,7 +7602,7 @@ msgstr ""
 msgid "Tell us about the place, the people who will use it and what you would like to create."
 msgstr ""
 
-#: inc/demo/demo-site.php:532
+#: inc/demo/demo-site.php:535
 msgid "Tell us about the place, the people who will use it and what you would like to create. We welcome conversations about new homes, shared buildings and interior spaces."
 msgstr ""
 
@@ -8015,7 +7614,7 @@ msgstr ""
 msgid "Tell us about your site, your brief and the possibilities you see."
 msgstr ""
 
-#: inc/demos/gnnpro.php:705
+#: inc/demos/gnnpro.php:704
 msgid "Tell us what kind of work you would like to do and where you are based."
 msgstr ""
 
@@ -8027,23 +7626,23 @@ msgstr ""
 msgid "Tell us what you are working on and we will suggest a practical next step."
 msgstr ""
 
-#: inc/demos/gnnpro.php:726
+#: inc/demos/gnnpro.php:725
 msgid "Tell us what you need to move forward."
 msgstr ""
 
-#: inc/demos/gnnpro.php:470
+#: inc/demos/gnnpro.php:469
 msgid "Tell us what your team needs to decide or deliver. We can help you frame the first step."
 msgstr ""
 
-#: inc/demos/gnnagency.php:574
+#: inc/demos/gnnagency.php:573
 msgid "Tell us what you’re making, when you need it and the budget range you have in mind. Share a brief if you have one."
 msgstr ""
 
-#: inc/demos/gnnagency.php:556
+#: inc/demos/gnnagency.php:555
 msgid "Tell us what’s next."
 msgstr ""
 
-#: inc/demos/gnnpro.php:717
+#: inc/demos/gnnpro.php:716
 msgid "Tell us where you want to apply it and what could get in the way."
 msgstr ""
 
@@ -8060,11 +7659,11 @@ msgstr ""
 msgid "Test space, light, material and the design direction."
 msgstr ""
 
-#: inc/demos/gnnagency.php:290
+#: inc/demos/gnnagency.php:289
 msgid "Test the idea in actual layouts, prototypes and production samples."
 msgstr ""
 
-#: inc/demos/gnnpro.php:454
+#: inc/demos/gnnpro.php:453
 msgid "Test the options and agree which trade-offs are worth making."
 msgstr ""
 
@@ -8076,18 +7675,18 @@ msgstr ""
 msgid "Testimonials"
 msgstr ""
 
-#: inc/admin-panel.php:1257
+#: inc/admin-panel.php:1263
 #: inc/design-system.php:292
 #: inc/site-platform.php:95
 msgid "Text"
 msgstr ""
 
-#: inc/admin-panel.php:1214
+#: inc/admin-panel.php:1220
 msgid "Text & Borders"
 msgstr ""
 
 #: inc/admin-panel.php:622
-#: inc/admin-panel.php:1021
+#: inc/admin-panel.php:1027
 msgid "Text (site title)"
 msgstr ""
 
@@ -8099,7 +7698,7 @@ msgstr ""
 msgid "Text color"
 msgstr ""
 
-#: inc/admin-panel.php:1198
+#: inc/admin-panel.php:1204
 msgid "Text on accent"
 msgstr ""
 
@@ -8107,7 +7706,7 @@ msgstr ""
 msgid "The Family"
 msgstr ""
 
-#: inc/demos/gnnpro.php:523
+#: inc/demos/gnnpro.php:522
 msgid "The Manchester team opens a base for clients across northern England."
 msgstr ""
 
@@ -8119,7 +7718,7 @@ msgstr ""
 msgid "The analytics ID is invalid. No settings were changed."
 msgstr ""
 
-#: inc/admin-screens.php:603
+#: inc/admin-screens.php:608
 msgid "The block role does not match this region."
 msgstr ""
 
@@ -8128,7 +7727,7 @@ msgstr ""
 msgid "The cleanup selection changed or contains protected content. Review the latest list."
 msgstr ""
 
-#: inc/demo/demo-package-import.php:195
+#: inc/demo/demo-package-import.php:198
 msgid "The demo package changed after it was checked. Installation stopped. Upload the package again."
 msgstr ""
 
@@ -8140,16 +7739,16 @@ msgstr ""
 msgid "The export scope is invalid."
 msgstr ""
 
-#: inc/demo/demo-package-admin.php:48
-#: inc/demo/demo-package-admin.php:60
+#: inc/demo/demo-package-admin.php:51
+#: inc/demo/demo-package-admin.php:63
 msgid "The file could not be uploaded. Check the upload limit and retry."
 msgstr ""
 
-#: inc/demos/gnnpro.php:520
+#: inc/demos/gnnpro.php:519
 msgid "The firm opens"
 msgstr ""
 
-#: inc/demos/gnnpro.php:521
+#: inc/demos/gnnpro.php:520
 msgid "The firm takes on its first multi-site patient flow programme."
 msgstr ""
 
@@ -8157,7 +7756,7 @@ msgstr ""
 msgid "The font list could not be loaded. Try again."
 msgstr ""
 
-#: inc/demos/gnnpro.php:520
+#: inc/demos/gnnpro.php:519
 msgid "The founding partners start an independent practice in London."
 msgstr ""
 
@@ -8165,7 +7764,7 @@ msgstr ""
 msgid "The full Series 01 collection for every room."
 msgstr ""
 
-#: inc/demo/demo-site.php:270
+#: inc/demo/demo-site.php:273
 msgid "The idea"
 msgstr ""
 
@@ -8173,15 +7772,15 @@ msgstr ""
 msgid "The idea behind the space."
 msgstr ""
 
-#: inc/admin-screens.php:210
+#: inc/admin-screens.php:209
 msgid "The installation has not finished. Continue from where it stopped."
 msgstr ""
 
-#: inc/workspace.php:253
+#: inc/workspace.php:258
 msgid "The last ten local configuration snapshots are retained. This does not replace a database/files backup. Recovery does not delete or roll back customer pages."
 msgstr ""
 
-#: inc/demos/gnnpro.php:81
+#: inc/demos/gnnpro.php:80
 msgid "The leadership team meeting around a conference table"
 msgstr ""
 
@@ -8194,11 +7793,11 @@ msgstr ""
 msgid "The media folder overlaps theme or plugin files."
 msgstr ""
 
-#: inc/admin-screens.php:71
+#: inc/admin-screens.php:70
 msgid "The operation stopped. Retry to continue."
 msgstr ""
 
-#: inc/demo/demo-package-import.php:398
+#: inc/demo/demo-package-import.php:401
 msgid "The package settings could not be applied."
 msgstr ""
 
@@ -8214,12 +7813,12 @@ msgstr ""
 msgid "The requested snapshot is no longer available."
 msgstr ""
 
-#: inc/demos/gnnagency.php:110
+#: inc/demos/gnnagency.php:109
 msgid "The same lime behaved differently on coated paper, uncoated stock, fabric, glass and screen. We kept a physical sample beside every proof and adjusted each surface on its own terms."
 msgstr ""
 
-#: inc/authoring.php:378
-#: inc/authoring.php:384
+#: inc/authoring.php:302
+#: inc/authoring.php:308
 msgid "The section could not be saved."
 msgstr ""
 
@@ -8247,7 +7846,7 @@ msgstr ""
 msgid "The study explores how a clear structural order and a restrained material palette can create adaptable spaces with a distinct character."
 msgstr ""
 
-#: inc/admin-panel.php:1201
+#: inc/admin-panel.php:1207
 msgid "The text/icon color painted on top of the accent color (e.g. button labels). If you pick a bright custom accent, set this for readable contrast."
 msgstr ""
 
@@ -8271,7 +7870,7 @@ msgid "Theme Mode"
 msgstr ""
 
 #: inc/admin-panel.php:227
-#: inc/admin-panel.php:1292
+#: inc/admin-panel.php:1298
 #: inc/admin-screens.php:334
 msgid "Theme default"
 msgstr ""
@@ -8296,21 +7895,21 @@ msgstr ""
 msgid "Theme switch"
 msgstr ""
 
-#: inc/admin-panel.php:1695
+#: inc/admin-panel.php:1701
 msgid "Theme update settings saved."
 msgstr ""
 
-#: inc/workspace.php:234
+#: inc/workspace.php:239
 msgid "Theme updates"
 msgstr ""
 
-#: inc/admin-panel.php:1493
-#: inc/admin-panel.php:1496
+#: inc/admin-panel.php:1499
+#: inc/admin-panel.php:1502
 msgid "Theme updates (GitHub)"
 msgstr ""
 
-#: inc/admin-panel.php:937
-#: inc/workspace.php:227
+#: inc/admin-panel.php:943
+#: inc/workspace.php:232
 msgid "Theme version"
 msgstr ""
 
@@ -8323,13 +7922,13 @@ msgid "This cannot be undone. Take a database and files backup first."
 msgstr ""
 
 #: inc/demo/demo-package.php:371
-#: inc/demo/demo-profiles.php:177
-#: inc/demo/demo-reset.php:112
+#: inc/demo/demo-profiles.php:180
+#: inc/demo/demo-reset.php:115
 msgid "This demo requires Elementor."
 msgstr ""
 
-#: inc/demo/demo-reset.php:262
-#: inc/demo/demo-reset.php:270
+#: inc/demo/demo-reset.php:265
+#: inc/demo/demo-reset.php:276
 msgid "This installation is not available."
 msgstr ""
 
@@ -8341,11 +7940,11 @@ msgstr ""
 msgid "This profile is not available."
 msgstr ""
 
-#: inc/workspace.php:292
+#: inc/workspace.php:297
 msgid "This role cannot change the submitted fields."
 msgstr ""
 
-#: inc/authoring.php:351
+#: inc/authoring.php:275
 msgid "This section is unavailable."
 msgstr ""
 
@@ -8403,24 +8002,16 @@ msgstr ""
 msgid "Time limit"
 msgstr ""
 
-#: inc/class-gnn-elementor-module.php:193
-msgid "Title"
-msgstr ""
-
 #: inc/site-platform.php:171
 msgid "Title bar"
 msgstr ""
 
-#: inc/class-gnn-elementor-module.php:315
-msgid "Title color"
-msgstr ""
-
-#: inc/admin-panel.php:1118
+#: inc/admin-panel.php:1124
 #: inc/page-meta.php:114
 msgid "Title over featured image"
 msgstr ""
 
-#: inc/header/render.php:395
+#: inc/header/render.php:394
 msgid "Toggle dark / light mode"
 msgstr ""
 
@@ -8428,7 +8019,7 @@ msgstr ""
 msgid "Toggle submenu for %s"
 msgstr ""
 
-#: inc/admin-panel.php:1109
+#: inc/admin-panel.php:1115
 #: inc/blog.php:58
 #: inc/blog.php:91
 msgid "Top"
@@ -8450,7 +8041,7 @@ msgstr ""
 msgid "Top bar phone"
 msgstr ""
 
-#: inc/admin-panel.php:993
+#: inc/admin-panel.php:999
 msgid "Top loading progress bar"
 msgstr ""
 
@@ -8470,19 +8061,19 @@ msgstr ""
 msgid "Tracking delivery"
 msgstr ""
 
-#: inc/admin-panel.php:1354
+#: inc/admin-panel.php:1360
 msgid "Tracking options"
 msgstr ""
 
-#: inc/demos/gnnpro.php:456
+#: inc/demos/gnnpro.php:455
 msgid "Transfer"
 msgstr ""
 
-#: inc/demos/gnnpro.php:639
+#: inc/demos/gnnpro.php:638
 msgid "Transformation"
 msgstr ""
 
-#: inc/demos/gnnpro.php:291
+#: inc/demos/gnnpro.php:290
 msgid "Transformation delivery"
 msgstr ""
 
@@ -8511,11 +8102,11 @@ msgstr ""
 msgid "Tuned for low-volume listening at a desk or reading chair. A milled acoustic grille replaces fabric mesh, pairing over USB-C or local Wi-Fi with zero cloud account required."
 msgstr ""
 
-#: inc/demos/gnnpro.php:292
+#: inc/demos/gnnpro.php:291
 msgid "Turn a programme mandate into decisions, milestones and accountable work."
 msgstr ""
 
-#: inc/demos/gnnpro.php:91
+#: inc/demos/gnnpro.php:90
 msgid "Two advisers reviewing a tablet together"
 msgstr ""
 
@@ -8547,7 +8138,7 @@ msgstr ""
 msgid "Two-tone background, centered image"
 msgstr ""
 
-#: inc/demos/gnnagency.php:248
+#: inc/demos/gnnagency.php:247
 msgid "Type and colour systems"
 msgstr ""
 
@@ -8572,14 +8163,17 @@ msgid "Unavailable"
 msgstr ""
 
 #: inc/admin-screens.php:346
+#: inc/admin-screens.php:357
 msgid "Unavailable block"
 msgstr ""
 
-#: inc/header/admin.php:91
+#: inc/layout-system.php:102
+#: inc/platform.php:561
+#: inc/workspace.php:218
 msgid "Unavailable layout"
 msgstr ""
 
-#: inc/demo/demo-reset.php:233
+#: inc/demo/demo-reset.php:236
 #: inc/demo/site-reset.php:230
 msgid "Uncategorized"
 msgstr ""
@@ -8613,11 +8207,15 @@ msgstr ""
 msgid "Update Elementor before loading this package."
 msgstr ""
 
-#: inc/admin-panel.php:1511
+#: inc/content-bridge.php:41
+msgid "Update GNN Content for portfolios, galleries and shared blocks."
+msgstr ""
+
+#: inc/admin-panel.php:1517
 msgid "Update available: version %s."
 msgstr ""
 
-#: inc/admin-panel.php:1696
+#: inc/admin-panel.php:1702
 msgid "Update check complete."
 msgstr ""
 
@@ -8629,11 +8227,11 @@ msgstr ""
 msgid "Updates worth reading"
 msgstr ""
 
-#: inc/demo/demo-package-admin.php:127
+#: inc/demo/demo-package-admin.php:134
 msgid "Upload"
 msgstr ""
 
-#: inc/admin-panel.php:1434
+#: inc/admin-panel.php:1440
 msgid "Upload a GNN settings JSON file (maximum 1 MB). Fields absent from the file keep their current values."
 msgstr ""
 
@@ -8651,7 +8249,7 @@ msgstr ""
 msgid "Uploaded local font"
 msgstr ""
 
-#: inc/demo/demo-reset.php:152
+#: inc/demo/demo-reset.php:155
 #: inc/demo/reset-engine.php:56
 #: inc/demo/reset-engine.php:109
 msgid "Uploads could not be read. Check file permissions."
@@ -8665,31 +8263,23 @@ msgstr ""
 msgid "Urban House"
 msgstr ""
 
-#: inc/demo/demo-site.php:223
+#: inc/demo/demo-site.php:226
 msgid "Urban housing"
 msgstr ""
 
-#: inc/shared-library.php:186
-msgid "Usage indexing is in progress. Reload to continue."
-msgstr ""
-
-#: inc/admin-panel.php:1281
+#: inc/admin-panel.php:1287
 msgid "Use Google Fonts instead"
 msgstr ""
 
-#: inc/slider.php:192
-msgid "Use Order in Page Attributes to set the sequence."
-msgstr ""
-
-#: inc/demos/gnnpro.php:581
+#: inc/demos/gnnpro.php:580
 msgid "Use a two-to-four-week review to establish a baseline and decide where to act."
 msgstr ""
 
-#: inc/demos/gnnpro.php:684
+#: inc/demos/gnnpro.php:683
 msgid "Use an annual allowance and protected time for training and qualifications."
 msgstr ""
 
-#: inc/demos/gnnpro.php:687
+#: inc/demos/gnnpro.php:686
 msgid "Use enhanced parental leave and agree a gradual return with your manager."
 msgstr ""
 
@@ -8697,7 +8287,7 @@ msgstr ""
 msgid "Use existing setting"
 msgstr ""
 
-#: inc/admin-panel.php:1316
+#: inc/admin-panel.php:1322
 msgid "Use it in content with e.g. %s"
 msgstr ""
 
@@ -8705,14 +8295,8 @@ msgstr ""
 msgid "Use this editorial page for announcements, resources and selected articles. Add your own article summaries and links in your chosen editor."
 msgstr ""
 
-#: inc/admin-panel.php:1080
+#: inc/admin-panel.php:1086
 msgid "Used by the mobile dock's Contact link (and anywhere else the theme links to \"get in touch\"). Auto-detect looks for a page slugged \"contact\" or \"iletisim\"."
-msgstr ""
-
-#: inc/admin-screens.php:14
-#: inc/admin-screens.php:14
-#: inc/shared-library.php:96
-msgid "Used in"
 msgstr ""
 
 #: inc/demo/site-reset.php:192
@@ -8735,7 +8319,7 @@ msgstr ""
 msgid "Using the saved font list."
 msgstr ""
 
-#: inc/demos/gnnagency.php:504
+#: inc/demos/gnnagency.php:503
 msgid "Values"
 msgstr ""
 
@@ -8743,7 +8327,7 @@ msgstr ""
 msgid "Values & principles"
 msgstr ""
 
-#: inc/admin-panel.php:1349
+#: inc/admin-panel.php:1355
 msgid "Verification and custom markup"
 msgstr ""
 
@@ -8763,7 +8347,7 @@ msgstr ""
 msgid "View all"
 msgstr ""
 
-#: inc/demos/gnnpro.php:435
+#: inc/demos/gnnpro.php:434
 msgid "View all case studies"
 msgstr ""
 
@@ -8775,12 +8359,12 @@ msgstr ""
 msgid "View all projects"
 msgstr ""
 
-#: inc/demos/gnnpro.php:421
+#: inc/demos/gnnpro.php:420
 msgid "View all services"
 msgstr ""
 
-#: inc/demo/demo-site.php:316
-#: inc/demos/gnnagency.php:315
+#: inc/demo/demo-site.php:319
+#: inc/demos/gnnagency.php:314
 msgid "View project"
 msgstr ""
 
@@ -8797,15 +8381,15 @@ msgstr ""
 msgid "View site"
 msgstr ""
 
-#: inc/demos/gnnagency.php:106
+#: inc/demos/gnnagency.php:105
 msgid "Viscous Matter"
 msgstr ""
 
-#: inc/admin-panel.php:1113
+#: inc/admin-panel.php:1119
 msgid "Visible area when cropped."
 msgstr ""
 
-#: inc/demo/demo-site.php:537
+#: inc/demo/demo-site.php:540
 msgid "Visit the studio"
 msgstr ""
 
@@ -8821,7 +8405,7 @@ msgstr ""
 msgid "Visual highlights"
 msgstr ""
 
-#: inc/demos/gnnagency.php:248
+#: inc/demos/gnnagency.php:247
 msgid "Visual identity"
 msgstr ""
 
@@ -8841,11 +8425,11 @@ msgstr ""
 msgid "Watch overview"
 msgstr ""
 
-#: inc/demos/gnnpro.php:563
+#: inc/demos/gnnpro.php:562
 msgid "We agree the baseline and the measures of success before delivery. At handover we review the results with your team and name who will continue tracking them."
 msgstr ""
 
-#: inc/demos/gnnpro.php:508
+#: inc/demos/gnnpro.php:507
 msgid "We agree who will run the work and test the handover with them before we leave."
 msgstr ""
 
@@ -8853,11 +8437,11 @@ msgstr ""
 msgid "We align print, interiors and digital touchpoints into one coherent language that your team can maintain without friction."
 msgstr ""
 
-#: inc/demo/demo-site.php:520
+#: inc/demo/demo-site.php:523
 msgid "We are a collaborative architecture studio interested in how places can support a better everyday life."
 msgstr ""
 
-#: inc/demos/gnnpro.php:477
+#: inc/demos/gnnpro.php:476
 msgid "We are a partner-led firm built for the work between choosing a direction and making it happen."
 msgstr ""
 
@@ -8865,7 +8449,7 @@ msgstr ""
 msgid "We are performing scheduled maintenance. Please check back soon."
 msgstr ""
 
-#: inc/demos/gnnagency.php:508
+#: inc/demos/gnnagency.php:507
 msgid "We ask who disagrees before a decision hardens into a brief."
 msgstr ""
 
@@ -8877,7 +8461,7 @@ msgstr ""
 msgid "We bring together observation, craft and a practical understanding of how spaces are made."
 msgstr ""
 
-#: inc/demos/gnnagency.php:354
+#: inc/demos/gnnagency.php:353
 msgid "We build identities, digital experiences and campaigns with a point of view."
 msgstr ""
 
@@ -8885,11 +8469,11 @@ msgstr ""
 msgid "We build systems your team can edit and grow without calling us for every small change."
 msgstr ""
 
-#: inc/demos/gnnagency.php:472
+#: inc/demos/gnnagency.php:471
 msgid "We can hand prototypes and components to your developers or bring in a production partner and stay involved through testing."
 msgstr ""
 
-#: inc/demos/gnnpro.php:627
+#: inc/demos/gnnpro.php:626
 msgid "We can help you define the baseline and identify where a first change could make a measurable difference."
 msgstr ""
 
@@ -8897,7 +8481,7 @@ msgstr ""
 msgid "We communicate in plain language and make every option easy to evaluate."
 msgstr ""
 
-#: inc/demo/demo-site.php:475
+#: inc/demo/demo-site.php:478
 msgid "We connect thoughtful architecture with the life around it. From a private home to a shared neighbourhood, our work brings light, landscape and carefully chosen materials into balance."
 msgstr ""
 
@@ -8905,7 +8489,7 @@ msgstr ""
 msgid "We design places that feel natural to live in."
 msgstr ""
 
-#: inc/demos/gnnpro.php:505
+#: inc/demos/gnnpro.php:504
 msgid "We disclose conflicts and show the trade-offs behind our recommendations."
 msgstr ""
 
@@ -8921,15 +8505,15 @@ msgstr ""
 msgid "We focus on durable work that continues to perform well over time."
 msgstr ""
 
-#: inc/demos/gnnpro.php:273
+#: inc/demos/gnnpro.php:272
 msgid "We follow real work from request to handover, identify where it waits and map decisions to the teams that can make them. We pilot the revised model before rolling it out."
 msgstr ""
 
-#: inc/demos/gnnpro.php:388
+#: inc/demos/gnnpro.php:387
 msgid "We help leadership teams choose where to invest, improve how they operate and measure what changes."
 msgstr ""
 
-#: inc/demos/gnnpro.php:294
+#: inc/demos/gnnpro.php:293
 msgid "We help sponsors sequence work, unblock dependencies and set up regular decisions on scope and risk. Each workstream has a named owner and a clear measure of completion."
 msgstr ""
 
@@ -8937,11 +8521,11 @@ msgstr ""
 msgid "We listen to the brief, study the setting and test possibilities. The result is a clear relationship between architecture, landscape and everyday life."
 msgstr ""
 
-#: inc/demos/gnnpro.php:287
+#: inc/demos/gnnpro.php:286
 msgid "We measure delays, handoffs and rework with frontline teams. Together we test changes on a single line or service, then estimate the capacity released before expanding the work."
 msgstr ""
 
-#: inc/demos/gnnpro.php:507
+#: inc/demos/gnnpro.php:506
 msgid "We name difficult decisions early and explain the options in plain language."
 msgstr ""
 
@@ -8953,11 +8537,11 @@ msgstr ""
 msgid "We publish, test across devices and leave concise notes so your team can run things confidently."
 msgstr ""
 
-#: inc/demos/gnnpro.php:668
+#: inc/demos/gnnpro.php:667
 msgid "We review cases together, discuss what we would do differently and make time for people to practise a new skill on their next project."
 msgstr ""
 
-#: inc/demos/gnnagency.php:565
+#: inc/demos/gnnagency.php:564
 msgid "We review enquiries on weekdays."
 msgstr ""
 
@@ -8969,15 +8553,15 @@ msgstr ""
 msgid "We share early layouts and working prototypes so feedback happens while changes are quick."
 msgstr ""
 
-#: inc/demos/gnnpro.php:506
+#: inc/demos/gnnpro.php:505
 msgid "We share the baseline, assumptions and source data with the teams who use them."
 msgstr ""
 
-#: inc/demos/gnnpro.php:340
+#: inc/demos/gnnpro.php:339
 msgid "We share the evidence behind each decision and leave your team with the tools to keep improving after handover."
 msgstr ""
 
-#: inc/demos/gnnagency.php:111
+#: inc/demos/gnnagency.php:110
 msgid "We sort workshop notes into decisions, open questions and ideas to test. A photo of the wall gives everyone a record of what was agreed and what still needs a decision."
 msgstr ""
 
@@ -8985,11 +8569,11 @@ msgstr ""
 msgid "We stand behind our commitments and stay accountable from start to finish."
 msgstr ""
 
-#: inc/demos/gnnpro.php:559
+#: inc/demos/gnnpro.php:558
 msgid "We start with a conversation about your decision, deadline and constraints. We then send a written scope with the deliverables, team, fees and review dates."
 msgstr ""
 
-#: inc/demos/gnnpro.php:488
+#: inc/demos/gnnpro.php:487
 msgid "We started with a problem we knew first-hand."
 msgstr ""
 
@@ -8997,15 +8581,15 @@ msgstr ""
 msgid "We started with a simple idea: small and medium businesses deserve the same care in typography, structure and strategy as much larger organisations, without layers of account management."
 msgstr ""
 
-#: inc/demos/gnnagency.php:491
+#: inc/demos/gnnagency.php:490
 msgid "We take the work off the moodboard early. We put it on a screen, in someone’s hand or up on a wall, then look at what holds up."
 msgstr ""
 
-#: inc/demos/gnnpro.php:266
+#: inc/demos/gnnpro.php:265
 msgid "We test growth options against customer demand, operating capacity and financial constraints. You get an investment case, a sequenced roadmap and the assumptions to revisit each quarter."
 msgstr ""
 
-#: inc/demos/gnnpro.php:280
+#: inc/demos/gnnpro.php:279
 msgid "We trace measures back to their source, resolve conflicting definitions and design reporting around decisions people need to make. Teams leave with clear ownership for every metric."
 msgstr ""
 
@@ -9017,7 +8601,7 @@ msgstr ""
 msgid "We work closely with your team from initial planning through delivery, keeping communication direct and decisions grounded in evidence."
 msgstr ""
 
-#: inc/demos/gnnpro.php:301
+#: inc/demos/gnnpro.php:300
 msgid "We work with managers to define the behaviours that need to change, build practice into real work and measure adoption. Internal leads take over the tools and review cadence."
 msgstr ""
 
@@ -9033,19 +8617,19 @@ msgstr ""
 msgid "Weight"
 msgstr ""
 
-#: inc/demos/gnnpro.php:148
+#: inc/demos/gnnpro.php:147
 msgid "What a decision log can tell your board"
 msgstr ""
 
-#: inc/demos/gnnpro.php:470
+#: inc/demos/gnnpro.php:469
 msgid "What are you working through?"
 msgstr ""
 
-#: inc/demos/gnnpro.php:435
+#: inc/demos/gnnpro.php:434
 msgid "What changed for our clients."
 msgstr ""
 
-#: inc/demos/gnnpro.php:612
+#: inc/demos/gnnpro.php:611
 msgid "What changed, and how we measured it."
 msgstr ""
 
@@ -9057,7 +8641,7 @@ msgstr ""
 msgid "What could your place become?"
 msgstr ""
 
-#: inc/demos/gnnpro.php:560
+#: inc/demos/gnnpro.php:559
 msgid "What do we need to share at the start?"
 msgstr ""
 
@@ -9090,19 +8674,19 @@ msgstr ""
 msgid "What we do"
 msgstr ""
 
-#: inc/demos/gnnagency.php:369
+#: inc/demos/gnnagency.php:368
 msgid "What we do."
 msgstr ""
 
-#: inc/demos/gnnpro.php:502
+#: inc/demos/gnnpro.php:501
 msgid "What we hold ourselves to."
 msgstr ""
 
-#: inc/demos/gnnagency.php:111
+#: inc/demos/gnnagency.php:110
 msgid "What we leave on the workshop wall"
 msgstr ""
 
-#: inc/demos/gnnagency.php:473
+#: inc/demos/gnnagency.php:472
 msgid "What will we receive at handover?"
 msgstr ""
 
@@ -9130,7 +8714,7 @@ msgstr ""
 msgid "White Olen device placed on a shelf beside a blue ceramic vase"
 msgstr ""
 
-#: inc/demos/gnnagency.php:472
+#: inc/demos/gnnagency.php:471
 msgid "Who builds the website?"
 msgstr ""
 
@@ -9165,37 +8749,37 @@ msgstr ""
 msgid "WordPress"
 msgstr ""
 
-#: inc/integrations.php:186
+#: inc/integrations.php:137
 msgid "WordPress defaults"
 msgstr ""
 
-#: inc/workspace.php:228
+#: inc/workspace.php:233
 msgid "WordPress version"
 msgstr ""
 
-#: inc/demos/gnnagency.php:70
+#: inc/demos/gnnagency.php:69
 #: inc/demos/gnndefault.php:89
 #: inc/demos/gnndefault.php:876
 msgid "Work"
 msgstr ""
 
-#: inc/demos/gnnagency.php:423
+#: inc/demos/gnnagency.php:422
 msgid "Work out in the world."
 msgstr ""
 
-#: inc/demos/gnnagency.php:461
+#: inc/demos/gnnagency.php:460
 msgid "Work with us on a single launch or build a design system your team can use for years."
 msgstr ""
 
-#: inc/demos/gnnpro.php:627
+#: inc/demos/gnnpro.php:626
 msgid "Working on a similar challenge?"
 msgstr ""
 
-#: inc/admin-screens.php:68
+#: inc/admin-screens.php:67
 msgid "Working…"
 msgstr ""
 
-#: inc/demos/gnnagency.php:92
+#: inc/demos/gnnagency.php:91
 msgid "Workshop participants arranging sticky notes on a wall"
 msgstr ""
 
@@ -9232,7 +8816,7 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: inc/demos/gnnagency.php:471
+#: inc/demos/gnnagency.php:470
 msgid "Yes. Bring the guidelines and a few examples of where they work well. We will agree which parts of the system to keep and which to extend."
 msgstr ""
 
@@ -9244,7 +8828,7 @@ msgstr ""
 msgid "Yes. Most of our engagements run smoothly over video calls and shared review links, with in-person workshops when helpful."
 msgstr ""
 
-#: inc/demos/gnnpro.php:561
+#: inc/demos/gnnpro.php:560
 msgid "Yes. We agree roles with your programme lead and use your reporting cadence where possible. Your team keeps ownership of priorities, decisions and delivery."
 msgstr ""
 
@@ -9260,7 +8844,7 @@ msgstr ""
 msgid "You are not allowed to restore configuration snapshots."
 msgstr ""
 
-#: inc/admin-panel.php:1515
+#: inc/admin-panel.php:1521
 msgid "You are running the latest version."
 msgstr ""
 
@@ -9274,7 +8858,7 @@ msgstr ""
 msgid "Your logo"
 msgstr ""
 
-#: inc/demo/demo-package-admin.php:126
+#: inc/demo/demo-package-admin.php:133
 msgid "ZIP · up to %s"
 msgstr ""
 
@@ -9298,7 +8882,7 @@ msgstr ""
 msgid "— second line"
 msgstr ""
 
-#: inc/admin-panel.php:1140
+#: inc/admin-panel.php:1146
 msgid "“Back to home” button text"
 msgstr ""
 

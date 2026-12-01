@@ -74,7 +74,7 @@ function gnn_header_admin_region_choices( $key ) {
 		0  => __( 'Theme header', 'gnn' ),
 		-2 => __( 'Hide header', 'gnn' ),
 	);
-	$layouts = get_posts(
+	$layouts = post_type_exists( 'gnn_layout' ) ? get_posts(
 		array(
 			'post_type'   => 'gnn_layout',
 			'numberposts' => 100,
@@ -82,7 +82,7 @@ function gnn_header_admin_region_choices( $key ) {
 			'orderby'     => 'title',
 			'order'       => 'ASC',
 		)
-	);
+	) : array();
 	foreach ( $layouts as $layout ) {
 		$choices[ (int) $layout->ID ] = $layout->post_title;
 	}

@@ -95,7 +95,6 @@ function gnn_header_shortcode() {
 	<?php
 	return ob_get_clean();
 }
-add_shortcode( 'gnn_header_menu', 'gnn_header_shortcode' );
 
 /** Native structure uses explicit main and navigation rows. */
 function gnn_render_native_header( $config ) {

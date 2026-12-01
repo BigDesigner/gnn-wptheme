@@ -928,11 +928,17 @@ function gnn_panel_render() {
 						</a>
 					<?php endforeach; ?>
 				</nav>
+				<?php if ( post_type_exists( 'gnn_layout' ) || post_type_exists( 'gnn_slide' ) ) : ?>
 				<div class="gnn-sidebar-secondary">
 					<div class="gnn-nav-group-title"><?php esc_html_e( 'Content library', 'gnn' ); ?></div>
+					<?php if ( post_type_exists( 'gnn_layout' ) ) : ?>
 					<a href="<?php echo esc_url( admin_url( 'edit.php?post_type=gnn_layout' ) ); ?>"><span class="dashicons dashicons-layout" aria-hidden="true"></span><?php esc_html_e( 'Reusable blocks', 'gnn' ); ?></a>
+					<?php endif; ?>
+					<?php if ( post_type_exists( 'gnn_slide' ) ) : ?>
 					<a href="<?php echo esc_url( admin_url( 'edit.php?post_type=gnn_slide' ) ); ?>"><span class="dashicons dashicons-images-alt2" aria-hidden="true"></span><?php esc_html_e( 'Slider', 'gnn' ); ?></a>
+					<?php endif; ?>
 				</div>
+				<?php endif; ?>
 				<div class="gnn-sidebar-footer">
 					<?php esc_html_e( 'Theme version', 'gnn' ); ?> <?php echo esc_html( GNN_VERSION ); ?>
 				</div>

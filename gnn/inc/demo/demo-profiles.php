@@ -173,6 +173,9 @@ function gnn_dp_articles( $profile ) {
  * @return array|WP_Error
  */
 function gnn_dp_import( $profile, $revision ) {
+	if ( ! gnn_content_ready() ) {
+		return gnn_content_required_error();
+	}
 	if ( ! gnn_starter_elementor_available() ) {
 		return new WP_Error( 'gnn_demo_editor', __( 'This demo requires Elementor.', 'gnn' ) );
 	}

@@ -194,7 +194,11 @@ function gnn_usage_page() {
 		wp_die( esc_html__( 'Permission denied.', 'gnn-content' ), '', array( 'response' => 403 ) ); }
 	$id   = isset( $_GET['ref'] ) && is_scalar( $_GET['ref'] ) ? absint( $_GET['ref'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only inventory.
 	$page = isset( $_GET['paged'] ) && is_scalar( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only pagination.
-	echo '<div class="wrap"><h1>' . esc_html__( 'Used in', 'gnn-content' ) . '</h1>';
+	if ( 'gnn' === get_template() && function_exists( 'gnn_management_open' ) ) {
+		gnn_management_open( __( 'Used in', 'gnn-content' ) );
+	} else {
+		echo '<div class="wrap"><h1>' . esc_html__( 'Used in', 'gnn-content' ) . '</h1>';
+	}
  // phpcs:ignore WordPress.DB.SlowDBQuery -- explicit paginated inventory, not a public visitor query.
 	$query = new WP_Query(
 		array(

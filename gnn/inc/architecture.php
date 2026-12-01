@@ -511,6 +511,9 @@ add_action( 'wp_enqueue_scripts', 'gnn_enqueue_architecture', 15 );
  * @return bool
  */
 function gnn_demo_region_uses_architecture() {
+	if ( ! post_type_exists( 'gnn_layout' ) || ! function_exists( 'gnn_block_matches_region' ) ) {
+		return false;
+	}
 	foreach ( array_keys( gnn_site_regions() ) as $region ) {
 		$assigned = (int) gnn_layout_value( $region . '_template' );
 		$id       = $assigned > 0 ? absint( apply_filters( 'gnn_layout_region_id', $assigned, $region ) ) : 0;
@@ -542,7 +545,6 @@ function gnn_demo_site_styles() {
 	wp_enqueue_style( 'gnn-architecture', get_template_directory_uri() . '/assets/css/architecture.css', array( 'gnn-design-system' ), GNN_VERSION );
 	wp_enqueue_style( 'gnn-starter-editors', get_template_directory_uri() . '/assets/css/starter-editors.css', array( 'gnn-design-system' ), GNN_VERSION );
 }
-// Hooked from functions.php after content-modules.php so the stylesheet order is unchanged.
 
 /** Keep Architecture blocks styled inside the native editor too. */
 function gnn_architecture_editor_styles() {
