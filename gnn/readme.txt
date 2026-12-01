@@ -4,7 +4,7 @@ Tags: e-commerce, blog, one-column, two-columns, right-sidebar, custom-colors, c
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.16.0
+Stable tag: 2.16.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -197,6 +197,10 @@ Install the gnn-VERSION.zip asset from a GitHub release, or build gnn.zip locall
 This theme is distributed through GitHub/private ZIP, not WordPress.org.
 
 == Changelog ==
+
+= 2.16.1 =
+* Add user documentation in English and Turkish.
+* GNNpro: the leadership statement card stacks its image above the text, and the contact form heading uses the card heading size.
 
 = 2.16.0 =
 * Removed the unfinished ready-made designs. The theme now ships GNNdefault, GNNpro, GNNagency, GNNonepage and GNNarchitecture. Sites that used a removed design keep their content and use the base look.
