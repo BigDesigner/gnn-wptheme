@@ -41,10 +41,10 @@ function gnn_st_monograph_ctx( $set = null ) {
  *
  * @param int    $number Bundled image number.
  * @param string $alt Alternative text.
- * @param string $class Extra CSS classes.
+ * @param string $classes Extra CSS classes.
  */
-function gnn_st_monograph_img( $number, $alt, $class = '' ) {
-	return gnn_st_img( 'monograph', 'image-' . sprintf( '%02d', $number ), $alt, $class );
+function gnn_st_monograph_img( $number, $alt, $classes = '' ) {
+	return gnn_st_img( 'monograph', 'image-' . sprintf( '%02d', $number ), $alt, $classes );
 }
 
 /**
@@ -135,7 +135,7 @@ function gnn_st_monograph_home( $ids ) {
 			'gnn-monograph-elementor-slider'
 		)
 		: gnn_st_c( 'gnn-monograph-elementor-slider gnn-monograph-elementor-static', array( gnn_st_monograph_img( 18, __( 'Residential building with planted terraces', 'gnn' ) ), gnn_st_c( 'gnn-monograph-elementor-static-copy', array( gnn_st_p( __( 'Architecture / Selected projects', 'gnn' ), 'gnn-eyebrow' ), gnn_st_h( __( 'Space. Light. Life.', 'gnn' ), 1 ) ), true ) ) );
-	return array(
+	$page  = array(
 		$hero,
 		gnn_st_band(
 			$s,
@@ -215,6 +215,11 @@ function gnn_st_monograph_home( $ids ) {
 		gnn_st_band( $s, 'journal', array( gnn_st_c( 'gnn-headrow', array( gnn_st_c( 'gnn-head', array( gnn_st_p( '05 / ' . __( 'Journal', 'gnn' ), 'gnn-eyebrow' ), gnn_st_h( __( 'From the studio', 'gnn' ), 2 ) ), true ) ), true ), gnn_st_monograph_journal() ) ),
 		gnn_st_monograph_cta( $ids ),
 	);
+	// Slide titles are h2, so the slider version still needs one page heading.
+	if ( $group ) {
+		array_unshift( $page, gnn_st_c( 'screen-reader-text', array( gnn_st_h( __( 'Space. Light. Life.', 'gnn' ), 1 ) ) ) );
+	}
+	return $page;
 }
 
 /**
@@ -337,7 +342,7 @@ function gnn_st_monograph_gallery( $ids ) {
  *
  * @param array $ids Installed page IDs.
  */
-function gnn_st_monograph_contact( $ids ) {
+function gnn_st_monograph_contact( $ids ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- Shared page builder signature.
 	return array(
 		gnn_st_monograph_head( __( 'Contact', 'gnn' ), __( 'Let’s talk about your project.', 'gnn' ), __( 'Every project begins with a conversation.', 'gnn' ) ),
 		gnn_st_band(

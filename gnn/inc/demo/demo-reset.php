@@ -300,7 +300,7 @@ function gnn_demo_replace_step( $job_id ) {
 			if ( 'elementor_library' === $post->post_type && 'kit' === get_post_meta( (int) $post->ID, '_elementor_template_type', true ) ) {
 				$_GET['force_delete_kit'] = '1'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- request-scoped flag read by Elementor's delete guard.
 			}
-			$deleted ='attachment' === $post->post_type ? wp_delete_attachment( (int) $post->ID, true ) : wp_delete_post( (int) $post->ID, true );
+			$deleted = 'attachment' === $post->post_type ? wp_delete_attachment( (int) $post->ID, true ) : wp_delete_post( (int) $post->ID, true );
 			if ( ! $deleted ) {
 				return new WP_Error( 'gnn_demo_delete', __( 'Content could not be deleted. Check the server and retry.', 'gnn' ) );
 			}

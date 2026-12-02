@@ -83,7 +83,7 @@ function gnn_render_layout_meta_box( $post ) {
 			continue; }
 		$schema = gnn_platform_schema();
 		$field  = $schema[ $key ] ?? array( ucwords( str_replace( '_', ' ', $key ) ), 'number', '', 'pages', 0, 300 );
-		echo '<p><label for="gnn-layout-' . esc_attr( $key ) . '">' . esc_html( $field[0] ) . '</label>';
+		echo '<p><label style="display:block;margin-bottom:4px" for="gnn-layout-' . esc_attr( $key ) . '">' . esc_html( $field[0] ) . '</label>';
 		if ( in_array( $field[1], array( 'layout', 'region', 'select', 'bool' ), true ) ) {
 			$choices = array( '' => __( 'Inherit', 'gnn' ) );
 			if ( in_array( $field[1], array( 'layout', 'region' ), true ) ) {
@@ -106,12 +106,12 @@ function gnn_render_layout_meta_box( $post ) {
 			} else {
 				$choices += $field[4];
 			}
-			echo '<select id="gnn-layout-' . esc_attr( $key ) . '" name="gnn_layout[' . esc_attr( $key ) . ']">';
+			echo '<select style="width:100%;max-width:100%;box-sizing:border-box" id="gnn-layout-' . esc_attr( $key ) . '" name="gnn_layout[' . esc_attr( $key ) . ']">';
 			foreach ( $choices as $value => $label ) {
 				echo '<option value="' . esc_attr( $value ) . '" ' . selected( (string) ( $meta[ $key ] ?? '' ), (string) $value, false ) . '>' . esc_html( $label ) . '</option>'; }
 			echo '</select>';
 		} else {
-			echo '<input type="number" min="' . esc_attr( $field[4] ?? 0 ) . '" max="' . esc_attr( $field[5] ?? 300 ) . '" id="gnn-layout-' . esc_attr( $key ) . '" name="gnn_layout[' . esc_attr( $key ) . ']" placeholder="' . esc_attr__( 'Inherit', 'gnn' ) . '" value="' . esc_attr( $meta[ $key ] ?? '' ) . '">'; }
+			echo '<input style="width:100%;max-width:100%;box-sizing:border-box" type="number" min="' . esc_attr( $field[4] ?? 0 ) . '" max="' . esc_attr( $field[5] ?? 300 ) . '" id="gnn-layout-' . esc_attr( $key ) . '" name="gnn_layout[' . esc_attr( $key ) . ']" placeholder="' . esc_attr__( 'Inherit', 'gnn' ) . '" value="' . esc_attr( $meta[ $key ] ?? '' ) . '">'; }
 		echo '</p>';
 	}
 }

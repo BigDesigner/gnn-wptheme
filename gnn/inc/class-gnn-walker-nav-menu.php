@@ -30,13 +30,25 @@ class GNN_Walker_Nav_Menu extends Walker_Nav_Menu {
 	 */
 	protected $in_mega = false;
 
-	/** Accordion mode keeps every branch individually collapsible. */
+	/**
+	 * Accordion mode keeps every branch individually collapsible.
+	 *
+	 * @var bool
+	 */
 	protected $accordion = false;
 
-	/** The most recent parent ID at each depth. */
+	/**
+	 * The most recent parent ID at each depth.
+	 *
+	 * @var array
+	 */
 	private $submenus = array();
 
-	/** Preserve post-safe label markup and basic inline SVG geometry. */
+	/**
+	 * Preserve post-safe label markup and basic inline SVG geometry.
+	 *
+	 * @param string $title Title.
+	 */
 	private function safe_title( $title ) {
 		$allowed = wp_kses_allowed_html( 'post' );
 		$paint   = array_fill_keys( array( 'class', 'fill', 'fill-rule', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'opacity', 'transform' ), true );
@@ -95,12 +107,12 @@ class GNN_Walker_Nav_Menu extends Walker_Nav_Menu {
 			$this->in_mega = in_array( 'mega-menu-parent', $classes, true );
 		}
 
-		$has_children = $this->has_children;
-		$prefix = $args->gnn_header_menu_prefix ?? 'menu';
-		$submenu_id = $prefix . '-submenu-' . $item->ID;
+		$has_children             = $this->has_children;
+		$prefix                   = $args->gnn_header_menu_prefix ?? 'menu';
+		$submenu_id               = $prefix . '-submenu-' . $item->ID;
 		$this->submenus[ $depth ] = $submenu_id;
-		$is_featured  = $this->in_mega && 1 === $depth && in_array( 'mega-featured', $classes, true );
-		$is_column    = $this->in_mega && 1 === $depth && $has_children && ! $is_featured;
+		$is_featured              = $this->in_mega && 1 === $depth && in_array( 'mega-featured', $classes, true );
+		$is_column                = $this->in_mega && 1 === $depth && $has_children && ! $is_featured;
 
 		if ( $is_column ) {
 			$classes[] = 'mega-menu__column';
@@ -114,13 +126,13 @@ class GNN_Walker_Nav_Menu extends Walker_Nav_Menu {
 
 		$output .= '<li id="' . esc_attr( $id ) . '" class="' . esc_attr( $class_names ) . '">';
 
-		$atts           = array();
-		$atts['title']  = ! empty( $item->attr_title ) ? $item->attr_title : '';
-		$atts['target'] = ! empty( $item->target ) ? $item->target : '';
-		$atts['rel']    = ! empty( $item->xfn ) ? $item->xfn : '';
-		$atts['href']   = ! empty( $item->url ) ? $item->url : '';
+		$atts                 = array();
+		$atts['title']        = ! empty( $item->attr_title ) ? $item->attr_title : '';
+		$atts['target']       = ! empty( $item->target ) ? $item->target : '';
+		$atts['rel']          = ! empty( $item->xfn ) ? $item->xfn : '';
+		$atts['href']         = ! empty( $item->url ) ? $item->url : '';
 		$atts['aria-current'] = $item->current ? 'page' : '';
-		$atts           = apply_filters( 'nav_menu_link_attributes', $atts, $item, $args, $depth );
+		$atts                 = apply_filters( 'nav_menu_link_attributes', $atts, $item, $args, $depth );
 
 		$attributes = '';
 		foreach ( $atts as $attr => $value ) {
@@ -130,11 +142,11 @@ class GNN_Walker_Nav_Menu extends Walker_Nav_Menu {
 			}
 		}
 
-		$title = apply_filters( 'the_title', $item->title, $item->ID );
-		$title = apply_filters( 'nav_menu_item_title', $title, $item, $args, $depth );
+		$title         = apply_filters( 'the_title', $item->title, $item->ID );
+		$title         = apply_filters( 'nav_menu_item_title', $title, $item, $args, $depth );
 		$visible_title = $this->safe_title( $title );
 
-		$badge = trim( (string) get_post_meta( $item->ID, '_gnn_menu_badge', true ) );
+		$badge        = trim( (string) get_post_meta( $item->ID, '_gnn_menu_badge', true ) );
 		$badge_markup = '' === $badge ? '' : '<span class="gnn-badge">' . esc_html( $badge ) . '</span>';
 		if ( $is_column ) {
 			// Column heading with links provided by the item's children.
@@ -162,7 +174,7 @@ class GNN_Walker_Nav_Menu extends Walker_Nav_Menu {
 
 		if ( $has_children && ( ! $is_column || $this->accordion ) ) {
 			/* translators: %s: menu item title. */
-			$label = sprintf( __( 'Toggle submenu for %s', 'gnn' ), wp_strip_all_tags( $title ) );
+			$label        = sprintf( __( 'Toggle submenu for %s', 'gnn' ), wp_strip_all_tags( $title ) );
 			$item_output .= '<button type="button" class="gnn-submenu-toggle" aria-controls="' . esc_attr( $submenu_id ) . '" aria-expanded="false" aria-label="' . esc_attr( $label ) . '"><span class="dropdown-caret" aria-hidden="true"></span></button>';
 		}
 

@@ -67,7 +67,7 @@ add_action( 'wp_enqueue_scripts', 'gnn_site_profile_assets', 17 );
  * Resolve missing bundled image URLs in saved Elementor documents at render time.
  * An installed demo may still have its copy in the Media Library.
  *
- * @param string                  $html   Rendered widget markup.
+ * @param string                $html   Rendered widget markup.
  * @param Elementor\Widget_Base $widget Elementor widget.
  * @return string
  */
@@ -84,7 +84,7 @@ function gnn_missing_starter_image( $html, $widget ) {
 	}
 	static $resolved = array();
 	if ( ! isset( $resolved[ $url ] ) ) {
-		$ids = get_posts(
+		$ids              = get_posts(
 			array(
 				'post_type'      => 'attachment',
 				'post_status'    => 'inherit',
@@ -92,14 +92,15 @@ function gnn_missing_starter_image( $html, $widget ) {
 				'fields'         => 'ids',
 				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key,WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Bounded lookup for a missing asset, cached for the request.
 				'meta_key'       => '_gnn_demo',
+				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Bounded lookup for a missing asset, cached for the request.
 				'meta_value'     => 0 === strpos( $asset[2], 'image-' )
 					? array( $asset[1] . ':image-' . $asset[2], $asset[1] . ':' . $asset[2] )
 					: array( $asset[1] . ':image-' . $asset[2] ),
 				'meta_compare'   => 'IN',
 			)
 		);
-		$attachment = $ids ? wp_get_attachment_url( $ids[0] ) : false;
-		$resolved[ $url ] = $attachment ?: get_theme_file_uri( 'assets/img/placeholder-cover.svg' );
+		$attachment       = $ids ? wp_get_attachment_url( $ids[0] ) : false;
+		$resolved[ $url ] = $attachment ? $attachment : get_theme_file_uri( 'assets/img/placeholder-cover.svg' );
 	}
 	return str_replace( esc_url( $url ), esc_url( $resolved[ $url ] ), $html );
 }

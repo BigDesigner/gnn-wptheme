@@ -214,32 +214,59 @@ function gnn_advisory_page( string $key, array $ids, array $data ): array {
 	return array();
 }
 
-/** Add a named photo to an editable image widget. */
-function gnn_advisory_image( string $name, string $class = '' ): array {
+/**
+ * Add a named photo to an editable image widget.
+ *
+ * @param string $name Name.
+ * @param string $classes CSS classes.
+ */
+function gnn_advisory_image( string $name, string $classes = '' ): array {
 	$descriptions = gnn_advisory_image_descriptions();
-	return gnn_st_img( 'advisory', $name, $descriptions[ $name ], 'gnn-advisory-image ' . $class );
+	return gnn_st_img( 'advisory', $name, $descriptions[ $name ], 'gnn-advisory-image ' . $classes );
 }
 
-/** Add a demo band with a centred wrapper. */
+/**
+ * Add a demo band with a centred wrapper.
+ *
+ * @param string $name Name.
+ * @param array  $children Child elements.
+ */
 function gnn_advisory_band( string $name, array $children ): array {
 	return gnn_st_band( 'gnn-advisory', $name, $children );
 }
 
-/** Build an inner page opening with a page-specific class. */
+/**
+ * Build an inner page opening with a page-specific class.
+ *
+ * @param string $key Page key.
+ * @param string $title Title.
+ * @param string $lead Lead.
+ */
 function gnn_advisory_pagehead( string $key, string $title, string $lead ): array {
-	$labels = gnn_advisory_pages();
-	$head   = gnn_st_page_head( 'gnn-advisory', $labels[ $key ], $title, $lead );
+	$labels                           = gnn_advisory_pages();
+	$head                             = gnn_st_page_head( 'gnn-advisory', $labels[ $key ], $title, $lead );
 	$head['settings']['css_classes'] .= ' gnn-advisory-pagehead-' . $key;
 	return $head;
 }
 
-/** Closing call to action for advisory pages. */
+/**
+ * Closing call to action for advisory pages.
+ *
+ * @param array  $ids Installed page IDs.
+ * @param string $title Title.
+ * @param string $text Text content.
+ */
 function gnn_advisory_cta( array $ids, string $title, string $text ): array {
 	return gnn_st_cta( 'gnn-advisory', $title, __( 'Book a consultation', 'gnn' ), gnn_st_link( $ids, 'contact' ), $text );
 }
 
-/** Native heading and text cards with optional first-column metadata. */
-function gnn_advisory_cards( array $items, string $class ): array {
+/**
+ * Native heading and text cards with optional first-column metadata.
+ *
+ * @param array  $items Items.
+ * @param string $classes CSS classes.
+ */
+function gnn_advisory_cards( array $items, string $classes ): array {
 	$cards = array();
 	foreach ( $items as $item ) {
 		$cards[] = gnn_st_c(
@@ -252,7 +279,7 @@ function gnn_advisory_cards( array $items, string $class ): array {
 			true
 		);
 	}
-	return gnn_st_c( 'gnn-advisory-grid ' . $class, $cards, true );
+	return gnn_st_c( 'gnn-advisory-grid ' . $classes, $cards, true );
 }
 
 /** Six disciplines used for the service overview and full service rows. */
@@ -347,12 +374,21 @@ function gnn_advisory_leadership(): array {
 	);
 }
 
-/** Show the current posts through a Free Elementor Shortcode widget. */
+/**
+ * Show the current posts through a Free Elementor Shortcode widget.
+ *
+ * @param int $limit Limit.
+ */
 function gnn_advisory_posts( int $limit ): array {
 	return gnn_st_w( 'shortcode', array( 'shortcode' => sprintf( '[gnn_advisory_posts limit="%d"]', $limit ) ), 'gnn-advisory-posts' );
 }
 
-/** Build the Home page. */
+/**
+ * Build the Home page.
+ *
+ * @param array $ids Installed page IDs.
+ * @param array $data Design data.
+ */
 function gnn_advisory_home( array $ids, array $data ): array {
 	$contact = gnn_st_link( $ids, 'contact' );
 	$sectors = array();
@@ -470,7 +506,11 @@ function gnn_advisory_home( array $ids, array $data ): array {
 	);
 }
 
-/** Build the About page. */
+/**
+ * Build the About page.
+ *
+ * @param array $ids Installed page IDs.
+ */
 function gnn_advisory_about( array $ids ): array {
 	return array(
 		gnn_advisory_pagehead( 'about', __( 'Independent advice. Shared responsibility.', 'gnn' ), __( 'We are a partner-led firm built for the work between choosing a direction and making it happen.', 'gnn' ) ),
@@ -530,7 +570,11 @@ function gnn_advisory_about( array $ids ): array {
 	);
 }
 
-/** Build the Services page and the editable FAQ. */
+/**
+ * Build the Services page and the editable FAQ.
+ *
+ * @param array $ids Installed page IDs.
+ */
 function gnn_advisory_services( array $ids ): array {
 	$rows = array();
 	foreach ( gnn_advisory_disciplines() as $index => $service ) {
@@ -594,8 +638,14 @@ function gnn_advisory_services( array $ids ): array {
 					array(
 						'tabs'                 => $tabs,
 						'title_html_tag'       => 'h3',
-						'selected_icon'        => array( 'value' => '', 'library' => '' ),
-						'selected_active_icon' => array( 'value' => '', 'library' => '' ),
+						'selected_icon'        => array(
+							'value'   => '',
+							'library' => '',
+						),
+						'selected_active_icon' => array(
+							'value'   => '',
+							'library' => '',
+						),
 					),
 					'gnn-advisory-toggle'
 				),
@@ -605,7 +655,11 @@ function gnn_advisory_services( array $ids ): array {
 	);
 }
 
-/** Build the filterable Case studies page. */
+/**
+ * Build the filterable Case studies page.
+ *
+ * @param array $ids Installed page IDs.
+ */
 function gnn_advisory_cases( array $ids ): array {
 	return array(
 		gnn_advisory_pagehead( 'cases', __( 'What changed, and how we measured it.', 'gnn' ), __( 'See how clients in four sectors improved the way they operate, from shortening a financial close to moving critical workloads.', 'gnn' ) ),
@@ -627,7 +681,11 @@ function gnn_advisory_cases( array $ids ): array {
 	);
 }
 
-/** Build the Careers page. */
+/**
+ * Build the Careers page.
+ *
+ * @param array $ids Installed page IDs.
+ */
 function gnn_advisory_careers( array $ids ): array {
 	$contact = gnn_st_link( $ids, 'contact' );
 	$roles   = array();
@@ -708,7 +766,11 @@ function gnn_advisory_careers( array $ids ): array {
 	);
 }
 
-/** Build the Insights page. */
+/**
+ * Build the Insights page.
+ *
+ * @param array $ids Installed page IDs.
+ */
 function gnn_advisory_news( array $ids ): array {
 	return array(
 		gnn_advisory_pagehead( 'news', __( 'Field notes on better decisions.', 'gnn' ), __( 'Practical ways to set a baseline, organise change and make progress visible to the people doing the work.', 'gnn' ) ),

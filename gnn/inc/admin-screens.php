@@ -143,13 +143,13 @@ function gnn_setup_wizard_content() {
 /**
  * Render designs using the existing install and draft import actions.
  *
- * @param array  $profiles Profiles to display.
- * @param bool   $ready    Whether Elementor is available.
+ * @param array $profiles Profiles to display.
+ * @param bool  $ready    Whether Elementor is available.
  */
 function gnn_ready_design_grid( $profiles, $ready ) {
 	echo '<div class="gnn-choice-grid gnn-ready-designs">';
 	foreach ( $profiles as $slug => $item ) {
-		$preview_url = get_theme_file_uri( 'assets/img/placeholder-cover.svg' );
+		$preview_url    = get_theme_file_uri( 'assets/img/placeholder-cover.svg' );
 		$custom_preview = $item['preview'] ?? '';
 		if ( is_string( $custom_preview ) && preg_match( '~\A[\w.-]+(?:/[\w.-]+)*\z~', $custom_preview ) && 0 === validate_file( $custom_preview ) ) {
 			$preview_file = get_theme_file_path( $custom_preview );
@@ -195,15 +195,16 @@ function gnn_plugin_cards( $missing_required = false ) {
 	if ( $missing_required ) {
 		$plugins = array_filter(
 			$plugins,
-			static function ( $plugin ) {
-				return $plugin[4] && ! is_plugin_active( $plugin[1] );
-			}
+			static function ( $plugin, $slug ) {
+				return $plugin[4] && ! gnn_plugin_loaded( $slug );
+			},
+			ARRAY_FILTER_USE_BOTH
 		);
 	}
 	echo '<div class="gnn-choice-grid">';
 	foreach ( $plugins as $slug => $plugin ) {
 		$installed = file_exists( WP_PLUGIN_DIR . '/' . $plugin[1] );
-		$active    = is_plugin_active( $plugin[1] );
+		$active    = gnn_plugin_loaded( $slug );
 		echo '<article class="gnn-plugin-card' . ( $plugin[4] ? ' is-required' : '' ) . '"><span class="dashicons dashicons-admin-plugins" aria-hidden="true"></span><h3>' . esc_html( $plugin[0] ) . ( $plugin[4] ? ' <span class="gnn-plugin-badge">' . esc_html__( 'Required', 'gnn' ) . '</span>' : '' ) . '</h3><p>' . esc_html( $plugin[2] ) . '</p><p>' . esc_html( $plugin[3] ) . '</p>';
 		if ( $active ) {
 			echo '<strong>' . esc_html__( 'Active', 'gnn' ) . '</strong>';
@@ -238,7 +239,7 @@ function gnn_plugin_action_ajax() {
 		wp_send_json_success( array( 'active' => true ) );
 	}
 	if ( file_exists( WP_PLUGIN_DIR . '/' . $plugins[ $slug ] ) ) {
-		wp_send_json_success( array( 'active' => is_plugin_active( $plugins[ $slug ] ) ) );
+		wp_send_json_success( array( 'active' => gnn_plugin_loaded( $slug ) ) );
 	}
 	require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
 	require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
@@ -290,7 +291,7 @@ function gnn_assignment_fields() {
 			'order'       => 'ASC',
 		)
 	) : array();
-	$stored  = (array) get_option( 'gnn_options', array() );
+	$stored    = (array) get_option( 'gnn_options', array() );
 	gnn_management_form_open( 'assignments' );
 	echo '<div class="gnn-choice-grid">';
 	foreach ( gnn_site_contexts() as $context => $label ) {
@@ -567,10 +568,10 @@ function gnn_management_handle() {
 	$result    = new WP_Error( 'gnn_operation', __( 'Invalid operation.', 'gnn' ) );
 	$target    = 'setup';
 	if ( 'assignments' === $operation ) {
-		$raw    = isset( $_POST['regions'] ) && is_array( $_POST['regions'] ) ? wp_unslash( $_POST['regions'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- exact keys and typed values below.
-		$values = array();
-		$result = true;
-		$stored = (array) get_option( 'gnn_options', array() );
+		$raw       = isset( $_POST['regions'] ) && is_array( $_POST['regions'] ) ? wp_unslash( $_POST['regions'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- exact keys and typed values below.
+		$values    = array();
+		$result    = true;
+		$stored    = (array) get_option( 'gnn_options', array() );
 		$available = post_type_exists( 'gnn_layout' ) && function_exists( 'gnn_block_matches_region' );
 		foreach ( gnn_site_contexts() as $context => $label ) {
 			foreach ( gnn_site_regions() as $region => $name ) {

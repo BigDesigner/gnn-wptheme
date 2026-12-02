@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function gnn_profile_page_content( $profile, $key, $ids = array() ) {
 	$details = gnn_starter_profiles()[ $profile ];
 	$promise = __( 'We begin with your objectives and explain the options before agreeing the scope.', 'gnn' );
-	$labels   = array(
+	$labels  = array(
 		'home'      => __( 'Overview', 'gnn' ),
 		'about'     => __( 'About', 'gnn' ),
 		'services'  => __( 'Services', 'gnn' ),
@@ -28,7 +28,7 @@ function gnn_profile_page_content( $profile, $key, $ids = array() ) {
 		'portfolio' => __( 'Portfolio', 'gnn' ),
 		'gallery'   => __( 'Gallery', 'gnn' ),
 	);
-	$nav      = '';
+	$nav     = '';
 	foreach ( array_intersect_key( $labels, $ids ) as $page => $label ) {
 		$nav .= gnn_monograph_button( $label, gnn_monograph_url( $ids, $page ) );
 	}

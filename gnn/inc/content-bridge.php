@@ -49,7 +49,11 @@ function gnn_content_theme_slide_group() {
 }
 add_filter( 'gnn_content_default_slide_group', 'gnn_content_theme_slide_group' );
 
-/** Preload module assets when a shared sidebar contains a module. */
+/**
+ * Preload module assets when a shared sidebar contains a module.
+ *
+ * @param string $needed Needed.
+ */
 function gnn_content_theme_sidebar_assets( $needed ) {
 	if ( $needed || ! post_type_exists( 'gnn_layout' ) || ! function_exists( 'gnn_post_has_modules' ) ) {
 		return $needed;
@@ -59,7 +63,11 @@ function gnn_content_theme_sidebar_assets( $needed ) {
 }
 add_filter( 'gnn_content_needs_module_assets', 'gnn_content_theme_sidebar_assets' );
 
-/** Let the plugin register the theme's presentation shortcodes. */
+/**
+ * Let the plugin register the theme's presentation shortcodes.
+ *
+ * @param string $shortcodes Shortcodes.
+ */
 function gnn_content_theme_shortcodes( $shortcodes ) {
 	return $shortcodes + array(
 		'gnn_header_menu'    => 'gnn_header_shortcode',
@@ -69,7 +77,11 @@ function gnn_content_theme_shortcodes( $shortcodes ) {
 }
 add_filter( 'gnn_content_shortcodes', 'gnn_content_theme_shortcodes' );
 
-/** Suppress unavailable shared-block embeds in public content. */
+/**
+ * Suppress unavailable shared-block embeds in public content.
+ *
+ * @param string $content Content.
+ */
 function gnn_content_unavailable_embed( $content ) {
 	if ( ! shortcode_exists( 'gnn_block' ) && false !== strpos( $content, '[gnn_block' ) ) {
 		return preg_replace_callback( '/' . get_shortcode_regex( array( 'gnn_block' ) ) . '/s', 'strip_shortcode_tag', $content );

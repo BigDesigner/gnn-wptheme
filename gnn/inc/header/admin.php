@@ -303,7 +303,9 @@ function gnn_header_admin_structure_cards( $current, $resolved_label ) {
 function gnn_header_admin_live_preview( $config, $elements_state, $schema ) {
 	$default_mode = 'light' === get_theme_mod( 'gnn_default_theme', 'dark' ) ? 'light' : 'dark';
 	$woo_active   = class_exists( 'WooCommerce' );
-	$site_name    = get_bloginfo( 'name' ) ?: __( 'Site title', 'gnn' );
+	$site_name    = get_bloginfo( 'name' );
+	$site_name    = '' !== $site_name ? $site_name : __( 'Site title', 'gnn' );
+	$topbar_text  = trim( (string) gnn_option( 'topbar_text' ) );
 	$labels       = array(
 		'structure'    => $schema['header_structure'][4],
 		'surface'      => $schema['header_surface'][4],
@@ -344,7 +346,7 @@ function gnn_header_admin_live_preview( $config, $elements_state, $schema ) {
 		>
 			<div class="gnn-hp__canvas">
 				<div class="gnn-hp__topbar" data-hp-topbar<?php echo gnn_option( 'topbar_enable' ) ? '' : ' hidden'; ?>>
-				<span class="gnn-hp__topbar-text" data-hp-topbar-text><?php echo esc_html( trim( (string) gnn_option( 'topbar_text' ) ) ?: $labels['announcement'] ); ?></span>
+				<span class="gnn-hp__topbar-text" data-hp-topbar-text><?php echo esc_html( '' !== $topbar_text ? $topbar_text : $labels['announcement'] ); ?></span>
 					<span class="gnn-hp__topbar-contact" data-hp-topbar-contact><?php esc_html_e( 'Contact', 'gnn' ); ?></span>
 				</div>
 
@@ -484,7 +486,7 @@ function gnn_render_header_tab() {
 	$structure_labels = $schema['header_structure'][4];
 	$resolved_struct  = $structure_labels[ $baselines['header_structure'] ];
 
-	$overlay_choices = gnn_header_overlay_choices();
+	$overlay_choices  = gnn_header_overlay_choices();
 	$overlay_resolved = $baselines['header_overlay'] ? __( 'On', 'gnn' ) : __( 'Off', 'gnn' );
 	/* translators: %s: resolved On/Off label. */
 	$overlay_choices[''] = sprintf( __( 'Default (%s)', 'gnn' ), $overlay_resolved );

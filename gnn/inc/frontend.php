@@ -89,6 +89,8 @@ add_action( 'wp_enqueue_scripts', 'gnn_enqueue_features' );
 
 /**
  * Render the top announcement bar (called from header.php).
+ *
+ * @param mixed $config Header configuration.
  */
 function gnn_render_topbar( $config = null ) {
 	$config = $config ?? gnn_header_config();
@@ -97,7 +99,10 @@ function gnn_render_topbar( $config = null ) {
 	}
 
 	$vars = array();
-	foreach ( array( 'bg' => 'topbar_bg', 'fg' => 'topbar_text_color' ) as $part => $key ) {
+	foreach ( array(
+		'bg' => 'topbar_bg',
+		'fg' => 'topbar_text_color',
+	) as $part => $key ) {
 		$color = sanitize_hex_color( (string) gnn_option( $key ) );
 		if ( $color ) {
 			$vars[] = '--gnn-topbar-' . $part . ':' . $color;
@@ -228,7 +233,7 @@ function gnn_render_mobile_dock() {
 	}
 	echo '<nav class="gnn-dock" aria-label="' . esc_attr__( 'Mobile actions', 'gnn' ) . '">';
 	foreach ( $items as $item ) {
-		$type = $item['type'];
+		$type  = $item['type'];
 		$label = '<span class="gnn-dock__lbl">' . esc_html( $item['label'] ) . '</span>';
 		if ( 'theme' === $type ) {
 			gnn_render_header_theme_toggle( 'gnn-dock__item', $item['label'] );
@@ -236,10 +241,17 @@ function gnn_render_mobile_dock() {
 		}
 		$search = 'search' === $type && 'link' !== $config['header_search_mode'];
 		?>
-		<a class="gnn-dock__item" href="<?php echo esc_url( $item['url'] ); ?>"<?php if ( $search ) : ?> data-gnn-dock-search<?php endif; ?>>
+		<a class="gnn-dock__item" href="<?php echo esc_url( $item['url'] ); ?>"
+		<?php
+		if ( $search ) :
+			?>
+			data-gnn-dock-search<?php endif; ?>>
 			<?php gnn_header_icon( $type, 'gnn-dock__ico' ); ?>
 			<?php echo $label; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above. ?>
-			<?php if ( 'cart' === $type && function_exists( 'gnn_render_cart_count' ) ) { gnn_render_cart_count(); } ?>
+			<?php
+			if ( 'cart' === $type && function_exists( 'gnn_render_cart_count' ) ) {
+				gnn_render_cart_count(); }
+			?>
 		</a>
 		<?php
 	}

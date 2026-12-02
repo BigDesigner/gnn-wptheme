@@ -150,7 +150,9 @@ function gnn_studio_seed_journal_image( $id, $post ) {
 			'post_status'    => 'inherit',
 			'posts_per_page' => 1,
 			'fields'         => 'ids',
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Bounded lookup of one imported image.
 			'meta_key'       => '_gnn_demo',
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Bounded lookup of one imported image.
 			'meta_value'     => 'studio:image-journal-' . ( (int) $match[1] + 1 ),
 		)
 	);
@@ -159,7 +161,11 @@ function gnn_studio_seed_journal_image( $id, $post ) {
 	}
 }
 
-/** Render the live journal through WordPress's native Latest Posts block. */
+/**
+ * Render the live journal through WordPress's native Latest Posts block.
+ *
+ * @param array $atts Attributes.
+ */
 function gnn_studio_journal_posts( $atts ) {
 	$atts = shortcode_atts( array( 'limit' => 3 ), $atts, 'gnn_studio_journal' );
 	return render_block(
@@ -181,10 +187,16 @@ function gnn_studio_journal_posts( $atts ) {
 	);
 }
 
-/** Use imported media when present so Elementor and WordPress can use attachment metadata. */
-function gnn_studio_image( $name, $media, $class = '' ) {
+/**
+ * Use imported media when present so Elementor and WordPress can use attachment metadata.
+ *
+ * @param string $name Name.
+ * @param string $media Media.
+ * @param string $classes CSS classes.
+ */
+function gnn_studio_image( $name, $media, $classes = '' ) {
 	$images = gnn_studio_images();
-	$widget = gnn_st_img( 'studio', $name, $images[ $name ], $class );
+	$widget = gnn_st_img( 'studio', $name, $images[ $name ], $classes );
 	$id     = (int) ( $media[ $name ] ?? 0 );
 	$url    = $id ? wp_get_attachment_image_url( $id, 'full' ) : false;
 	if ( $url ) {
@@ -195,15 +207,26 @@ function gnn_studio_image( $name, $media, $class = '' ) {
 	return $widget;
 }
 
-/** Common section shell. */
+/**
+ * Common section shell.
+ *
+ * @param string $name Name.
+ * @param array  $children Child elements.
+ */
 function gnn_studio_band( $name, $children ) {
 	return gnn_st_band( 'gnn-studio', $name, $children );
 }
 
-/** Intro title and lead for an inner page. */
+/**
+ * Intro title and lead for an inner page.
+ *
+ * @param string $key Page key.
+ * @param string $title Title.
+ * @param string $lead Lead.
+ */
 function gnn_studio_page_head( $key, $title, $lead ) {
-	$pages = gnn_studio_pages();
-	$head  = gnn_st_page_head( 'gnn-studio', $pages[ $key ], $title, $lead );
+	$pages                            = gnn_studio_pages();
+	$head                             = gnn_st_page_head( 'gnn-studio', $pages[ $key ], $title, $lead );
 	$head['settings']['css_classes'] .= ' gnn-studio-pagehead-' . $key;
 	return $head;
 }
@@ -220,7 +243,11 @@ function gnn_studio_mail_link() {
 	return gnn_st_b( $email, 'mailto:' . $email, 'gnn-studio-mail' );
 }
 
-/** Shared closing invitation with both email and project enquiry links. */
+/**
+ * Shared closing invitation with both email and project enquiry links.
+ *
+ * @param array $ids Installed page IDs.
+ */
 function gnn_studio_cta( $ids ) {
 	return gnn_studio_band(
 		'cta',
@@ -259,7 +286,12 @@ function gnn_studio_capabilities() {
 	);
 }
 
-/** A group of editorial rows, with optional sequence numbers. */
+/**
+ * A group of editorial rows, with optional sequence numbers.
+ *
+ * @param array $items Items.
+ * @param bool  $numbered Numbered.
+ */
 function gnn_studio_rows( $items, $numbered = false ) {
 	$rows = array();
 	foreach ( $items as $index => $item ) {
@@ -276,7 +308,11 @@ function gnn_studio_rows( $items, $numbered = false ) {
 	return gnn_st_c( 'gnn-studio-rows' . ( $numbered ? ' gnn-studio-rows-numbered' : '' ), $rows, true );
 }
 
-/** Four phases used on Home and Services. */
+/**
+ * Four phases used on Home and Services.
+ *
+ * @param string $eyebrow Eyebrow.
+ */
 function gnn_studio_process( $eyebrow ) {
 	return gnn_studio_band(
 		'process',
@@ -295,13 +331,18 @@ function gnn_studio_process( $eyebrow ) {
 	);
 }
 
-/** Curated project cards with native widgets and links to the imported records. */
+/**
+ * Curated project cards with native widgets and links to the imported records.
+ *
+ * @param array $ids Installed page IDs.
+ * @param array $data Design data.
+ */
 function gnn_studio_selected_work( $ids, $data ) {
 	$projects = gnn_studio_data()['projects'];
 	$cards    = array();
 	foreach ( $projects as $name => $project ) {
-		$id  = (int) ( $data['projects'][ $name ] ?? 0 );
-		$url = $id && 'publish' === get_post_status( $id ) ? get_permalink( $id ) : false;
+		$id      = (int) ( $data['projects'][ $name ] ?? 0 );
+		$url     = $id && 'publish' === get_post_status( $id ) ? get_permalink( $id ) : false;
 		$cards[] = gnn_st_c(
 			'gnn-studio-project',
 			array(
@@ -335,7 +376,12 @@ function gnn_studio_selected_work( $ids, $data ) {
 	);
 }
 
-/** Home composition. */
+/**
+ * Home composition.
+ *
+ * @param array $ids Installed page IDs.
+ * @param array $data Design data.
+ */
 function gnn_studio_home( $ids, $data ) {
 	return array(
 		gnn_st_c(
@@ -416,7 +462,11 @@ function gnn_studio_home( $ids, $data ) {
 	);
 }
 
-/** Work archive with the theme's filterable live project collection. */
+/**
+ * Work archive with the theme's filterable live project collection.
+ *
+ * @param array $ids Installed page IDs.
+ */
 function gnn_studio_work( $ids ) {
 	return array(
 		gnn_studio_page_head( 'work', __( 'Work out in the world.', 'gnn' ), __( 'Identities, digital products and campaigns made to be used, seen and remembered.', 'gnn' ) ),
@@ -424,14 +474,25 @@ function gnn_studio_work( $ids ) {
 			'work',
 			array(
 				gnn_st_h( __( 'Project archive', 'gnn' ), 2, 'gnn-studio-accessible' ),
-				gnn_st_mod( 'portfolio', array( 'columns' => 2, 'limit' => 12, 'filters' => 'yes' ) ),
+				gnn_st_mod(
+					'portfolio',
+					array(
+						'columns' => 2,
+						'limit'   => 12,
+						'filters' => 'yes',
+					)
+				),
 			)
 		),
 		gnn_studio_cta( $ids ),
 	);
 }
 
-/** Services, deliverables and practical questions. */
+/**
+ * Services, deliverables and practical questions.
+ *
+ * @param array $ids Installed page IDs.
+ */
 function gnn_studio_services( $ids ) {
 	$blocks = array();
 	foreach ( gnn_studio_capabilities() as $index => $capability ) {
@@ -478,7 +539,12 @@ function gnn_studio_services( $ids ) {
 	);
 }
 
-/** Studio manifesto, images, values and team. */
+/**
+ * Studio manifesto, images, values and team.
+ *
+ * @param array $ids Installed page IDs.
+ * @param array $data Design data.
+ */
 function gnn_studio_studio( $ids, $data ) {
 	$media = $data['media'] ?? array();
 	return array(

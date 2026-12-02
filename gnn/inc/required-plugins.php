@@ -27,6 +27,26 @@ function gnn_panel_plugins() {
 	);
 }
 
+/**
+ * Whether a catalog plugin is running, detected by its own class or constant.
+ *
+ * @param string $slug Catalog key.
+ * @return bool
+ */
+function gnn_plugin_loaded( $slug ) {
+	switch ( $slug ) {
+		case 'gnn-content':
+			return defined( 'GNN_CONTENT_VERSION' );
+		case 'elementor':
+			return defined( 'ELEMENTOR_VERSION' ) || class_exists( '\Elementor\Plugin' );
+		case 'woocommerce':
+			return class_exists( 'WooCommerce' );
+		case 'gnn-lightbox':
+			return defined( 'GNN_LIGHTBOX_VERSION' );
+	}
+	return false;
+}
+
 /** Release package of GNN Content that matches this theme version. */
 function gnn_content_package_url() {
 	return 'https://github.com/BigDesigner/gnn-wptheme/releases/download/v' . GNN_VERSION . '/gnn-content-' . GNN_VERSION . '.zip';

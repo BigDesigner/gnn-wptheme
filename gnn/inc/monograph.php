@@ -151,7 +151,7 @@ function gnn_monograph_image( $name, $alt, $url = '', $lightbox = false ) {
  */
 function gnn_monograph_image_size( $src ) {
 	static $sizes = array();
-	$src = (string) strtok( $src, '?#' );
+	$src          = (string) strtok( $src, '?#' );
 	if ( isset( $sizes[ $src ] ) ) {
 		return $sizes[ $src ];
 	}

@@ -139,6 +139,10 @@ textarea { resize: vertical; }
 	margin: -1px; overflow: hidden; padding: 0; position: absolute;
 	word-wrap: normal;
 }
+.e-con.screen-reader-text {
+	border: 0 !important; clip-path: inset(50%) !important; height: 1px !important; width: 1px !important; min-height: 0 !important;
+	margin: -1px !important; overflow: hidden !important; padding: 0 !important; position: absolute !important;
+}
 .skip-link {
 	position: absolute; inset-inline-start: -9999px; top: 0; z-index: 999;
 	background: var(--accent); color: var(--accent-ink);

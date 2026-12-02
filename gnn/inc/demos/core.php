@@ -334,9 +334,9 @@ function gnn_core_news_grid( $data ) {
  * @return array
  */
 function gnn_core_page_home( $ids, $data ) {
-	$s       = 'gnn-core';
-	$contact = gnn_st_link( $ids, 'contact' );
-	$services = array(
+	$s             = 'gnn-core';
+	$contact       = gnn_st_link( $ids, 'contact' );
+	$services      = array(
 		array(
 			'service-1',
 			__( 'Hands arranging print layouts and colour swatches on a table', 'gnn' ),
@@ -567,8 +567,8 @@ function gnn_core_page_home( $ids, $data ) {
  * @return array
  */
 function gnn_core_page_about( $ids ) {
-	$s     = 'gnn-core';
-	$stats = array(
+	$s          = 'gnn-core';
+	$stats      = array(
 		array( '12', __( 'Years working with independent businesses', 'gnn' ) ),
 		array( '84', __( 'Completed brand and web projects', 'gnn' ) ),
 		array( '92%', __( 'Clients who return for a second stage', 'gnn' ) ),
@@ -947,8 +947,8 @@ function gnn_core_page_news( $ids, $data ) {
  * @return array
  */
 function gnn_core_page_contact() {
-	$s     = 'gnn-core';
-	$hours = array(
+	$s         = 'gnn-core';
+	$hours     = array(
 		array( __( 'Monday – Thursday', 'gnn' ), '09:00 – 18:00' ),
 		array( __( 'Friday', 'gnn' ), '09:00 – 16:00' ),
 		array( __( 'Saturday – Sunday', 'gnn' ), __( 'Closed', 'gnn' ) ),

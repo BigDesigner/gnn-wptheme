@@ -335,13 +335,15 @@ export async function testHeaderBrowser({browser,server,php}) {
    await load({header_overflow:'more'},1024);
    const more=mast.locator('.gnn-menu-more > button');
    await more.waitFor();
+   // Let the overflow pass settle before opening, or a late re-layout closes the branch.
+   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
    await more.focus();
    await page.keyboard.press('Enter');
-   assert.equal(await mast.getByRole('link',{name:'Additional resource number 11',exact:true}).isVisible(),true);
+   await mast.getByRole('link',{name:'Additional resource number 11',exact:true}).waitFor({state:'visible',timeout:5000});
    assert.ok(await overflow()<=0);
    await load({header_overflow:'collapse'},1024);
    await toggle.click();
-   assert.equal(await panel.getByRole('link',{name:'Additional resource number 11',exact:true}).isVisible(),true);
+   await panel.getByRole('link',{name:'Additional resource number 11',exact:true}).waitFor({state:'visible',timeout:5000});
   });
   await record('Header static mobile drawer locks scrolling, manages accordion and focus, and dismisses',async()=>{
    await load({header_behavior:'static'},390);

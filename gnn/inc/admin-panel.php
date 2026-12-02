@@ -192,7 +192,8 @@ function gnn_options_sanitize( $input ) {
 	}
 
 	if ( ! isset( $scoped['site_segment'] ) && array_key_exists( 'site_segment', $saved ) ) {
-		$scoped['site_segment'] = gnn_starter_profile_key( $saved['site_segment'] ) ?: 'general';
+		$segment                = gnn_starter_profile_key( $saved['site_segment'] );
+		$scoped['site_segment'] = '' !== $segment ? $segment : 'general';
 	}
 	$out = gnn_sanitize_platform_options( $out, $scoped );
 	if ( isset( $input['header_layout'] ) && in_array( $input['header_layout'], array( 'standard', 'centered' ), true ) && ( $saved['header_layout'] ?? 'standard' ) !== $input['header_layout'] ) {
@@ -557,7 +558,8 @@ function gnn_field_textarea( $key, $label, $value, $rows = 5, $hint = '' ) {
  * @param string   $hint    Optional description.
  */
 function gnn_field_select( $key, $label, $options, $hint = '' ) {
-	$current = 'site_segment' === $key ? ( gnn_site_profile() ?: 'general' ) : (string) gnn_option( $key );
+	$profile = gnn_site_profile();
+	$current = 'site_segment' === $key ? ( '' !== $profile ? $profile : 'general' ) : (string) gnn_option( $key );
 
 	$card_presets = array(
 		'header_layout'           => array(
@@ -873,7 +875,7 @@ function gnn_panel_render() {
 				<span class="gnn-header-badge">v<?php echo esc_html( GNN_VERSION ); ?></span>
 				<?php if ( function_exists( 'gnn_updates_enabled' ) && gnn_updates_enabled() ) : ?>
 					<?php
-					$gnn_hdr_release = current_user_can( 'update_themes' ) && function_exists( 'gnn_updater' ) ? gnn_updater()->get_remote_release() : false;
+					$gnn_hdr_release    = current_user_can( 'update_themes' ) && function_exists( 'gnn_updater' ) ? gnn_updater()->get_remote_release() : false;
 					$gnn_hdr_has_update = $gnn_hdr_release && gnn_updater()->prepare_update( $gnn_hdr_release );
 					?>
 					<?php if ( $gnn_hdr_has_update ) : ?>
@@ -1127,13 +1129,14 @@ function gnn_panel_render() {
 						gnn_field_color( 'title_overlay_bg', __( 'Overlay title background color', 'gnn' ), (string) gnn_option( 'title_overlay_bg' ), '#000000' );
 						gnn_field_number( 'title_overlay_bg_opacity', __( 'Overlay title background opacity (%)', 'gnn' ), 0, 100 );
 						?>
+						<?php gnn_card_close(); ?>
 
 						<?php if ( class_exists( 'WooCommerce' ) ) : ?>
+							<?php gnn_card_open( __( 'Shop', 'gnn' ) ); ?>
 							<?php gnn_field_number( 'shop_columns', __( 'Shop columns', 'gnn' ), 2, 6 ); ?>
 							<?php gnn_field_number( 'shop_per_page', __( 'Products per page', 'gnn' ), 2, 48 ); ?>
+							<?php gnn_card_close(); ?>
 						<?php endif; ?>
-
-						<?php gnn_card_close(); ?>
 						<?php gnn_card_open( __( '404 page', 'gnn' ) ); ?>
 						<?php gnn_field_text( 'error404_title', __( '404 title', 'gnn' ), (string) gnn_option( 'error404_title' ), __( 'Page not found', 'gnn' ) ); ?>
 						<?php gnn_field_textarea( 'error404_text', __( '404 description', 'gnn' ), (string) gnn_option( 'error404_text' ), 2 ); ?>

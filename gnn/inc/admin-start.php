@@ -9,7 +9,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** Link to a panel tab. */
+/**
+ * Link to a panel tab.
+ *
+ * @param string $tab Tab.
+ * @param string $args Arguments.
+ */
 function gnn_start_tab_url( $tab, $args = '' ) {
 	return admin_url( 'admin.php?page=gnn-panel' . $args . '#gnn-tab-' . $tab );
 }
@@ -20,11 +25,11 @@ function gnn_start_tab_url( $tab, $args = '' ) {
  * @return array[] Each item: label, done, url, action.
  */
 function gnn_start_steps() {
-	$logo     = gnn_option( 'logo_light' ) || gnn_option( 'logo_dark' ) || has_custom_logo();
-	$accent   = strtolower( (string) get_theme_mod( 'gnn_accent_color', '#34d399' ) );
-	$home     = 'page' === get_option( 'show_on_front' ) && (int) get_option( 'page_on_front' ) > 0;
-	$contact  = '' !== trim( (string) gnn_option( 'company_email' ) ) || '' !== trim( (string) gnn_option( 'company_phone' ) );
-	$design   = '' !== gnn_site_profile();
+	$logo    = gnn_option( 'logo_light' ) || gnn_option( 'logo_dark' ) || has_custom_logo();
+	$accent  = strtolower( (string) get_theme_mod( 'gnn_accent_color', '#34d399' ) );
+	$home    = 'page' === get_option( 'show_on_front' ) && (int) get_option( 'page_on_front' ) > 0;
+	$contact = '' !== trim( (string) gnn_option( 'company_email' ) ) || '' !== trim( (string) gnn_option( 'company_phone' ) );
+	$design  = '' !== gnn_site_profile();
 	return array(
 		array(
 			'label'  => __( 'Choose a design', 'gnn' ),

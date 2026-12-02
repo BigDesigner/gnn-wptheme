@@ -42,7 +42,11 @@ function gnn_render_revslider() {
 	echo '<div class="gnn-revslider">' . do_shortcode( '[rev_slider alias="' . $alias . '"]' ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- plugin markup; alias is restricted to [A-Za-z0-9_-].
 }
 
-/** Layout hook for Slider Revolution heroes. */
+/**
+ * Layout hook for Slider Revolution heroes.
+ *
+ * @param string $classes CSS classes.
+ */
 function gnn_revslider_body_class( $classes ) {
 	if ( is_front_page() && function_exists( 'gnn_revslider_active' ) && gnn_revslider_active() ) {
 		$classes[] = 'gnn-has-revslider';

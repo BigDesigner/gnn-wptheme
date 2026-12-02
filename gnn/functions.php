@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GNN_VERSION', '2.17.1' );
+define( 'GNN_VERSION', '2.17.2' );
 
 /**
  * Theme setup.
@@ -27,9 +27,16 @@ function gnn_setup() {
 		'html5',
 		array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' )
 	);
-	// Logos are managed in GNN Theme Panel → Brand (light/dark + retina),
-	// so the core single "custom-logo" is intentionally NOT registered — that
-	// would add a second, conflicting Logo field in Customizer → Site Identity.
+	// The core logo is the light-mode logo; dark and retina variants stay in the panel.
+	add_theme_support(
+		'custom-logo',
+		array(
+			'height'      => 80,
+			'width'       => 240,
+			'flex-height' => true,
+			'flex-width'  => true,
+		)
+	);
 
 	// Editor styles (block editor inherits theme typography + tokens).
 	add_theme_support( 'editor-styles' );

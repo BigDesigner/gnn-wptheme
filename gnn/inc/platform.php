@@ -135,7 +135,7 @@ function gnn_platform_schema() {
 					'none'     => __( 'No theme slider', 'gnn' ),
 				),
 			),
-			'elementor_kit_sync'       => array( __( 'Sync colors and fonts with Elementor', 'gnn' ), 'bool', 0, 'global' ),
+			'elementor_kit_sync'      => array( __( 'Sync colors and fonts with Elementor', 'gnn' ), 'bool', 0, 'global' ),
 			'hero_group'              => array( __( 'Slider group', 'gnn' ), 'slide_group', 0, 'global' ),
 			'hero_engine'             => array(
 				__( 'Slider source', 'gnn' ),
@@ -451,6 +451,8 @@ function gnn_option_sanitize_field( $key, $field, $value, $saved = array() ) {
  *
  * @param string $group Settings group.
  * @param array  $exclude Keys rendered by another control.
+ * @param array  $only Only.
+ * @param mixed  $title Title.
  */
 function gnn_platform_fields( $group, $exclude = array(), $only = array(), $title = null ) {
 	$titles = array(
@@ -466,7 +468,7 @@ function gnn_platform_fields( $group, $exclude = array(), $only = array(), $titl
 		'blog_single'  => __( 'Single post layout and details', 'gnn' ),
 		'blog_media'   => __( 'Single featured image', 'gnn' ),
 	);
-	$bar = null === $title ? ( $titles[ $group ] ?? __( 'Site platform', 'gnn' ) ) : $title;
+	$bar    = null === $title ? ( $titles[ $group ] ?? __( 'Site platform', 'gnn' ) ) : $title;
 	if ( '' !== $bar ) {
 		if ( function_exists( 'gnn_section_bar' ) ) {
 			gnn_section_bar( $bar );
@@ -502,7 +504,14 @@ function gnn_platform_fields( $group, $exclude = array(), $only = array(), $titl
 			continue;
 		}
 		if ( 'topbar_mobile' === $key ) {
-			gnn_field_select( $key, $field[0], array( 1 => __( 'Show', 'gnn' ), 0 => __( 'Hide', 'gnn' ) ) );
+			gnn_field_select(
+				$key,
+				$field[0],
+				array(
+					1 => __( 'Show', 'gnn' ),
+					0 => __( 'Hide', 'gnn' ),
+				)
+			);
 			continue;
 		}
 		switch ( $field[1] ) {

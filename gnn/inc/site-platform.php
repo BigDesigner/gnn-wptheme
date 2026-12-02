@@ -291,6 +291,7 @@ function gnn_site_styles() {
 			$css .= ':root{--gnn-global-' . $slot . ':' . $color . ';}.gnn-color-' . $slot . '{color:var(--gnn-global-' . $slot . ');}';
 		}
 	}
+
 	/*
 	 * Type scale. Headings publish per-role custom properties
 	 * (--gnn-hN-size/-leading/-tracking/-weight) that main.css and

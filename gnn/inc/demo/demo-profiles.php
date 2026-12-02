@@ -323,7 +323,7 @@ function gnn_dp_import( $profile, $revision ) {
 			}
 		}
 	} else {
-		$order = array_keys( gnn_st_pages( $profile ) );
+		$order  = array_keys( gnn_st_pages( $profile ) );
 		$linked = array_map( 'intval', wp_list_pluck( (array) wp_get_nav_menu_items( $menu ), 'object_id' ) );
 		foreach ( $order as $key ) {
 			if ( ! isset( $pages[ $key ] ) || in_array( (int) $pages[ $key ], $linked, true ) ) {

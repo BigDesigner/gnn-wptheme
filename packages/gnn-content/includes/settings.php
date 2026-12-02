@@ -152,7 +152,7 @@ function gnn_content_upload_mimes( $mimes ) {
 add_filter( 'upload_mimes', 'gnn_content_upload_mimes' );
 /** Honor the stored embed switch. */
 function gnn_content_performance() {
-	if ( 'gnn' !== get_template() && gnn_content_option( 'disable_oembed' ) && ! gnn_content_option( 'compatibility_mode' ) ) {
+	if ( gnn_content_option( 'disable_oembed' ) && ! gnn_content_option( 'compatibility_mode' ) ) {
 		remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
 		remove_action( 'wp_head', 'wp_oembed_add_host_js' ); }
 }

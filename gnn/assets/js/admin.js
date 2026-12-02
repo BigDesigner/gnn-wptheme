@@ -261,7 +261,9 @@
 		targets.forEach( function ( target ) {
 			var button = document.createElement( 'button' );
 			button.type = 'button';
-			button.textContent = ( target.querySelector( ':scope > span' ) || target ).textContent.trim();
+			var source = ( target.querySelector( ':scope > span:not(.gnn-plugin-badge)' ) || target ).cloneNode( true );
+			source.querySelectorAll( '.gnn-plugin-badge' ).forEach( function ( badge ) { badge.remove(); } );
+			button.textContent = source.textContent.trim();
 			button.addEventListener( 'click', function () {
 				var details = target.closest( 'details' );
 				if ( details ) {

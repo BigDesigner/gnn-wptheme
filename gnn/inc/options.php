@@ -81,24 +81,24 @@ function gnn_options_schema() {
 		$schema[ $key ] = $entry;
 	}
 
-	$checkbox = static function ( $default ) {
+	$checkbox = static function ( $fallback ) {
 		return array(
 			'type'    => 'checkbox',
-			'default' => $default,
+			'default' => $fallback,
 		);
 	};
-	$clamp    = static function ( $default, $min, $max ) {
+	$clamp    = static function ( $fallback, $min, $max ) {
 		return array(
 			'type'    => 'clamp',
-			'default' => $default,
+			'default' => $fallback,
 			'min'     => $min,
 			'max'     => $max,
 		);
 	};
-	$enum     = static function ( $default, $allowed ) {
+	$enum     = static function ( $fallback, $allowed ) {
 		return array(
 			'type'    => 'enum',
-			'default' => $default,
+			'default' => $fallback,
 			'allowed' => $allowed,
 		);
 	};
@@ -110,10 +110,10 @@ function gnn_options_schema() {
 			'strip_tags' => $strip_tags,
 		);
 	};
-	$typed    = static function ( $type, $default = '' ) {
+	$typed    = static function ( $type, $fallback = '' ) {
 		return array(
 			'type'    => $type,
-			'default' => $default,
+			'default' => $fallback,
 		);
 	};
 	$text     = $typed( 'text' );
@@ -300,7 +300,7 @@ function gnn_is_stored_logo_url( $key, $value ) {
 	if ( is_array( $options ) && isset( $options[ $key ] ) && $value === $options[ $key ] ) {
 		return true;
 	}
-	return $value === get_theme_mod( $key );
+	return get_theme_mod( $key ) === $value;
 }
 
 /**
@@ -385,8 +385,90 @@ function gnn_logo_img( $id_1x, $id_2x, $css_class, $priority = 'eager' ) {
 }
 
 /**
+ * Core logo reads (Site Identity, get_custom_logo(), SEO plugins) see the panel light logo.
+ *
+ * @param mixed $value Stored custom_logo theme mod.
+ * @return mixed
+ */
+function gnn_core_logo_mod( $value ) {
+	if ( absint( $value ) ) {
+		return absint( $value );
+	}
+	$light = gnn_option( 'logo_light' );
+	return is_numeric( $light ) && absint( $light ) ? absint( $light ) : $value;
+}
+add_filter( 'theme_mod_custom_logo', 'gnn_core_logo_mod' );
+
+/**
+ * Keep the core logo equal to the panel light logo after every panel write.
+ *
+ * @param mixed $old_value Previous options.
+ * @param mixed $value     New options.
+ */
+function gnn_sync_core_logo( $old_value, $value ) {
+	$light = is_array( $value ) && array_key_exists( 'logo_light', $value ) ? $value['logo_light'] : null;
+	if ( null === $light ) {
+		return;
+	}
+	$mods = get_theme_mods();
+	$raw  = is_array( $mods ) && isset( $mods['custom_logo'] ) ? $mods['custom_logo'] : null;
+	if ( is_numeric( $light ) ) {
+		if ( null === $raw || absint( $raw ) !== absint( $light ) ) {
+			set_theme_mod( 'custom_logo', absint( $light ) );
+		}
+	} elseif ( null !== $raw ) {
+		// Historical URL logos are not attachments; the core logo stays empty for them.
+		remove_theme_mod( 'custom_logo' );
+	}
+}
+add_action( 'update_option_gnn_options', 'gnn_sync_core_logo', 10, 2 );
+add_action(
+	'add_option_gnn_options',
+	function ( $option, $value ) {
+		gnn_sync_core_logo( array(), $value );
+	},
+	10,
+	2
+);
+
+/**
+ * A logo chosen or removed in Customizer → Site Identity becomes the panel light logo.
+ *
+ * @param WP_Customize_Manager $manager Customizer manager.
+ */
+function gnn_sync_customizer_logo( $manager ) {
+	if ( ! array_key_exists( 'custom_logo', (array) $manager->unsanitized_post_values() ) || ! function_exists( 'gnn_configuration_write' ) ) {
+		return;
+	}
+	$mods = get_theme_mods();
+	$logo = absint( $mods['custom_logo'] ?? 0 );
+	if ( (string) gnn_option( 'logo_light' ) === (string) $logo ) {
+		return;
+	}
+	$options               = (array) get_option( 'gnn_options', array() );
+	$options['logo_light'] = $logo;
+	gnn_configuration_write( $options );
+}
+add_action( 'customize_save_after', 'gnn_sync_customizer_logo' );
+
+/**
+ * Point the core logo control to the panel for the other variants.
+ *
+ * @param WP_Customize_Manager $manager Customizer manager.
+ */
+function gnn_core_logo_control( $manager ) {
+	$control = $manager->get_control( 'custom_logo' );
+	if ( $control ) {
+		$control->description = __( 'Light mode logo. Set dark mode and retina logos in GNN Theme Panel → Header.', 'gnn' );
+	}
+}
+add_action( 'customize_register', 'gnn_core_logo_control', 20 );
+
+/**
  * Output the site logo / title, honoring the panel's light+dark logo pair
  * with retina (2x) variants.
+ *
+ * @param int $overlay_id Overlay id.
  */
 function gnn_the_logo( $overlay_id = 0 ) {
 	$light    = gnn_option( 'logo_light' );
@@ -394,7 +476,7 @@ function gnn_the_logo( $overlay_id = 0 ) {
 	$dark     = gnn_option( 'logo_dark' );
 	$dark_2x  = gnn_option( 'logo_dark_2x' );
 
-	$markup = gnn_logo_pair( $light, $light_2x, $dark, $dark_2x, '', true );
+	$markup  = gnn_logo_pair( $light, $light_2x, $dark, $dark_2x, '', true );
 	$overlay = $overlay_id ? gnn_logo_img( $overlay_id, 0, 'gnn-logo--overlay', 'high' ) : '';
 	if ( '' !== $markup || '' !== $overlay ) {
 		$height        = max( 12, (int) gnn_option( 'logo_max_height' ) );
@@ -631,7 +713,7 @@ add_action( 'wp_enqueue_scripts', 'gnn_output_custom_css', 20 );
 // ----- Performance switches (all default ON) ----------------------------------------------------------
 
 /**
- * Performance switches: emoji, oEmbed, Heartbeat.
+ * Performance switches: emoji and Heartbeat. GNN Content handles the oEmbed switch.
  */
 function gnn_perf_boot() {
 	if ( gnn_option( 'disable_emoji' ) ) {
@@ -643,11 +725,6 @@ function gnn_perf_boot() {
 		remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
 		remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
 		add_filter( 'emoji_svg_url', '__return_false' );
-	}
-
-	if ( gnn_option( 'disable_oembed' ) && ! gnn_option( 'compatibility_mode' ) ) {
-		remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
-		remove_action( 'wp_head', 'wp_oembed_add_host_js' );
 	}
 
 	if ( gnn_option( 'heartbeat_slow' ) ) {

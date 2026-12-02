@@ -4,7 +4,7 @@ Tags: e-commerce, blog, one-column, two-columns, right-sidebar, custom-colors, c
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.17.1
+Stable tag: 2.17.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -197,6 +197,17 @@ Install the gnn-VERSION.zip asset from a GitHub release, or build gnn.zip locall
 This theme is distributed through GitHub/private ZIP, not WordPress.org.
 
 == Changelog ==
+
+= 2.17.2 =
+* Core logo: Appearance → Customize → Site Identity → Logo now uses the light-mode logo from GNN Theme Panel. Changing either one updates the other.
+* GNN Content now applies the "Remove oEmbed discovery links" switch.
+* The header search form now uses the theme search template, so plugins can filter it.
+* The Pages tab shows shop columns and products per page in their own Shop card.
+* Fields in the Site layout overrides box are stacked and full width.
+* Plugins tab section links show plugin names instead of the Required badge.
+* GNN Monograph: the home page has one page heading when the slider is shown.
+* The plugin installer screens are translated into Turkish.
+* Documentation screenshots added in English and Turkish.
 
 = 2.17.1 =
 * Required plugins: the admin shows a notice to install and activate GNN Content and Elementor, and recommends WooCommerce and GNN Lightbox (TGM Plugin Activation 2.6.1).

@@ -148,11 +148,11 @@ function gnn_launch_band( $name, $children, $anchor_id = '' ) {
  * @param mixed  $group    Optional slide group ID.
  * @return array
  */
-function gnn_launch_page( $page_key, $page_ids = array(), $data = array(), $group = 0 ) {
+function gnn_launch_page( $page_key, $page_ids = array(), $data = array(), $group = 0 ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Shared page builder signature.
 	if ( 'home' !== $page_key ) {
 		return array();
 	}
-	return gnn_launch_home( $page_ids );
+	return gnn_launch_home();
 }
 
 /**
@@ -171,10 +171,9 @@ function gnn_launch_page( $page_key, $page_ids = array(), $data = array(), $grou
  * 10. contact (details + contact area)
  * 11. closing (final launch line)
  *
- * @param array $page_ids Installed page IDs.
  * @return array
  */
-function gnn_launch_home( $page_ids ) {
+function gnn_launch_home() {
 	$s = 'gnn-launch';
 
 	// 1. Overview (Hero).
@@ -419,7 +418,7 @@ function gnn_launch_home( $page_ids ) {
 	);
 
 	// 6. Gallery (4-up grid using gallery-1..4).
-	$gallery_data = array(
+	$gallery_data  = array(
 		array(
 			'gallery-1',
 			__( 'Olen Mist humidifier on a bedside table', 'gnn' ),

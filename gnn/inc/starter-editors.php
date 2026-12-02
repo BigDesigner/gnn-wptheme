@@ -327,7 +327,7 @@ function gnn_install_profile_pages( $profile, $editor, $data = array(), $group =
 	if ( 'elementor' === $editor && ! gnn_starter_elementor_available() ) {
 		return new WP_Error( 'gnn_starter_elementor', __( 'Activate Elementor 3.6 or newer before installing this edition.', 'gnn' ) );
 	}
-	$pages = array(
+	$pages  = array(
 		'home'     => __( 'Home', 'gnn' ),
 		'about'    => __( 'About', 'gnn' ),
 		'services' => __( 'Services', 'gnn' ),

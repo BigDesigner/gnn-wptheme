@@ -180,7 +180,8 @@ function gnn_wipe_step( $job ) {
 		}
 		$email    = $user->user_email;
 		$url      = get_option( 'siteurl' );
-		$home     = get_option( 'home' );
+		$stored   = wp_load_alloptions();
+		$home     = $stored['home'] ?? $url; // Raw stored value: home_url() may carry a language filter.
 		$locale   = $job['locale'] ?? get_locale();
 		$sessions = get_user_meta( $owner, 'session_tokens', true );
 	 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- deletion scope is the verified local users table and retained owner.

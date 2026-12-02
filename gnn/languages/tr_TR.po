@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GNN 2.17.1\n"
+"Project-Id-Version: GNN 2.17.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 23:38+0000\n"
-"PO-Revision-Date: 2026-12-01 23:38+0000\n"
+"POT-Creation-Date: 2026-12-02 11:50+0000\n"
+"PO-Revision-Date: 2026-12-02 11:50+0000\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -27,6 +27,12 @@ msgstr "%1$d / %2$d"
 
 msgid "%1$d of %2$d done"
 msgstr "%1$d / %2$d tamamlandı"
+
+msgid "%1$s installed and activated successfully."
+msgstr "%1$s kuruldu ve etkinleştirildi."
+
+msgid "%1$s installed successfully."
+msgstr "%1$s kuruldu."
 
 msgid "%1$s needs a newer version to work with this theme. Update the plugin."
 msgstr "%1$s bu temayla çalışmak için daha yeni bir sürüm gerektiriyor. Eklentiyi güncelleyin."
@@ -429,6 +435,9 @@ msgstr "İşlem etiketi"
 msgid "Activate"
 msgstr "Etkinleştir"
 
+msgid "Activate %2$s"
+msgstr "%2$s etkinleştir"
+
 msgid "Activate Elementor 3.6 or newer before installing this edition."
 msgstr "Bu sürümü kurmadan önce Elementor 3.6 veya üstünü etkinleştirin."
 
@@ -573,6 +582,12 @@ msgstr "Tüm gövdeler yapıştırıcı yerine standart alyan vidalarla sabitlen
 msgid "All groups"
 msgstr "Tüm gruplar"
 
+msgid "All installations and activations have been completed."
+msgstr "Tüm kurulum ve etkinleştirmeler tamamlandı."
+
+msgid "All installations have been completed."
+msgstr "Tüm kurulumlar tamamlandı."
+
 msgid "All news"
 msgstr "Tüm haberler"
 
@@ -581,6 +596,9 @@ msgstr "Tüm sayfalar, yazılar, projeler, galeriler, slaytlar, menüler, yoruml
 
 msgid "All plugins are installed and active. %1$s"
 msgstr "Tüm eklentiler kurulu ve etkin. %1$s"
+
+msgid "All plugins installed and activated successfully. %1$s"
+msgstr "Tüm eklentiler kuruldu ve etkinleştirildi. %1$s"
 
 msgid "All projects"
 msgstr "Tüm projeler"
@@ -599,6 +617,9 @@ msgstr "Alternatif yüzey arka planı"
 
 msgid "An audience facing a conference stage"
 msgstr "Konferans sahnesine dönük dinleyiciler"
+
+msgid "An error occurred while installing %1$s: <strong>%2$s</strong>."
+msgstr "%1$s kurulurken hata oluştu: <strong>%2$s</strong>."
 
 msgid "An exhibition website that lets visitors trace twelve installations through sketches, film and installation notes."
 msgstr "Ziyaretçilerin eskizler, filmler ve kurulum notlarıyla on iki enstalasyonu takip edebildiği bir sergi sitesi."
@@ -812,6 +833,9 @@ msgstr "Kullanılabilir"
 
 msgid "Available Monday to Friday, 09:00 to 17:30 UK time."
 msgstr "Pazartesi - Cuma, Birleşik Krallık saatiyle 09:00 - 17:30 arası ulaşabilirsiniz."
+
+msgid "Available version:"
+msgstr "Mevcut sürüm:"
 
 msgid "BRAND."
 msgstr "MARKA."
@@ -2139,6 +2163,9 @@ msgstr "Dışa aktarma kapsamı"
 msgid "Export settings"
 msgstr "Ayarları dışa aktar"
 
+msgid "External Source"
+msgstr "Harici kaynak"
+
 msgid "External consent bridge required when analytics is used"
 msgstr "Analiz kullanıldığında harici izin bağlantısı gerekir"
 
@@ -2718,6 +2745,9 @@ msgstr "Gizle"
 msgid "Hide Breadcrumb"
 msgstr "Breadcrumb’ı Gizle"
 
+msgid "Hide Details"
+msgstr "Ayrıntıları gizle"
+
 msgid "Hide header"
 msgstr "Üst bölümü gizle"
 
@@ -2925,11 +2955,20 @@ msgstr "Ekibimizden paylaşımlar"
 msgid "Install"
 msgstr "Yükle"
 
+msgid "Install %2$s"
+msgstr "%2$s kur"
+
 msgid "Install Elementor"
 msgstr "Elementor’u yükle"
 
 msgid "Install GNN Content"
 msgstr "GNN Content’i kur"
+
+msgid "Install Plugins"
+msgstr "Eklentileri kur"
+
+msgid "Install Required Plugins"
+msgstr "Gerekli eklentileri kur"
 
 msgid "Install a complete design"
 msgstr "Hazır bir tasarım yükleyin"
@@ -2955,8 +2994,23 @@ msgstr "Kurulum başarısız."
 msgid "Installation stopped. Check the server and retry."
 msgstr "Kurulum durdu. Sunucuyu kontrol edip yeniden deneyin."
 
+msgid "Installed But Not Activated"
+msgstr "Kurulu ama etkin değil"
+
+msgid "Installed version:"
+msgstr "Kurulu sürüm:"
+
 msgid "Installed version: %s"
 msgstr "Kurulu sürüm: %s"
+
+msgid "Installing Plugin %1$s (%2$d/%3$d)"
+msgstr "Eklenti kuruluyor: %1$s (%2$d/%3$d)"
+
+msgid "Installing Plugin: %s"
+msgstr "Eklenti kuruluyor: %s"
+
+msgid "Installing and Activating Plugin %1$s (%2$d/%3$d)"
+msgstr "Eklenti kuruluyor ve etkinleştiriliyor: %1$s (%2$d/%3$d)"
 
 msgid "Installing demo…"
 msgstr "Demo yükleniyor…"
@@ -3161,6 +3215,9 @@ msgstr "Açık mod (1×)"
 
 msgid "Light mode (2×)"
 msgstr "Açık mod (2×)"
+
+msgid "Light mode logo. Set dark mode and retina logos in GNN Theme Panel → Header."
+msgstr "Açık mod logosu. Koyu mod ve retina logolarını GNN Tema Paneli → Üst Bölüm içinde ayarlayın."
 
 msgid "Light, material and proportion"
 msgstr "Işık, malzeme ve oran"
@@ -3435,6 +3492,9 @@ msgstr "Minimal çizgili ızgara"
 msgid "Minimal top-bordered principles"
 msgstr "Minimal üst çizgili ilkeler"
 
+msgid "Minimum required version:"
+msgstr "Gereken en düşük sürüm:"
+
 msgid "Mist, Tone and the Hub ship with universal 100–240 V USB-C adapters and regional blades. Pour is built in dedicated 120 V (North America) and 230 V (Europe, UK and Australia) editions selected at checkout."
 msgstr "Mist, Tone ve Hub, evrensel 100–240 V USB-C adaptörler ve bölgesel uçlarla gelir. Pour ise ödeme sırasında seçilen 120 V (Kuzey Amerika) ve 230 V (Avrupa, Birleşik Krallık ve Avustralya) sürümleriyle üretilir."
 
@@ -3633,6 +3693,9 @@ msgstr "Hayır"
 msgid "No action taken. %1$s was already active."
 msgstr "İşlem yapılmadı. %1$s zaten etkin."
 
+msgid "No action taken. Plugin %1$s was already active."
+msgstr "İşlem yapılmadı. %1$s zaten etkin."
+
 msgid "No chimes at midnight, no forced firmware pop-ups and no subscriptions. Set a single quiet schedule once and let the room take care of itself."
 msgstr "Gece yarısı uyarı sesleri, zorunlu yazılım güncellemeleri ve abonelikler yok. Sessiz bir programı bir kez ayarlayın, gerisini odaya bırakın."
 
@@ -3656,6 +3719,27 @@ msgstr "Üst bölüme atanmış menü yok. Görünüm > Menüler bölümünden b
 
 msgid "No pending changes"
 msgstr "Kaydedilmemiş değişiklik yok"
+
+msgid "No plugins are available to be activated at this time."
+msgstr "Şu anda etkinleştirilecek eklenti yok."
+
+msgid "No plugins are available to be installed at this time."
+msgstr "Şu anda kurulacak eklenti yok."
+
+msgid "No plugins are available to be updated at this time."
+msgstr "Şu anda güncellenecek eklenti yok."
+
+msgid "No plugins to install, update or activate."
+msgstr "Kurulacak, güncellenecek veya etkinleştirilecek eklenti yok."
+
+msgid "No plugins were selected to be activated. No action taken."
+msgstr "Etkinleştirmek için eklenti seçilmedi. İşlem yapılmadı."
+
+msgid "No plugins were selected to be installed. No action taken."
+msgstr "Kurmak için eklenti seçilmedi. İşlem yapılmadı."
+
+msgid "No plugins were selected to be updated. No action taken."
+msgstr "Güncellemek için eklenti seçilmedi. İşlem yapılmadı."
 
 msgid "No posts have been published yet. Publish an article from Posts to replace this placeholder card automatically."
 msgstr "Henüz bir yazı yayımlanmadı. Bu yer tutucu kartın yerine geçmesi için Yazılar bölümünden bir yazı yayımlayın."
@@ -3707,6 +3791,9 @@ msgstr "Noor Flintmere"
 
 msgid "Normal"
 msgstr "Normal"
+
+msgid "Not Installed"
+msgstr "Kurulu değil"
 
 msgid "Not active"
 msgstr "Etkin değil"
@@ -4122,11 +4209,29 @@ msgstr "Değişimin ilk 90 gününü planlamak"
 msgid "Platform uptime SLA"
 msgstr "Platform çalışma süresi SLA"
 
+msgid "Please contact the administrator of this site for help."
+msgstr "Yardım için site yöneticisine başvurun."
+
+msgid "Please contact the plugin provider and ask them to package their plugin according to the WordPress guidelines."
+msgstr "Eklenti sağlayıcısına başvurun ve eklentiyi WordPress kurallarına göre paketlemesini isteyin."
+
+msgid "Plugin"
+msgstr "Eklenti"
+
+msgid "Plugin activated successfully."
+msgstr "Eklenti etkinleştirildi."
+
 msgid "Plugin activated."
 msgstr "Eklenti etkinleştirildi."
 
+msgid "Plugin activation failed."
+msgstr "Eklenti etkinleştirilemedi."
+
 msgid "Plugin download unavailable."
 msgstr "Eklenti indirilemiyor."
+
+msgid "Plugin not activated. A higher version of %s is needed for this theme. Please update the plugin."
+msgstr "Eklenti etkinleştirilmedi. Bu tema için %s eklentisinin daha yeni bir sürümü gerekiyor. Eklentiyi güncelleyin."
 
 msgid "Plugins"
 msgstr "Eklentiler"
@@ -4184,6 +4289,9 @@ msgstr "İşletmenizin her aşaması için pratik destek."
 
 msgid "Practical ways to set a baseline, organise change and make progress visible to the people doing the work."
 msgstr "Başlangıç ölçütü belirlemenin, değişimi organize etmenin ve ilerlemeyi işi yapanlar için görünür kılmanın pratik yolları."
+
+msgid "Pre-Packaged"
+msgstr "Tema ile gelen"
 
 msgid "Pre-order"
 msgstr "Ön sipariş"
@@ -4527,6 +4635,9 @@ msgstr "Teklif iste"
 msgid "Required"
 msgstr "Zorunlu"
 
+msgid "Required Update not Available"
+msgstr "Gereken güncelleme yok"
+
 msgid "Required for ready-made sites and content modules."
 msgstr "Hazır siteler ve içerik modülleri için gerekli."
 
@@ -4535,6 +4646,9 @@ msgstr "Hazır siteler için gerekli."
 
 msgid "Required plugins"
 msgstr "Gerekli eklentiler"
+
+msgid "Requires Update"
+msgstr "Güncelleme gerekiyor"
 
 msgid "Reserve Complete"
 msgstr "Tam Set Ayırt"
@@ -4625,6 +4739,12 @@ msgstr "Perakende"
 
 msgid "Retry"
 msgstr "Yeniden dene"
+
+msgid "Return to Required Plugins Installer"
+msgstr "Gerekli eklenti kurulumuna dön"
+
+msgid "Return to the Dashboard"
+msgstr "Başlangıç ekranına dön"
 
 msgid "Return to the plugin installer"
 msgstr "Eklenti kurulumuna dön"
@@ -4851,6 +4971,9 @@ msgstr "Miras almak için boyutu 0 yapın. Harf aralığı 0 ile başlar."
 msgid "Set the creative direction and agree how we will judge the work."
 msgstr "Yaratıcı yönü belirleyin ve işi hangi ölçütlerle değerlendireceğimizi netleştirin."
 
+msgid "Set the parent_slug config variable instead."
+msgstr "Bunun yerine parent_slug ayarını kullanın."
+
 msgid "Set up your site"
 msgstr "Sitenizi kurun"
 
@@ -4952,6 +5075,9 @@ msgstr "Kısa liste, 2025"
 
 msgid "Show"
 msgstr "Göster"
+
+msgid "Show Details"
+msgstr "Ayrıntıları göster"
 
 msgid "Show a search box on the 404 page"
 msgstr "404 sayfasında arama kutusu göster"
@@ -5211,6 +5337,9 @@ msgstr "Bazı gerekli veya önerilen eklentiler eksik. Kurmaları için site yö
 msgid "Something went wrong with the plugin API."
 msgstr "Eklenti arayüzünde bir sorun oluştu."
 
+msgid "Source"
+msgstr "Kaynak"
+
 msgid "Space between cards (px)"
 msgstr "Kartlar arası boşluk (px)"
 
@@ -5415,6 +5544,9 @@ msgstr "Sistem yazı tipleri"
 msgid "System status"
 msgstr "Sistem durumu"
 
+msgid "TGMPA v%s"
+msgstr "TGMPA v%s"
+
 msgid "Tablet breakpoint"
 msgstr "Tablet kırılma noktası"
 
@@ -5582,6 +5714,11 @@ msgid_plural "The following plugins need to be updated to work with this theme: 
 msgstr[0] "Bu temayla çalışması için şu eklenti güncellenmeli: %1$s."
 msgstr[1] "Bu temayla çalışmaları için şu eklentiler güncellenmeli: %1$s."
 
+msgid "The following plugin was activated successfully:"
+msgid_plural "The following plugins were activated successfully:"
+msgstr[0] "Şu eklenti etkinleştirildi:"
+msgstr[1] "Şu eklentiler etkinleştirildi:"
+
 msgid "The following plugin was activated:"
 msgstr "Şu eklenti etkinleştirildi:"
 
@@ -5610,8 +5747,17 @@ msgstr "Fikir"
 msgid "The idea behind the space."
 msgstr "Mekânın ardındaki fikir."
 
+msgid "The installation and activation process is starting. This process may take a while on some hosts, so please be patient."
+msgstr "Kurulum ve etkinleştirme başlıyor. Bazı sunucularda bu biraz sürebilir."
+
 msgid "The installation has not finished. Continue from where it stopped."
 msgstr "Kurulum tamamlanmadı. Kaldığı yerden devam edin."
+
+msgid "The installation of %1$s failed."
+msgstr "%1$s kurulamadı."
+
+msgid "The installation process is starting. This process may take a while on some hosts, so please be patient."
+msgstr "Kurulum başlıyor. Bazı sunucularda bu biraz sürebilir."
 
 msgid "The last ten local configuration snapshots are retained. This does not replace a database/files backup. Recovery does not delete or roll back customer pages."
 msgstr "Son on yerel yapılandırma kaydı saklanır. Bu kayıtlar veritabanı ve dosya yedeğinin yerine geçmez. Kurtarma, müşteri sayfalarını silmez veya geri almaz."
@@ -5636,6 +5782,12 @@ msgstr "Aradığınız sayfa taşınmış, adı değişmiş ya da hiç var olmam
 
 msgid "The reference mapping is invalid."
 msgstr "Referans eşlemesi geçersiz."
+
+msgid "The remote plugin package consists of more than one file, but the files are not packaged in a folder."
+msgstr "Uzak eklenti paketi birden fazla dosya içeriyor ama dosyalar bir klasörde değil."
+
+msgid "The remote plugin package does not contain a folder with the desired slug and renaming did not work."
+msgstr "Uzak eklenti paketinde beklenen adla bir klasör yok ve yeniden adlandırma başarısız oldu."
 
 msgid "The requested snapshot is no longer available."
 msgstr "İstenen kurtarma kaydı artık mevcut değil."
@@ -5709,6 +5861,9 @@ msgstr "Tema güncellemeleri (GitHub)"
 msgid "Theme version"
 msgstr "Tema sürümü"
 
+msgid "There are one or more required or recommended plugins to install, update or activate."
+msgstr "Kurulması, güncellenmesi veya etkinleştirilmesi gereken gerekli ya da önerilen eklentiler var."
+
 msgid "There is an update available for: %1$s."
 msgid_plural "There are updates available for the following plugins: %1$s."
 msgstr[0] "Şu eklenti için güncelleme var: %1$s."
@@ -5725,6 +5880,9 @@ msgstr "Bu demo için Elementor gerekli."
 
 msgid "This installation is not available."
 msgstr "Bu kuruluma erişilemiyor."
+
+msgid "This plugin needs to be updated to be compatible with your theme."
+msgstr "Bu eklentinin temayla uyumlu olması için güncellenmesi gerekiyor."
 
 msgid "This preview expired or was not confirmed. Preview the file again."
 msgstr "Bu önizlemenin süresi doldu veya onaylanmadı. Dosyayı yeniden önizleyin."
@@ -5792,6 +5950,16 @@ msgstr "Başlık çubuğu"
 
 msgid "Title over featured image"
 msgstr "Öne çıkarılan görsel üzerinde başlık"
+
+msgid "To Activate <span class=\"count\">(%s)</span>"
+msgid_plural "To Activate <span class=\"count\">(%s)</span>"
+msgstr[0] "Etkinleştirilecek <span class=\"count\">(%s)</span>"
+msgstr[1] "Etkinleştirilecek <span class=\"count\">(%s)</span>"
+
+msgid "To Install <span class=\"count\">(%s)</span>"
+msgid_plural "To Install <span class=\"count\">(%s)</span>"
+msgstr[0] "Kurulacak <span class=\"count\">(%s)</span>"
+msgstr[1] "Kurulacak <span class=\"count\">(%s)</span>"
 
 msgid "Toggle dark / light mode"
 msgstr "Koyu / açık modu değiştir"
@@ -5883,6 +6051,9 @@ msgstr "İki plan"
 msgid "Two-tone background, centered image"
 msgstr "İki tonlu arka plan, ortalanmış görsel"
 
+msgid "Type"
+msgstr "Tür"
+
 msgid "Type and colour systems"
 msgstr "Tipografi ve renk sistemleri"
 
@@ -5928,11 +6099,25 @@ msgstr "Kaydedilmemiş değişiklikler"
 msgid "Unsupported database prefix."
 msgstr "Desteklenmeyen veritabanı öneki."
 
+msgid "Update"
+msgstr "Güncelle"
+
+msgid "Update %2$s"
+msgstr "%2$s güncelle"
+
+msgid "Update Available <span class=\"count\">(%s)</span>"
+msgid_plural "Update Available <span class=\"count\">(%s)</span>"
+msgstr[0] "Güncelleme var <span class=\"count\">(%s)</span>"
+msgstr[1] "Güncelleme var <span class=\"count\">(%s)</span>"
+
 msgid "Update Elementor before loading this package."
 msgstr "Bu paketi yüklemeden önce Elementor’u güncelleyin."
 
 msgid "Update GNN Content for portfolios, galleries and shared blocks."
 msgstr "Portfolyo, galeri ve ortak bloklar için GNN Content eklentisini güncelleyin."
+
+msgid "Update Required"
+msgstr "Güncelleme gerekli"
 
 msgid "Update available: version %s."
 msgstr "Güncelleme mevcut: sürüm %s."
@@ -5940,14 +6125,26 @@ msgstr "Güncelleme mevcut: sürüm %s."
 msgid "Update check complete."
 msgstr "Güncelleme kontrolü tamamlandı."
 
+msgid "Update recommended"
+msgstr "Güncelleme önerilir"
+
 msgid "Update to %s"
 msgstr "%s sürümüne güncelle"
 
 msgid "Updates worth reading"
 msgstr "Okumaya değer gelişmeler"
 
+msgid "Updating Plugin %1$s (%2$d/%3$d)"
+msgstr "Eklenti güncelleniyor: %1$s (%2$d/%3$d)"
+
+msgid "Updating Plugin: %s"
+msgstr "Eklenti güncelleniyor: %s"
+
 msgid "Updating plugin: %s"
 msgstr "Eklenti güncelleniyor: %s"
+
+msgid "Upgrade message from the plugin author:"
+msgstr "Eklenti geliştiricisinin güncelleme notu:"
 
 msgid "Upload"
 msgstr "Yükle"
@@ -6026,6 +6223,9 @@ msgstr "Doğrulama ve özel işaretleme"
 
 msgid "Verify the results against the original brief and prepare a clean handover."
 msgstr "Sonuçları orijinal brifinge göre doğrulayın ve temiz bir devir hazırlayın."
+
+msgid "Version"
+msgstr "Sürüm"
 
 msgid "Vertical timeline"
 msgstr "Dikey zaman çizelgesi"
@@ -6332,6 +6532,9 @@ msgstr "Kategori filtreli"
 
 msgid "WordPress"
 msgstr "WordPress"
+
+msgid "WordPress Repository"
+msgstr "WordPress dizini"
 
 msgid "WordPress defaults"
 msgstr "WordPress varsayılanları"

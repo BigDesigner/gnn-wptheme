@@ -23,29 +23,61 @@ function gnn_menu_layout_fields( $id, $item, $depth ) {
 		$value = in_array( 'mega-menu-parent', $classes, true ) ? 'parent' : ( in_array( 'mega-featured', $classes, true ) ? 'featured' : '' );
 	}
 	$parent_classes = 1 === $depth ? (array) get_post_meta( (int) $item->menu_item_parent, '_menu_item_classes', true ) : array();
-	$featured = 1 === $depth && in_array( 'mega-menu-parent', $parent_classes, true );
-	$image = (int) get_post_meta( $id, '_gnn_menu_image', true );
-	$src   = $image ? wp_get_attachment_image_url( $image, 'thumbnail' ) : '';
+	$featured       = 1 === $depth && in_array( 'mega-menu-parent', $parent_classes, true );
+	$image          = (int) get_post_meta( $id, '_gnn_menu_image', true );
+	$src            = $image ? wp_get_attachment_image_url( $image, 'thumbnail' ) : '';
 	?>
-	<p class="description description-wide"<?php if ( 0 !== $depth && ! $featured ) : ?> hidden<?php endif; ?>>
+	<p class="description description-wide"
+	<?php
+	if ( 0 !== $depth && ! $featured ) :
+		?>
+		hidden<?php endif; ?>>
 		<label for="gnn-menu-layout-<?php echo esc_attr( $id ); ?>"><?php echo esc_html__( 'Menu layout', 'gnn' ); ?></label><br>
 		<select data-gnn-menu-layout id="gnn-menu-layout-<?php echo esc_attr( $id ); ?>" name="gnn_menu_layout[<?php echo esc_attr( $id ); ?>]">
 			<option value="" <?php selected( $value, '' ); ?>><?php echo esc_html__( 'Standard menu item', 'gnn' ); ?></option>
-			<option value="parent" <?php selected( $value, 'parent' ); ?><?php if ( 0 !== $depth ) : ?> hidden<?php endif; ?>><?php echo esc_html__( 'Mega menu parent (top level)', 'gnn' ); ?></option>
-			<option value="featured" <?php selected( $value, 'featured' ); ?><?php if ( ! $featured ) : ?> hidden<?php endif; ?>><?php echo esc_html__( 'Featured card (second level)', 'gnn' ); ?></option>
+			<option value="parent" <?php selected( $value, 'parent' ); ?>
+			<?php
+			if ( 0 !== $depth ) :
+				?>
+				hidden<?php endif; ?>><?php echo esc_html__( 'Mega menu parent (top level)', 'gnn' ); ?></option>
+			<option value="featured" <?php selected( $value, 'featured' ); ?>
+			<?php
+			if ( ! $featured ) :
+				?>
+				hidden<?php endif; ?>><?php echo esc_html__( 'Featured card (second level)', 'gnn' ); ?></option>
 		</select>
 	</p>
-	<p class="description description-wide" data-gnn-featured-image<?php if ( ! $featured || 'featured' !== $value ) : ?> hidden<?php endif; ?>>
+	<p class="description description-wide" data-gnn-featured-image
+	<?php
+	if ( ! $featured || 'featured' !== $value ) :
+		?>
+		hidden<?php endif; ?>>
 		<input type="hidden" name="gnn_menu_image[<?php echo esc_attr( $id ); ?>]" value="<?php echo $image ? esc_attr( $image ) : ''; ?>">
-		<img width="72" height="72" alt=""<?php if ( $src ) : ?> src="<?php echo esc_url( $src ); ?>"<?php else : ?> hidden<?php endif; ?>>
+		<img width="72" height="72" alt=""
+		<?php
+		if ( $src ) :
+			?>
+			src="<?php echo esc_url( $src ); ?>"
+			<?php
+else :
+	?>
+			hidden<?php endif; ?>>
 		<button type="button" class="button" data-gnn-image-pick><?php echo esc_html__( 'Choose card image', 'gnn' ); ?></button>
-		<button type="button" class="button" data-gnn-image-clear<?php if ( ! $image ) : ?> hidden<?php endif; ?>><?php echo esc_html__( 'Remove image', 'gnn' ); ?></button>
+		<button type="button" class="button" data-gnn-image-clear
+		<?php
+		if ( ! $image ) :
+			?>
+			hidden<?php endif; ?>><?php echo esc_html__( 'Remove image', 'gnn' ); ?></button>
 	</p>
 	<?php
 }
 add_action( 'wp_nav_menu_item_custom_fields', 'gnn_menu_layout_fields', 10, 3 );
 
-/** Load the core media picker on Appearance > Menus. */
+/**
+ * Load the core media picker on Appearance > Menus.
+ *
+ * @param string $screen Screen.
+ */
 function gnn_menu_layout_assets( $screen ) {
 	if ( 'nav-menus.php' !== $screen || ! current_user_can( 'edit_theme_options' ) ) {
 		return;

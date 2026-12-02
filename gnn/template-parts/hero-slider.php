@@ -43,8 +43,8 @@ $gnn_full_height = (bool) gnn_option( 'slider_full_height' );
 							$gnn_1x = wp_get_attachment_image_src( (int) $gnn_slide['image'], 'full' );
 							$gnn_2x = wp_get_attachment_image_src( (int) $gnn_slide['image_2x'], 'full' );
 							if ( $gnn_1x && $gnn_2x && (int) $gnn_2x[1] > (int) $gnn_1x[1] ) {
-								$gnn_srcset = wp_get_attachment_image_srcset( (int) $gnn_slide['image'], 'full' );
-								$gnn_srcset = $gnn_srcset ? $gnn_srcset : esc_url( $gnn_1x[0] ) . ' ' . (int) $gnn_1x[1] . 'w';
+								$gnn_srcset         = wp_get_attachment_image_srcset( (int) $gnn_slide['image'], 'full' );
+								$gnn_srcset         = $gnn_srcset ? $gnn_srcset : esc_url( $gnn_1x[0] ) . ' ' . (int) $gnn_1x[1] . 'w';
 								$gnn_attr['srcset'] = $gnn_srcset . ', ' . esc_url( $gnn_2x[0] ) . ' ' . (int) $gnn_2x[1] . 'w';
 								$gnn_attr['sizes']  = '100vw';
 							}

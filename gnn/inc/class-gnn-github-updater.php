@@ -91,7 +91,7 @@ class GNN_GitHub_Updater {
 			return $cached;
 		}
 
-		$url  = sprintf( 'https://api.github.com/repos/%s/releases/latest', $this->repo );
+		$url = sprintf( 'https://api.github.com/repos/%s/releases/latest', $this->repo );
 		// Generic agent: the site address is never sent to the release host.
 		$agent = 'GNN-Theme-Updater/' . ( defined( 'GNN_VERSION' ) ? GNN_VERSION : '0' );
 		$args  = array(
@@ -204,7 +204,11 @@ class GNN_GitHub_Updater {
 		return $this->apply_release( $transient, $this->get_remote_release() );
 	}
 
-	/** Synchronize the installable release with the WordPress update list. */
+	/**
+	 * Synchronize the installable release with the WordPress update list.
+	 *
+	 * @param string $release Release.
+	 */
 	public function prepare_update( $release ) {
 		$updates = get_site_transient( 'update_themes' );
 		$updates = is_object( $updates ) ? $updates : new stdClass();
@@ -218,10 +222,15 @@ class GNN_GitHub_Updater {
 			set_site_transient( 'update_themes', $updates );
 		}
 		$stored = get_site_transient( 'update_themes' );
-		return $pending === ( $stored->response[ $this->theme_slug ] ?? null );
+		return ( $stored->response[ $this->theme_slug ] ?? null ) === $pending;
 	}
 
-	/** Apply a validated release using the installed parent theme version. */
+	/**
+	 * Apply a validated release using the installed parent theme version.
+	 *
+	 * @param object $transient Update transient.
+	 * @param string $release Release.
+	 */
 	private function apply_release( $transient, $release ) {
 		unset( $transient->response[ $this->theme_slug ], $transient->no_update[ $this->theme_slug ] );
 		if ( ! $release || empty( $release->download_url ) ) {

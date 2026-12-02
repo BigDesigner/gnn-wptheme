@@ -47,11 +47,11 @@ function gnn_st_id() {
 /**
  * Container. Layout comes from the class, so Elementor controls can override it.
  *
- * @param string $class Extra classes.
+ * @param string $classes Extra classes.
  * @param array  $children Child elements.
  * @param bool   $inner Nested container.
  */
-function gnn_st_c( $class, $children = array(), $inner = false ) {
+function gnn_st_c( $classes, $children = array(), $inner = false ) {
 	return array(
 		'id'       => gnn_st_id(),
 		'elType'   => 'container',
@@ -59,7 +59,7 @@ function gnn_st_c( $class, $children = array(), $inner = false ) {
 		'settings' => array(
 			'content_width'  => 'full',
 			'flex_direction' => 'column',
-			'css_classes'    => 'gnn-st ' . $class,
+			'css_classes'    => 'gnn-st ' . $classes,
 		),
 		'elements' => array_values( array_filter( $children ) ),
 	);
@@ -70,11 +70,11 @@ function gnn_st_c( $class, $children = array(), $inner = false ) {
  *
  * @param string $type Element or post type.
  * @param array  $settings Widget settings.
- * @param string $class Extra CSS classes.
+ * @param string $classes Extra CSS classes.
  */
-function gnn_st_w( $type, $settings, $class = '' ) {
-	if ( '' !== $class ) {
-		$settings['_css_classes'] = $class;
+function gnn_st_w( $type, $settings, $classes = '' ) {
+	if ( '' !== $classes ) {
+		$settings['_css_classes'] = $classes;
 	}
 	return array(
 		'id'         => gnn_st_id(),
@@ -90,16 +90,16 @@ function gnn_st_w( $type, $settings, $class = '' ) {
  *
  * @param string $text Text content.
  * @param int    $level Heading level.
- * @param string $class Extra CSS classes.
+ * @param string $classes Extra CSS classes.
  */
-function gnn_st_h( $text, $level = 2, $class = '' ) {
+function gnn_st_h( $text, $level = 2, $classes = '' ) {
 	return gnn_st_w(
 		'heading',
 		array(
 			'title'       => $text,
 			'header_size' => 'h' . $level,
 		),
-		$class
+		$classes
 	);
 }
 
@@ -107,10 +107,10 @@ function gnn_st_h( $text, $level = 2, $class = '' ) {
  * Paragraph widget.
  *
  * @param string $text Text content.
- * @param string $class Extra CSS classes.
+ * @param string $classes Extra CSS classes.
  */
-function gnn_st_p( $text, $class = '' ) {
-	return gnn_st_w( 'text-editor', array( 'editor' => '<p>' . esc_html( $text ) . '</p>' ), $class );
+function gnn_st_p( $text, $classes = '' ) {
+	return gnn_st_w( 'text-editor', array( 'editor' => '<p>' . esc_html( $text ) . '</p>' ), $classes );
 }
 
 /**
@@ -118,16 +118,16 @@ function gnn_st_p( $text, $class = '' ) {
  *
  * @param string $label Visible label.
  * @param string $url Destination URL.
- * @param string $class Extra CSS classes.
+ * @param string $classes Extra CSS classes.
  */
-function gnn_st_b( $label, $url, $class = '' ) {
+function gnn_st_b( $label, $url, $classes = '' ) {
 	return gnn_st_w(
 		'button',
 		array(
 			'text' => $label,
 			'link' => array( 'url' => esc_url_raw( $url ) ),
 		),
-		$class
+		$classes
 	);
 }
 
@@ -181,9 +181,9 @@ function gnn_st_url( $profile, $name ) {
  * @param string $profile Design key.
  * @param string $name Image name or section key.
  * @param string $alt Alternative text.
- * @param string $class Extra CSS classes.
+ * @param string $classes Extra CSS classes.
  */
-function gnn_st_img( $profile, $name, $alt, $class = '' ) {
+function gnn_st_img( $profile, $name, $alt, $classes = '' ) {
 	return gnn_st_w(
 		'image',
 		array(
@@ -195,7 +195,7 @@ function gnn_st_img( $profile, $name, $alt, $class = '' ) {
 			'image_size' => 'full',
 			'link_to'    => 'none',
 		),
-		$class
+		$classes
 	);
 }
 
@@ -204,20 +204,20 @@ function gnn_st_img( $profile, $name, $alt, $class = '' ) {
  *
  * @param string $module Collection module name.
  * @param array  $settings Widget settings.
- * @param string $class Extra CSS classes.
+ * @param string $classes Extra CSS classes.
  */
-function gnn_st_mod( $module, $settings, $class = '' ) {
-	return gnn_st_w( 'gnn-' . $module, $settings, $class );
+function gnn_st_mod( $module, $settings, $classes = '' ) {
+	return gnn_st_w( 'gnn-' . $module, $settings, $classes );
 }
 
 /**
  * Small marked-up block for details a Free widget does not cover.
  *
  * @param string $html HTML content.
- * @param string $class Extra CSS classes.
+ * @param string $classes Extra CSS classes.
  */
-function gnn_st_html( $html, $class = '' ) {
-	return gnn_st_w( 'html', array( 'html' => $html ), $class );
+function gnn_st_html( $html, $classes = '' ) {
+	return gnn_st_w( 'html', array( 'html' => $html ), $classes );
 }
 
 /**
@@ -237,11 +237,11 @@ function gnn_st_band( $scope, $name, $children ) {
  * @param string $eyebrow Section eyebrow.
  * @param string $title Heading text.
  * @param string $lead Introductory text.
- * @param string $class Extra CSS classes.
+ * @param string $classes Extra CSS classes.
  */
-function gnn_st_head( $eyebrow, $title, $lead = '', $class = '' ) {
+function gnn_st_head( $eyebrow, $title, $lead = '', $classes = '' ) {
 	return gnn_st_c(
-		'gnn-head ' . $class,
+		'gnn-head ' . $classes,
 		array(
 			$eyebrow ? gnn_st_p( $eyebrow, 'gnn-eyebrow' ) : null,
 			gnn_st_h( $title, 2 ),
@@ -264,9 +264,9 @@ function gnn_st_link( $ids, $key ) {
 /**
  * Contact lines from the saved company details, never invented ones.
  *
- * @param string $class Extra CSS classes.
+ * @param string $classes Extra CSS classes.
  */
-function gnn_st_contact( $class = 'gnn-contact-list' ) {
+function gnn_st_contact( $classes = 'gnn-contact-list' ) {
 	$items   = array();
 	$email   = sanitize_email( (string) gnn_option( 'company_email' ) );
 	$phone   = (string) gnn_option( 'company_phone' );
@@ -280,7 +280,7 @@ function gnn_st_contact( $class = 'gnn-contact-list' ) {
 	if ( $hours ) {
 		$items[] = gnn_st_p( $hours );
 	}
-	return gnn_st_c( $class, $items, true );
+	return gnn_st_c( $classes, $items, true );
 }
 
 /**
@@ -300,11 +300,11 @@ function gnn_st_cta( $scope, $title, $label, $url, $text = '' ) {
  * Numbered cards (services, steps, values).
  *
  * @param array  $items Section items.
- * @param string $class Extra CSS classes.
+ * @param string $classes Extra CSS classes.
  * @param string $link Optional destination URL.
  * @param string $link_label Optional link label.
  */
-function gnn_st_cards( $items, $class, $link = '', $link_label = '' ) {
+function gnn_st_cards( $items, $classes, $link = '', $link_label = '' ) {
 	$cards = array();
 	foreach ( $items as $index => $item ) {
 		$cards[] = gnn_st_c(
@@ -318,7 +318,7 @@ function gnn_st_cards( $items, $class, $link = '', $link_label = '' ) {
 			true
 		);
 	}
-	return gnn_st_c( 'gnn-cards ' . $class, $cards, true );
+	return gnn_st_c( 'gnn-cards ' . $classes, $cards, true );
 }
 
 /**

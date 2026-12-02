@@ -68,17 +68,36 @@ function gnn_footer_company_details() {
 	echo '</div>';
 }
 
-/** Resolve configured and default dock actions before drawing either header or dock. */
+/**
+ * Resolve configured and default dock actions before drawing either header or dock.
+ *
+ * @param array $config Header configuration.
+ */
 function gnn_dock_items( $config ) {
-	$raw    = gnn_option( 'mobile_actions' );
-	$items  = is_string( $raw ) ? json_decode( $raw, true, 8 ) : null;
-	$woo    = function_exists( 'wc_get_cart_url' );
+	$raw   = gnn_option( 'mobile_actions' );
+	$items = is_string( $raw ) ? json_decode( $raw, true, 8 ) : null;
+	$woo   = function_exists( 'wc_get_cart_url' );
 	if ( ! is_array( $items ) || ! $items ) {
 		$items = array(
-			array( 'type' => 'home', 'label' => __( 'Home', 'gnn' ) ),
-			array( 'type' => 'search', 'label' => __( 'Search', 'gnn' ) ),
-			array( 'type' => 'theme', 'label' => __( 'Theme', 'gnn' ) ),
-			$woo ? array( 'type' => 'cart', 'label' => __( 'Cart', 'gnn' ) ) : array( 'type' => 'contact', 'label' => __( 'Contact', 'gnn' ) ),
+			array(
+				'type'  => 'home',
+				'label' => __( 'Home', 'gnn' ),
+			),
+			array(
+				'type'  => 'search',
+				'label' => __( 'Search', 'gnn' ),
+			),
+			array(
+				'type'  => 'theme',
+				'label' => __( 'Theme', 'gnn' ),
+			),
+			$woo ? array(
+				'type'  => 'cart',
+				'label' => __( 'Cart', 'gnn' ),
+			) : array(
+				'type'  => 'contact',
+				'label' => __( 'Contact', 'gnn' ),
+			),
 		);
 	} else {
 		foreach ( $items as $index => &$item ) {
@@ -98,7 +117,7 @@ function gnn_dock_items( $config ) {
 		'email'   => $email ? 'mailto:' . $email : '',
 		'cart'    => $woo ? wc_get_cart_url() : '',
 	);
-	$list = array();
+	$list  = array();
 	foreach ( $items as $item ) {
 		if ( ! is_array( $item ) || ! isset( $item['label'], $item['type'] ) || ! is_string( $item['label'] ) || ! is_string( $item['type'] ) ) {
 			continue;
@@ -107,7 +126,11 @@ function gnn_dock_items( $config ) {
 		$url  = $urls[ $type ] ?? ( 'link' === $type && isset( $item['url'] ) && is_string( $item['url'] ) ? $item['url'] : '' );
 		$url  = esc_url_raw( $url, array( 'http', 'https', 'mailto', 'tel' ) );
 		if ( $url || ( 'theme' === $type && $config['enabled']['theme'] ) ) {
-			$list[] = array( 'type' => $type, 'label' => $item['label'], 'url' => $url );
+			$list[] = array(
+				'type'  => $type,
+				'label' => $item['label'],
+				'url'   => $url,
+			);
 		}
 	}
 	return $list;
