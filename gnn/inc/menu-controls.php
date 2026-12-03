@@ -117,3 +117,22 @@ function gnn_save_menu_layout( $menu, $id ) {
 	}
 }
 add_action( 'wp_update_nav_menu_item', 'gnn_save_menu_layout', 20, 2 );
+
+/**
+ * Section links such as #pricing point into a page, so they are never the current page.
+ *
+ * @param array $items Menu items.
+ * @return array
+ */
+function gnn_menu_section_links_not_current( $items ) {
+	foreach ( $items as $item ) {
+		$fragment = (string) wp_parse_url( (string) $item->url, PHP_URL_FRAGMENT );
+		if ( '' === $fragment || ! $item->current ) {
+			continue;
+		}
+		$item->current = false;
+		$item->classes = array_values( array_diff( (array) $item->classes, array( 'current-menu-item', 'current_page_item' ) ) );
+	}
+	return $items;
+}
+add_filter( 'wp_nav_menu_objects', 'gnn_menu_section_links_not_current' );

@@ -205,7 +205,7 @@ body .gnn-hero--full-height {
 	display: flex;
 	align-items: center;
 	min-inline-size: 0;
-	max-inline-size: var(--gnn-header-brand-max, min(25vw, 260px));
+	max-inline-size: var(--gnn-header-brand-max, min(32vw, 400px));
 	margin: 0;
 }
 
@@ -1164,11 +1164,8 @@ body.mobile-nav-open {
 	}
 }
 
-/* Navigation feedback for the four featured demos, including split and drawer menus. */
-:is(.gnn-site-core, .gnn-site-advisory, .gnn-site-studio, .gnn-site-launch)
-[data-gnn-header] :is(.main-navigation, .mobile-navigation) li > a:is(:hover, :focus-visible) {
-	background-color: color-mix(in srgb, currentColor 14%, transparent);
-	text-decoration: underline;
-	text-decoration-thickness: 2px;
-	text-underline-offset: .28em;
+/* Keyboard focus in the drawer matches its hover state; each design styles the desktop menu itself. */
+.gnn-header-controls[data-gnn-header] .mobile-navigation ul.menu li > a:focus-visible {
+	background: var(--gnn-header-hover);
+	color: var(--gnn-header-accent-text);
 }

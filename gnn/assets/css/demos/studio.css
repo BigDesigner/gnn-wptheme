@@ -546,7 +546,8 @@
 }
 
 /* Header and footer keep theme controls and navigation. */
-.gnn-site-studio [data-gnn-header] .main-navigation ul.menu > li:is(.current-menu-item, :hover) > a {
+.gnn-site-studio [data-gnn-header] .main-navigation ul.menu > li:is(.current-menu-item, :hover) > a,
+.gnn-site-studio [data-gnn-header] .main-navigation ul.menu > li > a:focus-visible {
 	color: var(--gnn-header-row-fg, var(--gnn-header-fg));
 	text-decoration: underline;
 	text-decoration-color: var(--gnn-header-row-accent, var(--gnn-header-accent, var(--studio-lime)));

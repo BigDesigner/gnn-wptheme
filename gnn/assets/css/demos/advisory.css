@@ -803,7 +803,8 @@
 	text-underline-offset: .45em;
 }
 
-.gnn-site-advisory [data-gnn-header] .main-navigation ul.menu > li:is(.current-menu-item, :hover) > a {
+.gnn-site-advisory [data-gnn-header] .main-navigation ul.menu > li:is(.current-menu-item, :hover) > a,
+.gnn-site-advisory [data-gnn-header] .main-navigation ul.menu > li > a:focus-visible {
 	color: var(--gnn-header-row-accent, var(--gnn-header-accent-text));
 	text-decoration: underline;
 }

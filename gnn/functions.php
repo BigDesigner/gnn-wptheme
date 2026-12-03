@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GNN_VERSION', '2.17.4' );
+define( 'GNN_VERSION', '2.17.5' );
 
 /**
  * Theme setup.

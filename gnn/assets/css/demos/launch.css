@@ -60,6 +60,7 @@
 }
 
 .gnn-site-launch [data-gnn-header] .main-navigation ul.menu > li > a {
+	padding-inline: 14px;
 	border-radius: var(--launch-radius-pill);
 	font-weight: 600;
 	transition: background-color 0.2s ease, color 0.2s ease;

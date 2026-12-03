@@ -4,7 +4,7 @@ Tags: e-commerce, blog, one-column, two-columns, right-sidebar, custom-colors, c
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.17.4
+Stable tag: 2.17.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -197,6 +197,12 @@ Install the gnn-VERSION.zip asset from a GitHub release, or build gnn.zip locall
 This theme is distributed through GitHub/private ZIP, not WordPress.org.
 
 == Changelog ==
+
+= 2.17.5 =
+* Menu hover: the ready-made designs show only their own hover effect. The extra grey box and second underline are gone.
+* Keyboard focus on menu links uses the same look as hover.
+* Menu links to a section of a page, such as #pricing, are no longer all marked as the current page.
+* The site name has more room in the header and is no longer cut off when there is space.
 
 = 2.17.4 =
 * When a demo site finishes installing, the dialog says so and offers View site and Close. Closing reloads the panel.

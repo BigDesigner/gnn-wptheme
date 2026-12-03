@@ -55,6 +55,7 @@
 }
 
 .gnn-site-core [data-gnn-header] .main-navigation ul.menu > li:hover > a::after,
+.gnn-site-core [data-gnn-header] .main-navigation ul.menu > li > a:focus-visible::after,
 .gnn-site-core [data-gnn-header] .main-navigation ul.menu > li.current-menu-item > a::after {
 	transform: scaleX(1);
 }
