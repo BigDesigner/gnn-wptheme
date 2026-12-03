@@ -14,6 +14,7 @@
 .gnn-demo-dialog p{font-size:14px;line-height:1.65}
 .gnn-demo-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:24px;flex-wrap:wrap}
 .gnn-demo-submit.button-primary{background:#b32d2e;border-color:#b32d2e}
+.gnn-demo-dialog.is-done #gnn-demo-scope{font-weight:600;color:#14532d}
 .gnn-demo-dialog:focus-visible,.gnn-demo-dialog button:focus-visible{outline:2px solid #117865;outline-offset:3px}
 .gnn-section-library{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:16px}.gnn-section-card{padding:18px;border:1px solid #dce3eb;border-radius:8px;min-width:0}.gnn-section-wireframe{height:96px;background:#f3f5f7;display:grid;gap:8px;align-content:center;padding:16px;border:1px solid #dce3eb}.gnn-section-wireframe span{height:10px;background:#aebfca;border-radius:2px}.gnn-section-wireframe span:first-child{width:65%;height:16px;background:#486577}.gnn-section-wireframe--team,.gnn-section-wireframe--references,.gnn-section-wireframe--pricing,.gnn-section-wireframe--services{grid-template-columns:repeat(3,1fr)}.gnn-section-wireframe--team span,.gnn-section-wireframe--references span,.gnn-section-wireframe--pricing span,.gnn-section-wireframe--services span{width:100%;height:52px}.gnn-section-wireframe--contact span:last-child{height:24px}.gnn-region-edit{margin-inline-start:8px!important}
 .gnn-region-edit[hidden]{display:none!important;}

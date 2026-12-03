@@ -12324,6 +12324,7 @@ TRANSLATIONS.update({
     'Type': 'Tür',
     'Update': 'Güncelle',
     'Update needed': 'Güncelleme gerekli',
+    'Demo site installed.': 'Demo site kuruldu.',
     'Update %2$s': '%2$s güncelle',
     'Update Available <span class="count">(%s)</span>': 'Güncelleme var <span class="count">(%s)</span>',
     'Update Required': 'Güncelleme gerekli',

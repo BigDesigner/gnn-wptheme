@@ -183,8 +183,12 @@
     job = result.data.job;
     button.dataset.job = job;
     if (result.data.phase === 'complete') {
-     status.textContent = config.done;
-     window.location.assign(result.data.redirect);
+     if (form && dialog) {
+      demoFinished(result.data.redirect);
+     } else {
+      status.textContent = config.done;
+      openPanel(result.data.redirect);
+     }
      return;
     }
     status.textContent = (result.data.phase === 'import' ? config.installing : config.deleting) + ' (' + result.data.done + ')';
@@ -200,6 +204,33 @@
    if (dialog) { dialog.querySelector('.gnn-demo-cancel').disabled = false; }
   }
  }
+ // Reload even when only the hash differs from the current address.
+ function openPanel(url) {
+  var target = new URL(url || config.setup, window.location.href);
+  if (target.pathname + target.search === window.location.pathname + window.location.search) {
+   window.location.hash = target.hash;
+   window.location.reload();
+  } else {
+   window.location.assign(target.href);
+  }
+ }
+ // Replace the confirmation with a finished state and clear next steps.
+ function demoFinished(redirect) {
+  var scope = dialog.querySelector('#gnn-demo-scope');
+  var cancel = dialog.querySelector('.gnn-demo-cancel');
+  var submit = dialog.querySelector('.gnn-demo-submit');
+  var view = document.createElement('a');
+  dialog.classList.add('is-done');
+  scope.textContent = config.demoDone;
+  demoForm.querySelector('.gnn-demo-status').textContent = '';
+  view.className = 'button button-primary gnn-demo-view';
+  view.href = config.home;
+  view.textContent = config.viewSite;
+  submit.replaceWith(view);
+  cancel.textContent = config.close;
+  demoForm.dataset.redirect = redirect || '';
+  view.focus();
+ }
  if (dialog && demoForm) {
   document.querySelectorAll('.gnn-demo-open').forEach(function (button) {
    button.addEventListener('click', function () {
@@ -209,7 +240,8 @@
    });
   });
   dialog.addEventListener('cancel', function (event) { if (demoRunning) { event.preventDefault(); } });
-  dialog.querySelector('.gnn-demo-cancel').addEventListener('click', function () { if (!demoRunning) { dialog.close(); if (demoForm.dataset.attempted) { window.location.assign(config.setup); } } });
+  dialog.querySelector('.gnn-demo-cancel').addEventListener('click', function () { if (!demoRunning) { dialog.close(); } });
+  dialog.addEventListener('close', function () { if (demoForm.dataset.attempted) { openPanel(demoForm.dataset.redirect); } });
   demoForm.addEventListener('submit', function (event) {
    event.preventDefault();
    demoForm.dataset.attempted = '1';
