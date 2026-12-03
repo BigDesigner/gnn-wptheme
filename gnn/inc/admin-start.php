@@ -69,9 +69,9 @@ function gnn_start_steps() {
 		),
 		array(
 			'label'  => __( 'Install GNN Content', 'gnn' ),
-			'done'   => function_exists( 'gnn_content_ready' ) && gnn_content_ready(),
-			'url'    => gnn_start_tab_url( 'plugins' ),
-			'action' => __( 'Open plugins', 'gnn' ),
+			'done'   => function_exists( 'gnn_content_ready' ) && gnn_content_ready() && ! gnn_content_needs_update(),
+			'url'    => gnn_content_needs_update() ? gnn_plugin_update_url() : gnn_start_tab_url( 'plugins' ),
+			'action' => gnn_content_needs_update() ? __( 'Update', 'gnn' ) : __( 'Open plugins', 'gnn' ),
 		),
 		array(
 			'label'  => __( 'Install Elementor', 'gnn' ),
@@ -106,7 +106,7 @@ function gnn_start_status() {
 		array( 'WordPress', (string) $wp_version, true ),
 		array( 'Elementor', class_exists( '\Elementor\Plugin' ) ? $active : $none, class_exists( '\Elementor\Plugin' ) ),
 		array( 'WooCommerce', class_exists( 'WooCommerce' ) ? $active : $none, class_exists( 'WooCommerce' ) ),
-		array( 'GNN Content', defined( 'GNN_CONTENT_VERSION' ) ? $active : $none, defined( 'GNN_CONTENT_VERSION' ) ),
+		array( 'GNN Content', gnn_content_needs_update() ? __( 'Update needed', 'gnn' ) : ( defined( 'GNN_CONTENT_VERSION' ) ? $active : $none ), defined( 'GNN_CONTENT_VERSION' ) && ! gnn_content_needs_update() ),
 	);
 }
 

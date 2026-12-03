@@ -47,6 +47,26 @@ function gnn_plugin_loaded( $slug ) {
 	return false;
 }
 
+/** Whether the active GNN Content is older than this theme. */
+function gnn_content_needs_update() {
+	return defined( 'GNN_CONTENT_VERSION' ) && version_compare( GNN_CONTENT_VERSION, GNN_VERSION, '<' );
+}
+
+/** Plugin update screen for the required plugins. */
+function gnn_plugin_update_url() {
+	return admin_url( 'themes.php?page=gnn-install-plugins&plugin_status=update' );
+}
+
+/** Show the required plugin notice again after a theme update, even if it was dismissed. */
+function gnn_reset_plugin_notice() {
+	if ( get_option( 'gnn_plugin_notice_version' ) === GNN_VERSION ) {
+		return;
+	}
+	delete_metadata( 'user', 0, 'tgmpa_dismissed_notice_gnn', '', true );
+	update_option( 'gnn_plugin_notice_version', GNN_VERSION, false );
+}
+add_action( 'admin_init', 'gnn_reset_plugin_notice' );
+
 /** Release package of GNN Content that matches this theme version. */
 function gnn_content_package_url() {
 	return 'https://github.com/BigDesigner/gnn-wptheme/releases/download/v' . GNN_VERSION . '/gnn-content-' . GNN_VERSION . '.zip';

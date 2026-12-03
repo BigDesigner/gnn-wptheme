@@ -4,7 +4,7 @@ Tags: e-commerce, blog, one-column, two-columns, right-sidebar, custom-colors, c
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.17.2
+Stable tag: 2.17.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -197,6 +197,10 @@ Install the gnn-VERSION.zip asset from a GitHub release, or build gnn.zip locall
 This theme is distributed through GitHub/private ZIP, not WordPress.org.
 
 == Changelog ==
+
+= 2.17.3 =
+* After a theme update, the required plugins notice appears again even if it was dismissed before.
+* When GNN Content is older than the theme, the Plugins tab and the start screen show an Update button.
 
 = 2.17.2 =
 * Core logo: Appearance → Customize → Site Identity → Logo now uses the light-mode logo from GNN Theme Panel. Changing either one updates the other.

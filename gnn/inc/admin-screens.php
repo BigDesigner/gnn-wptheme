@@ -196,7 +196,7 @@ function gnn_plugin_cards( $missing_required = false ) {
 		$plugins = array_filter(
 			$plugins,
 			static function ( $plugin, $slug ) {
-				return $plugin[4] && ! gnn_plugin_loaded( $slug );
+				return $plugin[4] && ( ! gnn_plugin_loaded( $slug ) || ( 'gnn-content' === $slug && gnn_content_needs_update() ) );
 			},
 			ARRAY_FILTER_USE_BOTH
 		);
@@ -206,7 +206,11 @@ function gnn_plugin_cards( $missing_required = false ) {
 		$installed = file_exists( WP_PLUGIN_DIR . '/' . $plugin[1] );
 		$active    = gnn_plugin_loaded( $slug );
 		echo '<article class="gnn-plugin-card' . ( $plugin[4] ? ' is-required' : '' ) . '"><span class="dashicons dashicons-admin-plugins" aria-hidden="true"></span><h3>' . esc_html( $plugin[0] ) . ( $plugin[4] ? ' <span class="gnn-plugin-badge">' . esc_html__( 'Required', 'gnn' ) . '</span>' : '' ) . '</h3><p>' . esc_html( $plugin[2] ) . '</p><p>' . esc_html( $plugin[3] ) . '</p>';
-		if ( $active ) {
+		if ( $active && 'gnn-content' === $slug && gnn_content_needs_update() ) {
+			echo current_user_can( 'update_plugins' )
+				? '<a class="button button-primary" href="' . esc_url( gnn_plugin_update_url() ) . '">' . esc_html__( 'Update', 'gnn' ) . '</a>'
+				: '<span>' . esc_html__( 'Update needed', 'gnn' ) . '</span>';
+		} elseif ( $active ) {
 			echo '<strong>' . esc_html__( 'Active', 'gnn' ) . '</strong>';
 		} elseif ( $installed && current_user_can( 'activate_plugins' ) ) {
 			echo '<button type="button" class="button gnn-plugin-action" data-plugin="' . esc_attr( $slug ) . '" data-operation="activate">' . esc_html__( 'Activate', 'gnn' ) . '</button>';
