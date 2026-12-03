@@ -30,6 +30,8 @@ TRANSLATIONS = {
     'Add an online store and checkout.': 'Online mağaza ve ödeme sayfası ekler.',
     'Required for this design.': 'Bu tasarım için gerekli.',
     'Optional; required for an online store.': 'İsteğe bağlı; online mağaza için gerekli.',
+    'Ready-made sites need these plugins.': 'Hazır siteler için bu eklentiler gerekli.',
+    'Show setup steps': 'Kurulum adımlarını göster',
     'Open gallery images in a lightbox.': 'Galeri görsellerini büyüterek açar.',
     'Optional; required for lightbox viewing.': 'İsteğe bağlı; görselleri büyütmek için gerekli.',
     'Image viewer': 'Görsel görüntüleyici',

@@ -21,7 +21,7 @@ require_once get_template_directory() . '/inc/tgmpa/class-tgm-plugin-activation.
 function gnn_panel_plugins() {
 	return array(
 		'gnn-content'  => array( 'GNN Content', 'gnn-content/gnn-content.php', __( 'Portfolios, products, galleries, slides and shared blocks.', 'gnn' ), __( 'Required for ready-made sites and content modules.', 'gnn' ), true, gnn_content_package_url() ),
-		'elementor'    => array( 'Elementor', 'elementor/elementor.php', __( 'Build and edit pages visually.', 'gnn' ), __( 'Required for ready-made sites.', 'gnn' ), true, '' ),
+		'elementor'    => array( 'Elementor', 'elementor/elementor.php', __( 'Build and edit pages visually.', 'gnn' ), __( 'Required for ready-made sites.', 'gnn' ), false, '' ),
 		'woocommerce'  => array( 'WooCommerce', 'woocommerce/woocommerce.php', __( 'Add an online store and checkout.', 'gnn' ), __( 'Optional; required for an online store.', 'gnn' ), false, '' ),
 		'gnn-lightbox' => array( 'GNN Lightbox', 'gnn-lightbox/gnn-lightbox.php', __( 'Open gallery images in a lightbox.', 'gnn' ), __( 'Optional; required for lightbox viewing.', 'gnn' ), false, 'https://github.com/BigDesigner/gnn-lightbox/releases/download/v1.1.0/gnn-lightbox-v1.1.0.zip' ),
 	);

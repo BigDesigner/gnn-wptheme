@@ -106,11 +106,6 @@ function gnn_setup_wizard_content() {
 		return;
 	}
 	$path = isset( $_GET['path'] ) && is_string( $_GET['path'] ) ? sanitize_key( wp_unslash( $_GET['path'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only step.
-	if ( ! gnn_content_ready() || ! gnn_starter_elementor_available() ) {
-		echo '<section class="gnn-settings-card gnn-card-content gnn-required-plugins"><h2>' . esc_html__( 'Required plugins', 'gnn' ) . '</h2><p>' . esc_html__( 'Install and activate these plugins first.', 'gnn' ) . '</p>';
-		gnn_plugin_cards( true );
-		echo '</section>';
-	}
 	if ( ! in_array( $path, array( 'ready', 'scratch' ), true ) ) {
 		echo '<div class="gnn-choice-grid">';
 		foreach ( array(
@@ -135,6 +130,11 @@ function gnn_setup_wizard_content() {
 		gnn_panel_submit_button( __( 'Apply', 'gnn' ) );
 		echo '</div></form>';
 		return;
+	}
+	if ( ! gnn_content_ready() || ! gnn_starter_elementor_available() ) {
+		echo '<section class="gnn-settings-card gnn-card-content gnn-required-plugins"><h2>' . esc_html__( 'Required plugins', 'gnn' ) . '</h2><p>' . esc_html__( 'Ready-made sites need these plugins.', 'gnn' ) . '</p>';
+		gnn_ready_plugin_cards();
+		echo '</section>';
 	}
 	$profiles = gnn_starter_profiles();
 	gnn_package_upload_screen();
@@ -187,15 +187,29 @@ function gnn_demo_resume_screen( $job ) {
 	echo '<section class="gnn-settings-card gnn-card-content"><h2>' . esc_html__( 'Demo installation', 'gnn' ) . '</h2><p>' . esc_html__( 'The installation has not finished. Continue from where it stopped.', 'gnn' ) . '</p><button type="button" class="button button-primary gnn-demo-resume" data-job="' . esc_attr( $job['id'] ) . '">' . esc_html__( 'Continue installation', 'gnn' ) . '</button><p class="gnn-demo-status" role="status"></p></section>';
 }
 
+/** Plugin cards for what ready-made sites need: GNN Content and Elementor. */
+function gnn_ready_plugin_cards() {
+	gnn_plugin_cards( false, array( 'gnn-content', 'elementor' ) );
+}
+
 /**
  * Compact plugin cards use WordPress permission-checked actions.
  *
- * @param bool $missing_required Show only required plugins that are not active.
+ * @param bool  $missing_required Show only required plugins that are not active.
+ * @param array $only             Limit to these catalog keys, showing only those not ready.
  */
-function gnn_plugin_cards( $missing_required = false ) {
+function gnn_plugin_cards( $missing_required = false, $only = array() ) {
 	require_once ABSPATH . 'wp-admin/includes/plugin.php';
 	$plugins = gnn_panel_plugins();
-	if ( $missing_required ) {
+	if ( $only ) {
+		$plugins = array_filter(
+			array_intersect_key( $plugins, array_flip( $only ) ),
+			static function ( $slug ) {
+				return ! gnn_plugin_loaded( $slug ) || ( 'gnn-content' === $slug && gnn_content_needs_update() );
+			},
+			ARRAY_FILTER_USE_KEY
+		);
+	} elseif ( $missing_required ) {
 		$plugins = array_filter(
 			$plugins,
 			static function ( $plugin, $slug ) {

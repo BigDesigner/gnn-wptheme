@@ -29,7 +29,7 @@ function gnn_start_steps() {
 	$accent  = strtolower( (string) get_theme_mod( 'gnn_accent_color', '#34d399' ) );
 	$home    = 'page' === get_option( 'show_on_front' ) && (int) get_option( 'page_on_front' ) > 0;
 	$contact = '' !== trim( (string) gnn_option( 'company_email' ) ) || '' !== trim( (string) gnn_option( 'company_phone' ) );
-	$design  = '' !== gnn_site_profile();
+	$design  = '' !== gnn_site_profile() || (bool) get_option( 'gnn_setup_completed' );
 	return array(
 		array(
 			'label'  => __( 'Choose a design', 'gnn' ),
@@ -73,12 +73,6 @@ function gnn_start_steps() {
 			'url'    => gnn_content_needs_update() ? gnn_plugin_update_url() : gnn_start_tab_url( 'plugins' ),
 			'action' => gnn_content_needs_update() ? __( 'Update', 'gnn' ) : __( 'Open plugins', 'gnn' ),
 		),
-		array(
-			'label'  => __( 'Install Elementor', 'gnn' ),
-			'done'   => class_exists( '\Elementor\Plugin' ),
-			'url'    => gnn_start_tab_url( 'plugins' ),
-			'action' => __( 'Open plugins', 'gnn' ),
-		),
 	);
 }
 
@@ -110,14 +104,46 @@ function gnn_start_status() {
 	);
 }
 
+/** Whether the setup checklist is hidden on the start screen. */
+function gnn_start_steps_hidden() {
+	return (bool) get_option( 'gnn_setup_steps_hidden' );
+}
+
+/** Hide or show the setup checklist. */
+function gnn_start_steps_toggle() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( esc_html__( 'Permission denied.', 'gnn' ), '', array( 'response' => 403 ) );
+	}
+	check_admin_referer( 'gnn_setup_steps' );
+	$hide = isset( $_POST['hide'] ) && '1' === $_POST['hide'];
+	update_option( 'gnn_setup_steps_hidden', $hide, false );
+	wp_safe_redirect( gnn_start_tab_url( 'start' ) );
+	exit;
+}
+add_action( 'admin_post_gnn_setup_steps', 'gnn_start_steps_toggle' );
+
+/**
+ * Form button that hides or shows the setup checklist.
+ *
+ * @param bool   $hide  Hide when true, show when false.
+ * @param string $label Button label.
+ */
+function gnn_start_steps_button( $hide, $label ) {
+	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="gnn-start-toggle"><input type="hidden" name="action" value="gnn_setup_steps"><input type="hidden" name="hide" value="' . ( $hide ? '1' : '0' ) . '">';
+	wp_nonce_field( 'gnn_setup_steps' );
+	echo '<button type="submit" class="button-link">' . esc_html( $label ) . '</button></form>';
+}
+
 /** Render the start screen. */
 function gnn_start_content() {
-	$steps = gnn_start_steps();
-	$done  = count( array_filter( wp_list_pluck( $steps, 'done' ) ) );
-	$total = count( $steps );
-	$pct   = $total ? (int) round( $done / $total * 100 ) : 0;
+	$hidden = gnn_start_steps_hidden();
+	$steps  = gnn_start_steps();
+	$done   = count( array_filter( wp_list_pluck( $steps, 'done' ) ) );
+	$total  = count( $steps );
+	$pct    = $total ? (int) round( $done / $total * 100 ) : 0;
 	?>
 	<div class="gnn-start">
+		<?php if ( ! $hidden ) : ?>
 		<section class="gnn-start-card gnn-start-progress" aria-labelledby="gnn-start-setup">
 			<div class="gnn-start-head">
 				<h2 id="gnn-start-setup"><?php esc_html_e( 'Set up your site', 'gnn' ); ?></h2>
@@ -127,6 +153,7 @@ function gnn_start_content() {
 					printf( esc_html__( '%1$d of %2$d done', 'gnn' ), (int) $done, (int) $total );
 					?>
 				</span>
+				<?php gnn_start_steps_button( true, __( 'Hide', 'gnn' ) ); ?>
 			</div>
 			<div class="gnn-start-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?php echo (int) $pct; ?>" aria-label="<?php esc_attr_e( 'Setup progress', 'gnn' ); ?>"><span style="width:<?php echo (int) $pct; ?>%"></span></div>
 			<ul class="gnn-start-steps">
@@ -143,6 +170,7 @@ function gnn_start_content() {
 				<?php endforeach; ?>
 			</ul>
 		</section>
+		<?php endif; ?>
 
 		<section class="gnn-start-card" aria-labelledby="gnn-start-actions">
 			<h2 id="gnn-start-actions"><?php esc_html_e( 'What do you want to change?', 'gnn' ); ?></h2>
@@ -169,6 +197,11 @@ function gnn_start_content() {
 					</div>
 				<?php endforeach; ?>
 			</dl>
+			<?php
+			if ( $hidden ) {
+				gnn_start_steps_button( false, __( 'Show setup steps', 'gnn' ) );
+			}
+			?>
 		</section>
 	</div>
 	<?php

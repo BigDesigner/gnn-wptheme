@@ -1503,6 +1503,9 @@
 .gnn-start-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
 .gnn-start-head h2{margin:0}
 .gnn-start-count{font-size:13px;color:#55708e;font-weight:600}
+.gnn-start-head .gnn-start-count{margin-inline-start:auto}
+.gnn-start-toggle{margin:0}
+.gnn-start-card > .gnn-start-toggle{margin-top:12px}
 .gnn-start-bar{height:8px;border-radius:999px;background:#e5ecf2;overflow:hidden;margin-bottom:8px}
 .gnn-start-bar span{display:block;height:100%;background:var(--gnn-teal);border-radius:999px;transition:width .3s}
 .gnn-start-steps{list-style:none;margin:8px 0 0;padding:0}
