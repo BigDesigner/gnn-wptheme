@@ -285,6 +285,10 @@ function gnn_wipe_admin_gate() {
 		$action = isset( $_POST['action'] ) && is_string( $_POST['action'] ) ? sanitize_key( wp_unslash( $_POST['action'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- read-only maintenance routing; reset endpoint verifies its own nonce.
 		if ( ( 'demo' === ( $job['kind'] ?? '' ) && 'gnn_demo_replace' === $action ) || ( 'demo' !== ( $job['kind'] ?? '' ) && 'gnn_wipe' === $action ) ) {
 			return; }
+		// A demo needs these plugins to continue; the plugin endpoint checks its own nonce and permissions.
+		$plugin = isset( $_POST['plugin'] ) && is_string( $_POST['plugin'] ) ? sanitize_key( wp_unslash( $_POST['plugin'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- read-only maintenance routing.
+		if ( 'demo' === ( $job['kind'] ?? '' ) && 'gnn_plugin_action' === $action && in_array( $plugin, array( 'gnn-content', 'elementor' ), true ) ) {
+			return; }
 		wp_send_json_error( array( 'message' => __( 'Maintenance in progress.', 'gnn' ) ), 503 );
 	}
 	$page        = isset( $_GET['page'] ) && is_string( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only routing.

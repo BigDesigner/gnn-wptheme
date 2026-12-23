@@ -12346,3 +12346,6 @@ PLURALS.update({
 for _key in ('The following plugin was activated successfully:', 'To Activate <span class="count">(%s)</span>', 'To Install <span class="count">(%s)</span>', 'Update Available <span class="count">(%s)</span>'):
     TRANSLATIONS.pop(_key, None)
 TRANSLATIONS['Light mode logo. Set dark mode and retina logos in GNN Theme Panel → Header.'] = 'Açık mod logosu. Koyu mod ve retina logolarını GNN Tema Paneli → Üst Bölüm içinde ayarlayın.'
+TRANSLATIONS['If you cancel, deleted content cannot be restored. Items already added will stay.'] = 'İptal ederseniz silinen içerik geri gelmez. Eklenmiş olanlar kalır.'
+TRANSLATIONS['Cancel installation'] = 'Kurulumu iptal et'
+TRANSLATIONS['The demo package file is no longer on the server. Cancel the installation and upload the package again.'] = 'Demo paketi artık sunucuda değil. Kurulumu iptal edip paketi yeniden yükleyin.'

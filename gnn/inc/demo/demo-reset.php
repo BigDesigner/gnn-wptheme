@@ -376,7 +376,43 @@ function gnn_demo_replace_step( $job_id ) {
 	return $job;
 }
 
-/** One nonce-protected endpoint for start, continuation and completed-response retries. */
+/**
+ * Release a stopped installation. Any site administrator may do this, so a lost account cannot keep the site closed.
+ * Deleted content stays deleted and items already added stay in place.
+ *
+ * @param string $job_id Durable job ID.
+ * @return array|WP_Error
+ */
+function gnn_demo_replace_cancel( $job_id ) {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return new WP_Error( 'gnn_demo_permission', __( 'Permission denied.', 'gnn' ) );
+	}
+	$job = get_option( 'gnn_wipe_job' );
+	if ( ! is_array( $job ) || 'demo' !== ( $job['kind'] ?? '' ) || ! hash_equals( (string) $job['id'], $job_id ) ) {
+		return new WP_Error( 'gnn_demo_job', __( 'This installation is not available.', 'gnn' ) );
+	}
+	delete_option( 'gnn_wipe_job' );
+	if ( 0 === strpos( $job['profile'], 'package-' ) ) {
+		$stage = get_option( 'gnn_' . $job['profile'] );
+		if ( is_array( $stage ) ) {
+			wp_delete_file( $stage['file'] );
+			delete_option( 'gnn_' . $job['profile'] );
+		}
+	}
+	if ( 'content' === $job['phase'] ) {
+		// Every post is gone at this point; settings must not keep pointing at them.
+		gnn_demo_clear_references();
+	}
+	flush_rewrite_rules( false );
+	return array(
+		'id'       => $job['id'],
+		'phase'    => 'cancelled',
+		'done'     => (int) $job['done'],
+		'redirect' => admin_url( 'admin.php?page=gnn-panel&path=ready#gnn-tab-setup' ),
+	);
+}
+
+/** One nonce-protected endpoint for start, continuation, cancellation and completed-response retries. */
 function gnn_demo_replace_ajax() {
 	check_ajax_referer( 'gnn_demo_replace', 'nonce' );
 	if ( ! current_user_can( 'manage_options' ) ) {
@@ -392,7 +428,7 @@ function gnn_demo_replace_ajax() {
 			$result   = gnn_demo_replace_start( $profile, isset( $_POST['confirm_delete'] ) && '1' === $_POST['confirm_delete'], $revision );
 		} else {
 			$id     = isset( $_POST['job'] ) && is_string( $_POST['job'] ) ? sanitize_text_field( wp_unslash( $_POST['job'] ) ) : '';
-			$result = gnn_demo_replace_step( $id );
+			$result = empty( $_POST['cancel'] ) ? gnn_demo_replace_step( $id ) : gnn_demo_replace_cancel( $id );
 		}
 	} catch ( Throwable $error ) {
 		$result = new WP_Error( 'gnn_demo_failed', __( 'Installation stopped. Check the server and retry.', 'gnn' ) );

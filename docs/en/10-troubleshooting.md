@@ -23,6 +23,7 @@ Open **GNN → Theme settings → Maintenance**:
 Demo installation and site reset run in short batches:
 
 - **Interrupted demo installation**: return to **GNN → Theme settings → Ready-made sites** with the same administrator account and click **Continue installation**. It resumes without running a second deletion.
+- **Installation that cannot continue**: click **Cancel installation** on the same screen. Any administrator can do this. The site opens again, deleted content is not restored, and items already added stay. If the message says the demo package is no longer on the server, cancel and upload it again. If **GNN Content** or **Elementor** is inactive, activate it from the card above.
 - **Interrupted WordPress reset (Wipe)**: while a reset is incomplete, visitors see a `503` maintenance response. Return to **GNN → Theme settings → Maintenance** with the same administrator account and click **Continue reset**.
 
 ---

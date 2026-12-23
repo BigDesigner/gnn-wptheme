@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GNN 2.17.6\n"
+"Project-Id-Version: GNN 2.17.7\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 10:19+0000\n"
-"PO-Revision-Date: 2026-12-03 10:19+0000\n"
+"POT-Creation-Date: 2026-12-23 01:47+0000\n"
+"PO-Revision-Date: 2026-12-23 01:47+0000\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -50,7 +50,7 @@ msgid_plural "%1$s results for “%2$s”"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/admin-screens.php:326
+#: inc/admin-screens.php:329
 msgid "%d custom rule"
 msgid_plural "%d custom rules"
 msgstr[0] ""
@@ -583,7 +583,7 @@ msgid "Action label"
 msgstr ""
 
 #: inc/admin-screens.php:62
-#: inc/admin-screens.php:233
+#: inc/admin-screens.php:236
 #: inc/tgmpa/class-tgm-plugin-activation.php:2819
 msgid "Activate"
 msgstr ""
@@ -610,7 +610,7 @@ msgid "Activate GNN Content to install this demo."
 msgstr ""
 
 #: inc/admin-screens.php:61
-#: inc/admin-screens.php:231
+#: inc/admin-screens.php:234
 #: inc/admin-start.php:96
 msgid "Active"
 msgstr ""
@@ -660,7 +660,7 @@ msgstr ""
 msgid "Add supporting details here."
 msgstr ""
 
-#: inc/admin-screens.php:484
+#: inc/admin-screens.php:487
 msgid "Add template"
 msgstr ""
 
@@ -740,7 +740,7 @@ msgstr ""
 msgid "Adds the font stylesheet site-wide so .material-symbols-* classes render."
 msgstr ""
 
-#: inc/admin-screens.php:237
+#: inc/admin-screens.php:240
 msgid "Administrator access required."
 msgstr ""
 
@@ -1152,7 +1152,7 @@ msgstr ""
 msgid "Autoplay interval (seconds)"
 msgstr ""
 
-#: inc/admin-screens.php:571
+#: inc/admin-screens.php:574
 msgid "Available"
 msgstr ""
 
@@ -1480,7 +1480,7 @@ msgstr ""
 msgid "Button style"
 msgstr ""
 
-#: inc/admin-screens.php:397
+#: inc/admin-screens.php:400
 msgid "Button styles"
 msgstr ""
 
@@ -1541,6 +1541,10 @@ msgstr ""
 
 #: inc/admin-screens.php:178
 msgid "Cancel"
+msgstr ""
+
+#: inc/admin-screens.php:190
+msgid "Cancel installation"
 msgstr ""
 
 #: inc/demo/demo-site.php:234
@@ -1663,7 +1667,7 @@ msgstr ""
 msgid "Changed fields (%d)"
 msgstr ""
 
-#: inc/admin-screens.php:676
+#: inc/admin-screens.php:679
 msgid "Changes saved."
 msgstr ""
 
@@ -1712,7 +1716,7 @@ msgstr ""
 msgid "Choose a home page"
 msgstr ""
 
-#: inc/admin-screens.php:605
+#: inc/admin-screens.php:608
 msgid "Choose a published block."
 msgstr ""
 
@@ -2139,7 +2143,7 @@ msgstr ""
 msgid "Context first. People always."
 msgstr ""
 
-#: inc/admin-screens.php:187
+#: inc/admin-screens.php:190
 msgid "Continue installation"
 msgstr ""
 
@@ -2240,7 +2244,7 @@ msgstr ""
 msgid "Create configuration snapshot"
 msgstr ""
 
-#: inc/admin-screens.php:547
+#: inc/admin-screens.php:550
 msgid "Create snapshot"
 msgstr ""
 
@@ -2348,7 +2352,7 @@ msgstr ""
 msgid "Daylight shapes how a room feels throughout the day. We begin with orientation, depth and the movement of the sun, then tune each opening to balance brightness, privacy and summer shade."
 msgstr ""
 
-#: inc/admin-screens.php:568
+#: inc/admin-screens.php:571
 msgid "Debug"
 msgstr ""
 
@@ -2421,7 +2425,7 @@ msgstr ""
 msgid "Delivery & support"
 msgstr ""
 
-#: inc/admin-screens.php:187
+#: inc/admin-screens.php:188
 msgid "Demo installation"
 msgstr ""
 
@@ -2595,7 +2599,7 @@ msgstr ""
 msgid "Disable the emoji script"
 msgstr ""
 
-#: inc/admin-screens.php:568
+#: inc/admin-screens.php:571
 #: inc/platform.php:158
 #: inc/workspace.php:246
 msgid "Disabled"
@@ -2676,7 +2680,7 @@ msgstr ""
 msgid "Download masked support summary"
 msgstr ""
 
-#: inc/admin-screens.php:578
+#: inc/admin-screens.php:581
 msgid "Download support summary"
 msgstr ""
 
@@ -2692,15 +2696,15 @@ msgstr ""
 msgid "Easy returns"
 msgstr ""
 
-#: inc/admin-screens.php:366
+#: inc/admin-screens.php:369
 msgid "Edit selected"
 msgstr ""
 
-#: inc/admin-screens.php:351
+#: inc/admin-screens.php:354
 msgid "Edit selected block"
 msgstr ""
 
-#: inc/admin-screens.php:496
+#: inc/admin-screens.php:499
 #: inc/workspace.php:152
 msgid "Edit with Elementor"
 msgstr ""
@@ -2818,7 +2822,7 @@ msgstr ""
 msgid "Enable top bar"
 msgstr ""
 
-#: inc/admin-screens.php:568
+#: inc/admin-screens.php:571
 #: inc/workspace.php:246
 msgid "Enabled"
 msgstr ""
@@ -2839,7 +2843,7 @@ msgstr ""
 msgid "Enquire about %s"
 msgstr ""
 
-#: inc/admin-screens.php:642
+#: inc/admin-screens.php:645
 msgid "Enter a valid color."
 msgstr ""
 
@@ -2938,7 +2942,7 @@ msgstr ""
 msgid "Excerpt length (words)"
 msgstr ""
 
-#: inc/admin-screens.php:400
+#: inc/admin-screens.php:403
 msgid "Exclude from search"
 msgstr ""
 
@@ -3353,7 +3357,7 @@ msgstr ""
 msgid "Form Notes"
 msgstr ""
 
-#: inc/admin-screens.php:396
+#: inc/admin-screens.php:399
 msgid "Form fields"
 msgstr ""
 
@@ -3605,7 +3609,7 @@ msgstr ""
 msgid "Glass"
 msgstr ""
 
-#: inc/admin-screens.php:398
+#: inc/admin-screens.php:401
 msgid "Global colors"
 msgstr ""
 
@@ -3844,7 +3848,7 @@ msgstr ""
 
 #: inc/admin-panel.php:631
 #: inc/admin-panel.php:1027
-#: inc/admin-screens.php:337
+#: inc/admin-screens.php:340
 msgid "Hide"
 msgstr ""
 
@@ -4015,6 +4019,10 @@ msgstr ""
 msgid "Identities, digital products and campaigns made to be used, seen and remembered."
 msgstr ""
 
+#: inc/admin-screens.php:189
+msgid "If you cancel, deleted content cannot be restored. Items already added will stay."
+msgstr ""
+
 #: inc/demos/studio.php:83
 msgid "Illuminated Night Circuit campaign billboard after dark"
 msgstr ""
@@ -4041,7 +4049,7 @@ msgstr ""
 msgid "Image overlay"
 msgstr ""
 
-#: inc/admin-screens.php:399
+#: inc/admin-screens.php:402
 msgid "Image sizes"
 msgstr ""
 
@@ -4120,17 +4128,17 @@ msgstr ""
 msgid "Information architecture"
 msgstr ""
 
-#: inc/admin-screens.php:335
+#: inc/admin-screens.php:338
 #: inc/layout-system.php:88
 #: inc/layout-system.php:114
 msgid "Inherit"
 msgstr ""
 
-#: inc/admin-screens.php:326
+#: inc/admin-screens.php:329
 msgid "Inherits"
 msgstr ""
 
-#: inc/admin-screens.php:565
+#: inc/admin-screens.php:568
 msgid "Input variables"
 msgstr ""
 
@@ -4143,7 +4151,7 @@ msgstr ""
 msgid "Insights from the team"
 msgstr ""
 
-#: inc/admin-screens.php:235
+#: inc/admin-screens.php:238
 #: inc/tgmpa/class-tgm-plugin-activation.php:2810
 msgid "Install"
 msgstr ""
@@ -4190,11 +4198,11 @@ msgstr ""
 msgid "Install the plugin for this widget before loading the package: %s"
 msgstr ""
 
-#: inc/admin-screens.php:287
+#: inc/admin-screens.php:290
 msgid "Installation failed."
 msgstr ""
 
-#: inc/demo/demo-reset.php:398
+#: inc/demo/demo-reset.php:434
 msgid "Installation stopped. Check the server and retry."
 msgstr ""
 
@@ -4276,7 +4284,7 @@ msgstr ""
 msgid "Invalid header elements."
 msgstr ""
 
-#: inc/admin-screens.php:589
+#: inc/admin-screens.php:592
 msgid "Invalid operation."
 msgstr ""
 
@@ -4404,7 +4412,7 @@ msgstr ""
 msgid "Launch checklist"
 msgstr ""
 
-#: inc/admin-screens.php:394
+#: inc/admin-screens.php:397
 #: inc/header/admin.php:530
 msgid "Layout"
 msgstr ""
@@ -4697,7 +4705,7 @@ msgstr ""
 
 #: inc/site-platform.php:398
 #: inc/site-platform.php:408
-#: inc/demo/site-reset.php:288
+#: inc/demo/site-reset.php:292
 msgid "Maintenance in progress."
 msgstr ""
 
@@ -4821,7 +4829,7 @@ msgstr ""
 msgid "Media & text (image right)"
 msgstr ""
 
-#: inc/demo/demo-package-import.php:280
+#: inc/demo/demo-package-import.php:337
 msgid "Media could not be saved. Check available disk space and retry."
 msgstr ""
 
@@ -4859,7 +4867,7 @@ msgstr ""
 msgid "Mega menu parent (top level)"
 msgstr ""
 
-#: inc/admin-screens.php:563
+#: inc/admin-screens.php:566
 msgid "Memory limit"
 msgstr ""
 
@@ -5084,7 +5092,7 @@ msgstr ""
 msgid "Move %s up"
 msgstr ""
 
-#: inc/admin-screens.php:567
+#: inc/admin-screens.php:570
 #: inc/workspace.php:235
 msgid "Multisite"
 msgstr ""
@@ -5139,7 +5147,7 @@ msgstr ""
 msgid "New ready-made sites use Elementor."
 msgstr ""
 
-#: inc/admin-screens.php:467
+#: inc/admin-screens.php:470
 msgid "New sizes apply to future uploads. Original files are kept."
 msgstr ""
 
@@ -5179,7 +5187,7 @@ msgstr ""
 msgid "Night Circuit"
 msgstr ""
 
-#: inc/admin-screens.php:567
+#: inc/admin-screens.php:570
 msgid "No"
 msgstr ""
 
@@ -5927,7 +5935,7 @@ msgstr ""
 msgid "Plugin activation failed."
 msgstr ""
 
-#: inc/admin-screens.php:278
+#: inc/admin-screens.php:281
 msgid "Plugin download unavailable."
 msgstr ""
 
@@ -6050,7 +6058,7 @@ msgstr ""
 msgid "Prepare the assets, test the rollout and walk your team through the handover."
 msgstr ""
 
-#: inc/admin-screens.php:496
+#: inc/admin-screens.php:499
 msgid "Preview"
 msgstr ""
 
@@ -6507,7 +6515,7 @@ msgstr ""
 msgid "Request a quote"
 msgstr ""
 
-#: inc/admin-screens.php:225
+#: inc/admin-screens.php:228
 #: inc/tgmpa/class-tgm-plugin-activation.php:2366
 msgid "Required"
 msgstr ""
@@ -6629,7 +6637,7 @@ msgstr ""
 msgid "Responsive layout"
 msgstr ""
 
-#: inc/admin-screens.php:550
+#: inc/admin-screens.php:553
 msgid "Restore"
 msgstr ""
 
@@ -6766,8 +6774,8 @@ msgid "Saturday – Sunday"
 msgstr ""
 
 #: inc/admin-panel.php:1534
-#: inc/admin-screens.php:373
-#: inc/admin-screens.php:472
+#: inc/admin-screens.php:376
+#: inc/admin-screens.php:475
 msgid "Save"
 msgstr ""
 
@@ -6780,7 +6788,7 @@ msgstr ""
 msgid "Save assigned settings"
 msgstr ""
 
-#: inc/admin-screens.php:484
+#: inc/admin-screens.php:487
 msgid "Saved templates"
 msgstr ""
 
@@ -6981,7 +6989,7 @@ msgstr ""
 msgid "Set colors and fonts"
 msgstr ""
 
-#: inc/admin-screens.php:419
+#: inc/admin-screens.php:422
 msgid "Set size to 0 to inherit. Letter spacing starts at 0."
 msgstr ""
 
@@ -7005,7 +7013,7 @@ msgstr ""
 msgid "Settings JSON file"
 msgstr ""
 
-#: inc/admin-screens.php:546
+#: inc/admin-screens.php:549
 msgid "Settings backup"
 msgstr ""
 
@@ -7041,7 +7049,7 @@ msgstr ""
 msgid "Settings saved."
 msgstr ""
 
-#: inc/admin-screens.php:546
+#: inc/admin-screens.php:549
 msgid "Settings snapshots do not include content or files."
 msgstr ""
 
@@ -7796,7 +7804,7 @@ msgstr ""
 msgid "System fonts"
 msgstr ""
 
-#: inc/admin-screens.php:573
+#: inc/admin-screens.php:576
 msgid "System status"
 msgstr ""
 
@@ -7997,7 +8005,7 @@ msgstr ""
 msgid "The analytics ID is invalid. No settings were changed."
 msgstr ""
 
-#: inc/admin-screens.php:610
+#: inc/admin-screens.php:613
 msgid "The block role does not match this region."
 msgstr ""
 
@@ -8006,8 +8014,12 @@ msgstr ""
 msgid "The cleanup selection changed or contains protected content. Review the latest list."
 msgstr ""
 
-#: inc/demo/demo-package-import.php:198
+#: inc/demo/demo-package-import.php:203
 msgid "The demo package changed after it was checked. Installation stopped. Upload the package again."
+msgstr ""
+
+#: inc/demo/demo-package-import.php:193
+msgid "The demo package file is no longer on the server. Cancel the installation and upload the package again."
 msgstr ""
 
 #: inc/demo/demo-package.php:14
@@ -8084,7 +8096,7 @@ msgstr ""
 msgid "The installation and activation process is starting. This process may take a while on some hosts, so please be patient."
 msgstr ""
 
-#: inc/admin-screens.php:187
+#: inc/admin-screens.php:188
 msgid "The installation has not finished. Continue from where it stopped."
 msgstr ""
 
@@ -8117,7 +8129,7 @@ msgstr ""
 msgid "The operation stopped. Retry to continue."
 msgstr ""
 
-#: inc/demo/demo-package-import.php:401
+#: inc/demo/demo-package-import.php:458
 msgid "The package settings could not be applied."
 msgstr ""
 
@@ -8187,7 +8199,7 @@ msgstr ""
 msgid "The update package could not be prepared. The installed theme has not been changed."
 msgstr ""
 
-#: inc/admin-screens.php:560
+#: inc/admin-screens.php:563
 #: inc/admin-start.php:99
 #: inc/integrations.php:92
 msgid "Theme"
@@ -8199,7 +8211,7 @@ msgstr ""
 
 #: inc/admin-panel.php:226
 #: inc/admin-panel.php:1296
-#: inc/admin-screens.php:336
+#: inc/admin-screens.php:339
 msgid "Theme default"
 msgstr ""
 
@@ -8267,6 +8279,7 @@ msgstr ""
 
 #: inc/demo/demo-reset.php:260
 #: inc/demo/demo-reset.php:271
+#: inc/demo/demo-reset.php:392
 msgid "This installation is not available."
 msgstr ""
 
@@ -8352,7 +8365,7 @@ msgstr ""
 msgid "Three-column grid"
 msgstr ""
 
-#: inc/admin-screens.php:564
+#: inc/admin-screens.php:567
 msgid "Time limit"
 msgstr ""
 
@@ -8516,7 +8529,7 @@ msgstr ""
 msgid "Type the site address"
 msgstr ""
 
-#: inc/admin-screens.php:395
+#: inc/admin-screens.php:398
 msgid "Typography"
 msgstr ""
 
@@ -8528,12 +8541,12 @@ msgstr ""
 msgid "USB-C & Wi-Fi"
 msgstr ""
 
-#: inc/admin-screens.php:571
+#: inc/admin-screens.php:574
 msgid "Unavailable"
 msgstr ""
 
-#: inc/admin-screens.php:348
-#: inc/admin-screens.php:359
+#: inc/admin-screens.php:351
+#: inc/admin-screens.php:362
 msgid "Unavailable block"
 msgstr ""
 
@@ -8573,7 +8586,7 @@ msgstr ""
 msgid "Unsupported database prefix."
 msgstr ""
 
-#: inc/admin-screens.php:228
+#: inc/admin-screens.php:231
 #: inc/admin-start.php:74
 #: inc/tgmpa/class-tgm-plugin-activation.php:2816
 msgid "Update"
@@ -8609,7 +8622,7 @@ msgstr ""
 msgid "Update check complete."
 msgstr ""
 
-#: inc/admin-screens.php:229
+#: inc/admin-screens.php:232
 #: inc/admin-start.php:103
 msgid "Update needed"
 msgstr ""
@@ -8655,7 +8668,7 @@ msgstr ""
 msgid "Upload boundary changed. Reset stopped."
 msgstr ""
 
-#: inc/admin-screens.php:566
+#: inc/admin-screens.php:569
 msgid "Upload limit"
 msgstr ""
 
@@ -9165,7 +9178,7 @@ msgstr ""
 msgid "With category filter"
 msgstr ""
 
-#: inc/admin-screens.php:561
+#: inc/admin-screens.php:564
 msgid "WordPress"
 msgstr ""
 
@@ -9236,7 +9249,7 @@ msgstr ""
 msgid "Years working with independent businesses"
 msgstr ""
 
-#: inc/admin-screens.php:567
+#: inc/admin-screens.php:570
 msgid "Yes"
 msgstr ""
 

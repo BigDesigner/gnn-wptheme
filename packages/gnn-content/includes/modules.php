@@ -95,7 +95,7 @@ function gnn_register_content_modules() {
 				'show_in_rest'      => true,
 				'hierarchical'      => true,
 				'rewrite'           => array(
-					'slug'       => 'product-category',
+					'slug'       => 'catalog-category', // WooCommerce owns product-category.
 					'with_front' => false,
 				),
 			)
@@ -172,6 +172,21 @@ function gnn_register_content_modules() {
 	}
 }
 add_action( 'init', 'gnn_register_content_modules', 8 );
+
+/** Send catalogue category addresses used before 2.17.7 to their current address. */
+function gnn_catalog_category_redirect() {
+	global $wp;
+	if ( ! is_404() || ! preg_match( '~(?:^|/)product-category/([^/]+)$~D', (string) $wp->request, $parts ) ) {
+		return;
+	}
+	$term = get_term_by( 'slug', sanitize_title( $parts[1] ), 'gnn_product_category' );
+	$url  = $term ? get_term_link( $term ) : '';
+	if ( $url && ! is_wp_error( $url ) ) {
+		wp_safe_redirect( $url, 301 );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'gnn_catalog_category_redirect', 5 );
 
 /** Register dynamic blocks once after content types. */
 function gnn_content_register_blocks() {

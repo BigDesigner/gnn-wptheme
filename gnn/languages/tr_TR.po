@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GNN 2.17.6\n"
+"Project-Id-Version: GNN 2.17.7\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 10:19+0000\n"
-"PO-Revision-Date: 2026-12-03 10:19+0000\n"
+"POT-Creation-Date: 2026-12-23 01:47+0000\n"
+"PO-Revision-Date: 2026-12-23 01:47+0000\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1106,6 +1106,9 @@ msgstr "İç program ekibimizle birlikte çalışabilir misiniz?"
 
 msgid "Cancel"
 msgstr "Vazgeç"
+
+msgid "Cancel installation"
+msgstr "Kurulumu iptal et"
 
 msgid "Canopy Residences"
 msgstr "Gölgelik Konutları"
@@ -2864,6 +2867,9 @@ msgstr "İkonlar"
 
 msgid "Identities, digital products and campaigns made to be used, seen and remembered."
 msgstr "Kullanılmak, görülmek ve akılda kalmak için üretilen kimlikler, dijital ürünler ve kampanyalar."
+
+msgid "If you cancel, deleted content cannot be restored. Items already added will stay."
+msgstr "İptal ederseniz silinen içerik geri gelmez. Eklenmiş olanlar kalır."
 
 msgid "Illuminated Night Circuit campaign billboard after dark"
 msgstr "Gece karanlığında aydınlatılmış Night Circuit kampanya panosu"
@@ -5699,6 +5705,9 @@ msgstr "Temizlik seçimi değişti veya korunan içerik barındırıyor. Güncel
 
 msgid "The demo package changed after it was checked. Installation stopped. Upload the package again."
 msgstr "Demo paketi kontrol edildikten sonra değişti. Kurulum durduruldu. Paketi yeniden yükleyin."
+
+msgid "The demo package file is no longer on the server. Cancel the installation and upload the package again."
+msgstr "Demo paketi artık sunucuda değil. Kurulumu iptal edip paketi yeniden yükleyin."
 
 msgid "The demo package is invalid or unsupported."
 msgstr "Demo paketi geçersiz veya desteklenmiyor."

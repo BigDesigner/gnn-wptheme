@@ -173,7 +173,7 @@ if ( 'reset' === $suite ) {
 }
 
 if ( 'fixtures' === $suite ) {
-	foreach ( get_posts( array( 'post_type' => 'post', 'posts_per_page' => -1, 'post_status' => 'any', 'fields' => 'ids' ) ) as $id ) { wp_delete_post( $id, true ); }
+	foreach ( get_posts( array( 'post_type' => array( 'post', 'gnn_slide' ), 'posts_per_page' => -1, 'post_status' => 'any', 'fields' => 'ids' ) ) as $id ) { wp_delete_post( $id, true ); }
 	for ( $i = 1; $i <= 5; $i++ ) { wp_insert_post( array( 'post_title' => 'Audit post ' . $i, 'post_content' => 'Audit post body ' . $i, 'post_status' => 'publish', 'post_date' => '2026-01-0' . $i . ' 12:00:00' ) ); }
 	update_option( 'posts_per_page', 2 ); update_option( 'show_on_front', 'posts' );
 	update_option( 'gnn_options', array( 'google_material_icons' => 0, 'slider_autoplay' => 1, 'slider_interval' => 2 ) );

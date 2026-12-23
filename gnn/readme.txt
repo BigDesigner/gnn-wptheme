@@ -4,7 +4,7 @@ Tags: e-commerce, blog, one-column, two-columns, right-sidebar, custom-colors, c
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.17.6
+Stable tag: 2.17.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -197,6 +197,14 @@ Install the gnn-VERSION.zip asset from a GitHub release, or build gnn.zip locall
 This theme is distributed through GitHub/private ZIP, not WordPress.org.
 
 == Changelog ==
+
+= 2.17.7 =
+* A stopped demo installation can be cancelled by any site administrator, which opens the site again.
+* GNN Content and Elementor can be activated from the panel while a demo installation is waiting.
+* If the uploaded demo package is no longer on the server, the message says what to do.
+* Demo packages install in far fewer requests.
+* Catalogue categories use /catalog-category/ so they no longer clash with WooCommerce. Old addresses are redirected.
+* Skip to content and other in-page links move keyboard focus together with the scroll.
 
 = 2.17.6 =
 * Elementor is no longer a required plugin for the theme. It is asked for only when installing a ready-made site.

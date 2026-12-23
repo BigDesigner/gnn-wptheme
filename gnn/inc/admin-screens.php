@@ -179,12 +179,15 @@ function gnn_demo_confirmation() {
 }
 
 /**
- * Resume the existing installation without a second deletion confirmation.
+ * Continue or cancel the existing installation without a second deletion confirmation.
  *
  * @param array $job Existing content replacement job.
  */
 function gnn_demo_resume_screen( $job ) {
-	echo '<section class="gnn-settings-card gnn-card-content"><h2>' . esc_html__( 'Demo installation', 'gnn' ) . '</h2><p>' . esc_html__( 'The installation has not finished. Continue from where it stopped.', 'gnn' ) . '</p><button type="button" class="button button-primary gnn-demo-resume" data-job="' . esc_attr( $job['id'] ) . '">' . esc_html__( 'Continue installation', 'gnn' ) . '</button><p class="gnn-demo-status" role="status"></p></section>';
+	gnn_ready_plugin_cards();
+	echo '<section class="gnn-settings-card gnn-card-content"><h2>' . esc_html__( 'Demo installation', 'gnn' ) . '</h2><p>' . esc_html__( 'The installation has not finished. Continue from where it stopped.', 'gnn' ) . '</p>';
+	echo '<p>' . esc_html__( 'If you cancel, deleted content cannot be restored. Items already added will stay.', 'gnn' ) . '</p>';
+	echo '<button type="button" class="button button-primary gnn-demo-resume" data-job="' . esc_attr( $job['id'] ) . '">' . esc_html__( 'Continue installation', 'gnn' ) . '</button> <button type="button" class="button gnn-demo-abort" data-job="' . esc_attr( $job['id'] ) . '">' . esc_html__( 'Cancel installation', 'gnn' ) . '</button><p class="gnn-demo-status" role="status"></p></section>';
 }
 
 /** Plugin cards for what ready-made sites need: GNN Content and Elementor. */

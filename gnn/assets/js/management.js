@@ -249,6 +249,22 @@
    replaceDemo(button, demoForm.querySelector('.gnn-demo-status'), button.dataset.job || '', demoForm);
   });
  }
+ document.querySelectorAll('.gnn-demo-abort').forEach(function (button) {
+  button.addEventListener('click', async function () {
+   if (demoRunning) { return; }
+   demoRunning = true;
+   var status = button.parentNode.querySelector('.gnn-demo-status');
+   button.disabled = true;
+   status.textContent = config.busy;
+   try {
+    var result = await demoRequest(new URLSearchParams({action: 'gnn_demo_replace', nonce: config.demoNonce, job: button.dataset.job, cancel: '1'}), status);
+    openPanel(result.data.redirect);
+   } catch (error) {
+    status.textContent = error.message || config.failure;
+    button.disabled = false;
+   } finally { demoRunning = false; }
+  });
+ });
  document.querySelectorAll('.gnn-demo-resume').forEach(function (button) {
   button.addEventListener('click', function () {
    replaceDemo(button, button.parentNode.querySelector('.gnn-demo-status'), button.dataset.job, null);

@@ -174,7 +174,9 @@ function gnn_package_stage( $profile ) {
 }
 
 /**
- * Advance one item. The existing reset endpoint owns the batch mutex.
+ * Advance the import for a few seconds. The existing reset endpoint owns the batch mutex.
+ *
+ * Every record is safe to repeat, so a request that dies midway only redoes its own batch.
  *
  * @param array $job Owned job after deletion.
  * @return array|WP_Error
@@ -184,8 +186,11 @@ function gnn_package_import_step( $job ) {
 		return gnn_content_required_error();
 	}
 	$stage = get_option( 'gnn_' . $job['profile'] );
-	if ( ! is_array( $stage ) || ! is_readable( $stage['file'] ) || get_current_user_id() !== $stage['owner'] || ! hash_equals( $stage['site'], home_url( '/' ) ) || ! current_user_can( 'unfiltered_html' ) ) {
+	if ( ! is_array( $stage ) || get_current_user_id() !== $stage['owner'] || ! hash_equals( $stage['site'], home_url( '/' ) ) || ! current_user_can( 'unfiltered_html' ) ) {
 		return gnn_package_error();
+	}
+	if ( ! is_readable( $stage['file'] ) ) {
+		return new WP_Error( 'gnn_package_missing', __( 'The demo package file is no longer on the server. Cancel the installation and upload the package again.', 'gnn' ) );
 	}
 	// The archive must still be the one validated when the job started; jobs from older versions carry only the stage hash.
 	$expected = is_string( $job['package_hash'] ?? null ) ? $job['package_hash'] : (string) $stage['hash'];
@@ -206,249 +211,274 @@ function gnn_package_import_step( $job ) {
 		$zip->close();
 		return gnn_package_error();
 	}
-	$state   = $job['package'] ?? array(
+	$state    = $job['package'] ?? array(
 		'phase'  => 'terms',
 		'cursor' => 0,
 		'posts'  => array(),
 		'terms'  => array(),
 		'urls'   => array(),
 	);
-	$index   = $state['cursor'];
-	$cleanup = false;
+	$limit    = (int) ini_get( 'max_execution_time' );
+	$deadline = microtime( true ) + ( $limit > 0 ? min( 8, $limit / 4 ) : 8 );
+	$error    = null;
 	try {
-		if ( 'terms' === $state['phase'] ) {
-			if ( isset( $doc['terms'][ $index ] ) ) {
-				$row = $doc['terms'][ $index ];
-				$id  = term_exists( $row['slug'], $row['taxonomy'] );
-				if ( ! $id ) {
-					$id = wp_insert_term(
-						$row['name'],
-						$row['taxonomy'],
-						array(
-							'slug'        => $row['slug'],
-							'description' => wp_kses_post( $row['description'] ?? '' ),
-						)
-					);
-				}
-				if ( is_wp_error( $id ) ) {
-					return $id;
-				}
-				$state['terms'][ $row['id'] ] = (int) $id['term_id'];
-				++$state['cursor'];
-			} else {
-				$state['phase']  = 'term_parents';
-				$state['cursor'] = 0;
+		do {
+			$phase = $state['phase'];
+			$next  = gnn_package_import_item( $job, $doc, $zip, $state );
+			if ( is_wp_error( $next ) ) {
+				$error = $next;
+				break;
 			}
-		} elseif ( 'posts' === $state['phase'] ) {
-			if ( isset( $doc['posts'][ $index ] ) ) {
-				$row = $doc['posts'][ $index ];
-				$key = $job['profile'] . ':' . $row['id'];
-				$id  = gnn_package_record( $key );
-				if ( ! $id ) {
-					$id = wp_insert_post(
-						wp_slash(
-							array(
-								'post_type'     => $row['type'],
-								'post_status'   => 'attachment' === $row['type'] ? 'inherit' : 'draft',
-								'post_title'    => sanitize_text_field( $row['title'] ),
-								'post_content'  => $row['content'],
-								'post_excerpt'  => $row['excerpt'],
-								'post_name'     => sanitize_title( $row['slug'] ),
-								'post_author'   => get_current_user_id(),
-								'post_date'     => $row['date'] ?? current_time( 'mysql' ),
-								'post_date_gmt' => $row['date_gmt'] ?? current_time( 'mysql', true ),
-								'menu_order'    => (int) $row['order'],
-								'meta_input'    => array( '_gnn_package_key' => $key ),
-							)
-						),
-						true
-					);
-					if ( is_wp_error( $id ) || ! $id ) {
-						return is_wp_error( $id ) ? $id : gnn_package_error();
-					}
-				}
-				if ( 'attachment' === $row['type'] && ! get_post_meta( $id, '_gnn_package_ready', true ) ) {
-					$asset = $row['asset'];
-					$bits  = $zip->getFromName( $asset['entry'] );
-					if ( ! is_string( $bits ) || ! hash_equals( $asset['sha256'], hash( 'sha256', $bits ) ) ) {
-						return gnn_package_error();
-					}
-					$path = get_attached_file( $id );
-					if ( ! $path || ! is_file( $path ) ) {
-						$file = wp_upload_bits( 'demo-' . $id . '-' . $asset['name'], null, $bits );
-						if ( ! empty( $file['error'] ) ) {
-							return new WP_Error( 'gnn_package_media', __( 'Media could not be saved. Check available disk space and retry.', 'gnn' ) );
-						}
-						$path = $file['file'];
-						update_attached_file( $id, $path );
-					}
-					wp_update_post(
-						array(
-							'ID'             => $id,
-							'post_mime_type' => $asset['mime'],
-						)
-					);
-					require_once ABSPATH . 'wp-admin/includes/image.php';
-					$metadata = wp_generate_attachment_metadata( $id, $path );
-					wp_update_attachment_metadata( $id, $metadata );
-					update_post_meta( $id, '_gnn_package_ready', 1 );
-				}
-				$state['posts'][ $row['id'] ] = $id;
-				++$state['cursor'];
-			} else {
-				$state['phase']  = 'parents';
-				$state['cursor'] = 0;
-			}
-		} elseif ( 'parents' === $state['phase'] ) {
-			// Establish every parent and status before generating permalinks.
-			if ( isset( $doc['posts'][ $index ] ) ) {
-				$row = $doc['posts'][ $index ];
-				$id  = $state['posts'][ $row['id'] ];
-				wp_update_post(
+			$state = $next;
+			++$job['done'];
+			// Settings start in a fresh request, after every record is stored.
+		} while ( 'complete' !== $state['phase'] && ( 'settings' !== $state['phase'] || 'settings' === $phase ) && microtime( true ) < $deadline );
+	} finally {
+		$zip->close();
+	}
+	if ( 'complete' !== $state['phase'] ) {
+		$job['package'] = $state;
+		update_option( 'gnn_wipe_job', $job, false );
+		return $error ? $error : $job;
+	}
+	$job['phase']    = 'complete';
+	$job['redirect'] = admin_url( 'admin.php?page=gnn-panel&path=ready#gnn-tab-setup' );
+	update_option(
+		'gnn_demo_replace_last',
+		array(
+			'id'       => $job['id'],
+			'owner'    => $job['owner'],
+			'site'     => $job['site'],
+			'phase'    => 'complete',
+			'redirect' => $job['redirect'],
+			'done'     => $job['done'],
+		),
+		false
+	);
+	delete_option( 'gnn_wipe_job' );
+	delete_option( 'gnn_' . $job['profile'] );
+	wp_delete_file( $stage['file'] );
+	flush_rewrite_rules( false );
+	return $job;
+}
+
+/**
+ * Import one record, or a small group of addresses, and return the advanced state.
+ *
+ * @param array      $job Owned job.
+ * @param array      $doc Package manifest.
+ * @param ZipArchive $zip Open package.
+ * @param array      $state Durable phase, cursor and reference maps.
+ * @return array|WP_Error
+ */
+function gnn_package_import_item( $job, $doc, $zip, $state ) {
+	$index = $state['cursor'];
+	if ( 'terms' === $state['phase'] ) {
+		if ( isset( $doc['terms'][ $index ] ) ) {
+			$row = $doc['terms'][ $index ];
+			$id  = term_exists( $row['slug'], $row['taxonomy'] );
+			if ( ! $id ) {
+				$id = wp_insert_term(
+					$row['name'],
+					$row['taxonomy'],
 					array(
-						'ID'          => $id,
-						'post_parent' => $state['posts'][ $row['parent'] ] ?? 0,
-						'post_status' => $row['status'],
+						'slug'        => $row['slug'],
+						'description' => wp_kses_post( $row['description'] ?? '' ),
 					)
 				);
-				$result = gnn_package_assign_terms( $id, $row['terms'], $state );
-				if ( is_wp_error( $result ) ) {
-					return $result;
-				}
-				++$state['cursor'];
-			} else {
-				update_option( 'page_on_front', $state['posts'][ $doc['front'] ] ?? 0 );
-				update_option( 'show_on_front', 'page' === $doc['show_on_front'] ? 'page' : 'posts' );
-				$state['phase']  = 'urls';
-				$state['cursor'] = 0;
 			}
-		} elseif ( 'urls' === $state['phase'] ) {
-			foreach ( array_slice( $doc['posts'], $index, 20 ) as $row ) {
-				$id = $state['posts'][ $row['id'] ];
-				if ( 'attachment' === $row['type'] ) {
-					$url                                   = wp_get_attachment_url( $id );
-					$state['urls'][ $row['asset']['url'] ] = $url;
-					$metadata                              = wp_get_attachment_metadata( $id );
-					foreach ( $row['asset']['sizes'] as $size => $old ) {
-						$state['urls'][ $old ] = isset( $metadata['sizes'][ $size ] ) ? trailingslashit( dirname( $url ) ) . $metadata['sizes'][ $size ]['file'] : $url;
-					}
-				} elseif ( $row['url'] && 'nav_menu_item' !== $row['type'] ) {
-					$state['urls'][ $row['url'] ] = get_permalink( $id );
-				}
-				++$state['cursor'];
+			if ( is_wp_error( $id ) ) {
+				return $id;
 			}
-			if ( $state['cursor'] >= count( $doc['posts'] ) ) {
-				$state['urls'][ untrailingslashit( $doc['home'] ) ] = untrailingslashit( home_url( '/' ) );
-				$state['phase']                                     = 'links';
-				$state['cursor']                                    = 0;
-			}
-		} elseif ( 'links' === $state['phase'] ) {
-			if ( isset( $doc['posts'][ $index ] ) ) {
-				$row    = $doc['posts'][ $index ];
-				$id     = $state['posts'][ $row['id'] ];
-				$result = wp_update_post(
+			$state['terms'][ $row['id'] ] = (int) $id['term_id'];
+			++$state['cursor'];
+		} else {
+			$state['phase']  = 'term_parents';
+			$state['cursor'] = 0;
+		}
+	} elseif ( 'posts' === $state['phase'] ) {
+		if ( isset( $doc['posts'][ $index ] ) ) {
+			$row = $doc['posts'][ $index ];
+			$key = $job['profile'] . ':' . $row['id'];
+			$id  = gnn_package_record( $key );
+			if ( ! $id ) {
+				$id = wp_insert_post(
 					wp_slash(
 						array(
-							'ID'             => $id,
-							'post_status'    => $row['status'],
-							'post_content'   => gnn_package_content( $row['content'], $state ),
-							'post_excerpt'   => gnn_package_content( $row['excerpt'], $state ),
-							'post_date'      => $row['date'] ?? get_post_field( 'post_date', $id ),
-							'post_date_gmt'  => $row['date_gmt'] ?? get_post_field( 'post_date_gmt', $id ),
-							'comment_status' => 'open' === ( $row['comments'] ?? '' ) ? 'open' : 'closed',
+							'post_type'     => $row['type'],
+							'post_status'   => 'attachment' === $row['type'] ? 'inherit' : 'draft',
+							'post_title'    => sanitize_text_field( $row['title'] ),
+							'post_content'  => $row['content'],
+							'post_excerpt'  => $row['excerpt'],
+							'post_name'     => sanitize_title( $row['slug'] ),
+							'post_author'   => get_current_user_id(),
+							'post_date'     => $row['date'] ?? current_time( 'mysql' ),
+							'post_date_gmt' => $row['date_gmt'] ?? current_time( 'mysql', true ),
+							'menu_order'    => (int) $row['order'],
+							'meta_input'    => array( '_gnn_package_key' => $key ),
 						)
 					),
 					true
 				);
-				if ( is_wp_error( $result ) ) {
-					return $result;
+				if ( is_wp_error( $id ) || ! $id ) {
+					return is_wp_error( $id ) ? $id : gnn_package_error();
 				}
-				foreach ( $row['meta'] as $name => $value ) {
-					if ( '_elementor_data' === $name ) {
-						$value = wp_json_encode( gnn_package_remap( json_decode( $value, true ), $state ) );
-					} elseif ( '_menu_item_object_id' === $name ) {
-						$map   = 'taxonomy' === ( $row['meta']['_menu_item_type'] ?? '' ) ? $state['terms'] : $state['posts'];
-						$value = $map[ $value ] ?? 0;
-					} else {
-						$value = gnn_package_remap( $value, $state, $name );
+			}
+			if ( 'attachment' === $row['type'] && ! get_post_meta( $id, '_gnn_package_ready', true ) ) {
+				$asset = $row['asset'];
+				$bits  = $zip->getFromName( $asset['entry'] );
+				if ( ! is_string( $bits ) || ! hash_equals( $asset['sha256'], hash( 'sha256', $bits ) ) ) {
+					return gnn_package_error();
+				}
+				$path = get_attached_file( $id );
+				if ( ! $path || ! is_file( $path ) ) {
+					$file = wp_upload_bits( 'demo-' . $id . '-' . $asset['name'], null, $bits );
+					if ( ! empty( $file['error'] ) ) {
+						return new WP_Error( 'gnn_package_media', __( 'Media could not be saved. Check available disk space and retry.', 'gnn' ) );
 					}
-					update_post_meta( $id, $name, wp_slash( $value ) );
+					$path = $file['file'];
+					update_attached_file( $id, $path );
 				}
-				++$state['cursor'];
-			} else {
-				$state['phase']  = 'settings';
-				$state['cursor'] = 0;
+				wp_update_post(
+					array(
+						'ID'             => $id,
+						'post_mime_type' => $asset['mime'],
+					)
+				);
+				require_once ABSPATH . 'wp-admin/includes/image.php';
+				$metadata = wp_generate_attachment_metadata( $id, $path );
+				wp_update_attachment_metadata( $id, $metadata );
+				update_post_meta( $id, '_gnn_package_ready', 1 );
 			}
-		} elseif ( 'term_parents' === $state['phase'] ) {
-			if ( isset( $doc['terms'][ $index ] ) ) {
-				$row = $doc['terms'][ $index ];
-				wp_update_term( $state['terms'][ $row['id'] ], $row['taxonomy'], array( 'parent' => $state['terms'][ $row['parent'] ] ?? 0 ) );
-				++$state['cursor'];
-			} else {
-				$state['phase']  = 'posts';
-				$state['cursor'] = 0;
-			}
-		} elseif ( 'settings' === $state['phase'] ) {
-			$options = gnn_package_remap( $doc['options'], $state );
-			// The job's own maintenance lock must not make the sanitizer drop package settings.
-			gnn_demo_import_context( true );
-			try {
-				$written = gnn_configuration_write( array_replace( (array) get_option( 'gnn_options', array() ), (array) $options ) );
-			} finally {
-				gnn_demo_import_context( false );
-			}
-			if ( is_wp_error( $written ) ) {
-				return new WP_Error( $written->get_error_code(), __( 'The package settings could not be applied.', 'gnn' ) . ' ' . $written->get_error_message() );
-			}
-			foreach ( gnn_package_remap( $doc['mods'], $state ) as $key => $value ) {
-				set_theme_mod( $key, $value );
-			}
-			foreach ( array(
-				'page_on_front'        => 'front',
-				'page_for_posts'       => 'blog',
-				'site_icon'            => 'icon',
-				'elementor_active_kit' => 'kit',
-			) as $key => $field ) {
-				if ( ! empty( $doc[ $field ] ) ) {
-					update_option( $key, $state['posts'][ $doc[ $field ] ] ?? 0 );
-				}
-			}
-			update_option( 'blogname', sanitize_text_field( $doc['title'] ) );
-			update_option( 'blogdescription', sanitize_text_field( $doc['description'] ) );
-			update_option( 'show_on_front', 'page' === $doc['show_on_front'] ? 'page' : 'posts' );
-			if ( class_exists( '\Elementor\Plugin' ) ) {
-				\Elementor\Plugin::$instance->files_manager->clear_cache();
-			}
-			$job['phase']    = 'complete';
-			$job['redirect'] = admin_url( 'admin.php?page=gnn-panel&path=ready#gnn-tab-setup' );
-			update_option(
-				'gnn_demo_replace_last',
+			$state['posts'][ $row['id'] ] = $id;
+			++$state['cursor'];
+		} else {
+			$state['phase']  = 'parents';
+			$state['cursor'] = 0;
+		}
+	} elseif ( 'parents' === $state['phase'] ) {
+		// Establish every parent and status before generating permalinks.
+		if ( isset( $doc['posts'][ $index ] ) ) {
+			$row = $doc['posts'][ $index ];
+			$id  = $state['posts'][ $row['id'] ];
+			wp_update_post(
 				array(
-					'id'       => $job['id'],
-					'owner'    => $job['owner'],
-					'site'     => $job['site'],
-					'phase'    => 'complete',
-					'redirect' => $job['redirect'],
-					'done'     => $job['done'],
-				),
-				false
+					'ID'          => $id,
+					'post_parent' => $state['posts'][ $row['parent'] ] ?? 0,
+					'post_status' => $row['status'],
+				)
 			);
-			delete_option( 'gnn_wipe_job' );
-			delete_option( 'gnn_' . $job['profile'] );
-			$cleanup = true;
-			flush_rewrite_rules( false );
-			return $job;
+			$result = gnn_package_assign_terms( $id, $row['terms'], $state );
+			if ( is_wp_error( $result ) ) {
+				return $result;
+			}
+			++$state['cursor'];
+		} else {
+			update_option( 'page_on_front', $state['posts'][ $doc['front'] ] ?? 0 );
+			update_option( 'show_on_front', 'page' === $doc['show_on_front'] ? 'page' : 'posts' );
+			$state['phase']  = 'urls';
+			$state['cursor'] = 0;
 		}
-	} finally {
-		$zip->close();
-		if ( $cleanup ) {
-			wp_delete_file( $stage['file'] );
+	} elseif ( 'urls' === $state['phase'] ) {
+		foreach ( array_slice( $doc['posts'], $index, 20 ) as $row ) {
+			$id = $state['posts'][ $row['id'] ];
+			if ( 'attachment' === $row['type'] ) {
+				$url                                   = wp_get_attachment_url( $id );
+				$state['urls'][ $row['asset']['url'] ] = $url;
+				$metadata                              = wp_get_attachment_metadata( $id );
+				foreach ( $row['asset']['sizes'] as $size => $old ) {
+					$state['urls'][ $old ] = isset( $metadata['sizes'][ $size ] ) ? trailingslashit( dirname( $url ) ) . $metadata['sizes'][ $size ]['file'] : $url;
+				}
+			} elseif ( $row['url'] && 'nav_menu_item' !== $row['type'] ) {
+				$state['urls'][ $row['url'] ] = get_permalink( $id );
+			}
+			++$state['cursor'];
 		}
+		if ( $state['cursor'] >= count( $doc['posts'] ) ) {
+			$state['urls'][ untrailingslashit( $doc['home'] ) ] = untrailingslashit( home_url( '/' ) );
+			$state['phase']                                     = 'links';
+			$state['cursor']                                    = 0;
+		}
+	} elseif ( 'links' === $state['phase'] ) {
+		if ( isset( $doc['posts'][ $index ] ) ) {
+			$row    = $doc['posts'][ $index ];
+			$id     = $state['posts'][ $row['id'] ];
+			$result = wp_update_post(
+				wp_slash(
+					array(
+						'ID'             => $id,
+						'post_status'    => $row['status'],
+						'post_content'   => gnn_package_content( $row['content'], $state ),
+						'post_excerpt'   => gnn_package_content( $row['excerpt'], $state ),
+						'post_date'      => $row['date'] ?? get_post_field( 'post_date', $id ),
+						'post_date_gmt'  => $row['date_gmt'] ?? get_post_field( 'post_date_gmt', $id ),
+						'comment_status' => 'open' === ( $row['comments'] ?? '' ) ? 'open' : 'closed',
+					)
+				),
+				true
+			);
+			if ( is_wp_error( $result ) ) {
+				return $result;
+			}
+			foreach ( $row['meta'] as $name => $value ) {
+				if ( '_elementor_data' === $name ) {
+					$value = wp_json_encode( gnn_package_remap( json_decode( $value, true ), $state ) );
+				} elseif ( '_menu_item_object_id' === $name ) {
+					$map   = 'taxonomy' === ( $row['meta']['_menu_item_type'] ?? '' ) ? $state['terms'] : $state['posts'];
+					$value = $map[ $value ] ?? 0;
+				} else {
+					$value = gnn_package_remap( $value, $state, $name );
+				}
+				update_post_meta( $id, $name, wp_slash( $value ) );
+			}
+			++$state['cursor'];
+		} else {
+			$state['phase']  = 'settings';
+			$state['cursor'] = 0;
+		}
+	} elseif ( 'term_parents' === $state['phase'] ) {
+		if ( isset( $doc['terms'][ $index ] ) ) {
+			$row = $doc['terms'][ $index ];
+			wp_update_term( $state['terms'][ $row['id'] ], $row['taxonomy'], array( 'parent' => $state['terms'][ $row['parent'] ] ?? 0 ) );
+			++$state['cursor'];
+		} else {
+			$state['phase']  = 'posts';
+			$state['cursor'] = 0;
+		}
+	} elseif ( 'settings' === $state['phase'] ) {
+		$options = gnn_package_remap( $doc['options'], $state );
+		// The job's own maintenance lock must not make the sanitizer drop package settings.
+		gnn_demo_import_context( true );
+		try {
+			$written = gnn_configuration_write( array_replace( (array) get_option( 'gnn_options', array() ), (array) $options ) );
+		} finally {
+			gnn_demo_import_context( false );
+		}
+		if ( is_wp_error( $written ) ) {
+			return new WP_Error( $written->get_error_code(), __( 'The package settings could not be applied.', 'gnn' ) . ' ' . $written->get_error_message() );
+		}
+		foreach ( gnn_package_remap( $doc['mods'], $state ) as $key => $value ) {
+			set_theme_mod( $key, $value );
+		}
+		foreach ( array(
+			'page_on_front'        => 'front',
+			'page_for_posts'       => 'blog',
+			'site_icon'            => 'icon',
+			'elementor_active_kit' => 'kit',
+		) as $key => $field ) {
+			if ( ! empty( $doc[ $field ] ) ) {
+				update_option( $key, $state['posts'][ $doc[ $field ] ] ?? 0 );
+			}
+		}
+		update_option( 'blogname', sanitize_text_field( $doc['title'] ) );
+		update_option( 'blogdescription', sanitize_text_field( $doc['description'] ) );
+		update_option( 'show_on_front', 'page' === $doc['show_on_front'] ? 'page' : 'posts' );
+		if ( class_exists( '\Elementor\Plugin' ) ) {
+			\Elementor\Plugin::$instance->files_manager->clear_cache();
+		}
+		$state['phase'] = 'complete';
 	}
-	$job['package'] = $state;
-	++$job['done'];
-	update_option( 'gnn_wipe_job', $job, false );
-	return $job;
+	return $state;
 }
 
 /**

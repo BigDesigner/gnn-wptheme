@@ -37,7 +37,7 @@ function gnn_content_rewrite() {
 	if ( ! function_exists( 'gnn_content_register_blocks' ) ) {
 		return;
 	}
-	$schema = GNN_CONTENT_API_VERSION . ':' . get_template();
+	$schema = GNN_CONTENT_API_VERSION . ':2:' . get_template(); // Raise the middle number when an address changes.
 	if ( get_option( 'gnn_content_api_schema' ) !== $schema || get_option( 'gnn_content_rewrite_pending' ) ) {
 		flush_rewrite_rules( false );
 		update_option( 'gnn_content_api_schema', $schema, false );

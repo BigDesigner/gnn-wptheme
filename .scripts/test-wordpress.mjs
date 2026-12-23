@@ -16,6 +16,8 @@ fs.mkdirSync(out,{recursive:true});
 const results={runtime:{},integration:[],browser:[],coverage:'unmeasured: no PHP coverage extension/instrumented browser coverage configured'};
 // An explicit PHP suite selection skips the browser tests and browser fixtures.
 const only=process.env.GNN_QA_ONLY?.split(',').map(suite=>suite.trim()).filter(Boolean) ?? [];
+// GNN_QA_ONLY=recovery-browser runs that browser file alone.
+const recoveryOnly=only.includes('recovery-browser');
 const elementorPath=process.env.GNN_QA_ELEMENTOR;
 const plugins=process.env.GNN_QA_MINIMUM !== '1';
 const steps=plugins ? [
@@ -61,9 +63,9 @@ try {
  const headerOnly=process.env.GNN_QA_ONLY_HEADER==='1';
  const platformOnly=process.env.GNN_QA_ONLY_PLATFORM==='1';
  const headerSuites=plugins?['header','header-no-woo']:['header-no-woo'];
- const suites=only.length?only:headerOnly?headerSuites:platformOnly?(process.env.GNN_QA_INTEGRATIONS==='1'?['platform','compatibility']:['platform']):['theme-standalone','updater','templates','woocommerce','reset','hardening','platform','revslider','kitsync','content-plugin','sections',...headerSuites];
+ const suites=only.length?only.filter(suite=>suite!=='recovery-browser'):headerOnly?headerSuites:platformOnly?(process.env.GNN_QA_INTEGRATIONS==='1'?['platform','compatibility']:['platform']):['theme-standalone','updater','templates','woocommerce','reset','hardening','platform','revslider','kitsync','content-plugin','sections','demos','demo-package',...headerSuites];
  for (const suite of suites) {
-  if(!plugins && ['templates','woocommerce'].includes(suite)) continue;
+  if(!plugins && ['templates','woocommerce','demos','demo-package'].includes(suite)) continue;
   const activation=await php(`require_once ABSPATH.'wp-admin/includes/plugin.php';
    $plugin='gnn-content/gnn-content.php';
    if (${suite==='theme-standalone'?'true':'false'}) {
@@ -74,7 +76,7 @@ try {
    }`,true);
   if(activation.trim()) console.log(activation.trim());
   console.log('QA suite:',suite);
-  const standalone=['theme-standalone','hardening','platform','compatibility','revslider','kitsync','content-plugin','sections','demos'].includes(suite);
+  const standalone=['theme-standalone','hardening','platform','compatibility','revslider','kitsync','content-plugin','sections','demos','demo-package'].includes(suite);
   const runSuite=`$suite=${JSON.stringify(suite)}; require '/gnn-qa/${suite.startsWith('header')?'header.php':standalone?suite+'.php':'wordpress.php'}';`;
   const text=suite==='header-no-woo' && plugins ? await withoutWoo(() => php(runSuite,true)) : await php(runSuite,standalone || suite==='reset' || suite.startsWith('header'));
   const marker=text.indexOf('GNN_QA_RESULT:');
@@ -85,21 +87,21 @@ try {
   for(const test of observed.filter(t=>!t.pass)) console.log('FAILED:',test.name,test.detail);
   fs.writeFileSync(path.join(out,'partial.json'),JSON.stringify(results,null,2));
  }
- if(!only.length) {
- if(!headerOnly) await php("$suite='fixtures'; require '/gnn-qa/wordpress.php';");
+ if(!only.length || recoveryOnly) {
+ if(!headerOnly && !recoveryOnly) await php("$suite='fixtures'; require '/gnn-qa/wordpress.php';");
  const executable=process.env.GNN_QA_BROWSER || [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
  ].find(p=>fs.existsSync(p));
  browser=await chromium.launch({headless:true,...(executable?{executablePath:executable}:{})});
- if(!platformOnly){
+ if(!platformOnly && !recoveryOnly){
  const {testHeaderBrowser,testHeaderSaves}=await import('./tests/header-browser.mjs');
  const env={browser,server,php,out};
  results.browser.push(...await testHeaderSaves(env,plugins));
  if(plugins) results.browser.push(...await withoutWoo(() => testHeaderSaves(env,false)));
  results.browser.push(...await testHeaderBrowser(env));
  }
- if(!platformOnly && !headerOnly){
+ if(!platformOnly && !headerOnly && !recoveryOnly){
  const {testBrowser}=await import('./tests/browser.mjs');
  results.browser.push(...await testBrowser({browser,server,php,out,root}));
  const {testHardeningBrowser}=await import('./tests/hardening-browser.mjs');
@@ -107,13 +109,17 @@ try {
  results.browser.push(...hardening.tests);
  results.measurements=hardening.measurements;
  }
- if(!headerOnly){
+ if(!headerOnly && !recoveryOnly){
  const {testPlatformBrowser}=await import('./tests/platform-browser.mjs');
  results.browser.push(...await testPlatformBrowser({browser,server,php,out}));
  }
- if(!headerOnly && (!platformOnly || process.env.GNN_CONTROLS_STAGES)){
+ if(!headerOnly && !recoveryOnly && (!platformOnly || process.env.GNN_CONTROLS_STAGES)){
  const {testControlsBrowser}=await import('./tests/controls-browser.mjs');
  results.browser.push(...await testControlsBrowser({browser,server,php,out,plugins}));
+ }
+ if(plugins && !headerOnly && !platformOnly){
+ const {testRecoveryBrowser}=await import('./tests/recovery-browser.mjs');
+ results.browser.push(...await testRecoveryBrowser({browser,server,php}));
  }
  }
 } catch(error) {

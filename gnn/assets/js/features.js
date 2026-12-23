@@ -27,6 +27,20 @@
 		}
 	}
 
+	/* Move keyboard focus with the scroll, as the browser does for a plain anchor. */
+	function focusTarget( target ) {
+		target.focus( { preventScroll: true } );
+		if ( document.activeElement === target ) { return; }
+		var outline = target.style.outline;
+		target.setAttribute( 'tabindex', '-1' );
+		target.style.outline = 'none';
+		target.focus( { preventScroll: true } );
+		target.addEventListener( 'blur', function () {
+			target.removeAttribute( 'tabindex' );
+			target.style.outline = outline;
+		}, { once: true } );
+	}
+
 	/* Smooth scroll for same-page anchor links. */
 	if ( cfg.smoothScroll && ! reduce ) {
 		document.addEventListener( 'click', function ( e ) {
@@ -41,9 +55,12 @@
 			if ( ! id ) { return; }
 			var target = document.getElementById( id ) || document.getElementsByName( id )[0];
 			if ( ! target ) { return; }
+			var handled = e.defaultPrevented;
 			e.preventDefault();
 			target.scrollIntoView( { behavior: 'smooth', block: 'start' } );
 			history.pushState( null, '', '#' + id );
+			// Another script, such as a tab list, may already manage focus for this link.
+			if ( ! handled ) { focusTarget( target ); }
 		} );
 	}
 
