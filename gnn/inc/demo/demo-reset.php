@@ -247,6 +247,32 @@ function gnn_demo_clear_references() {
 }
 
 /**
+ * Put back the store folders removed with the media files.
+ *
+ * WooCommerce creates them only on install or update, and the rules inside keep paid downloads and logs private.
+ */
+function gnn_demo_restore_store_folders() {
+	if ( ! class_exists( 'WooCommerce' ) ) {
+		return;
+	}
+	$folder = wp_upload_dir( null, false )['basedir'] . '/woocommerce_uploads';
+	$rules  = 'redirect' === get_option( 'woocommerce_file_download_method', 'force' ) ? 'Options -Indexes' : 'deny from all';
+	if ( wp_mkdir_p( $folder ) ) {
+		foreach ( array(
+			'index.html' => '',
+			'.htaccess'  => $rules,
+		) as $name => $content ) {
+			if ( ! file_exists( $folder . '/' . $name ) ) {
+				file_put_contents( $folder . '/' . $name, $content ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- fixed protection files in the local upload directory.
+			}
+		}
+	}
+	if ( is_callable( array( '\Automattic\WooCommerce\Utilities\LoggingUtil', 'get_log_directory' ) ) ) {
+		\Automattic\WooCommerce\Utilities\LoggingUtil::get_log_directory();
+	}
+}
+
+/**
  * Advance one bounded destructive batch; import can be retried without repeating deletion.
  *
  * @param string $job_id Durable job ID.
@@ -277,6 +303,9 @@ function gnn_demo_replace_step( $job_id ) {
 	// The shared file walker persists this transition before returning to its caller.
 	if ( 'tables' === $job['phase'] ) {
 		$job['phase'] = 'posts';
+	}
+	if ( 'files' !== $job['phase'] ) {
+		gnn_demo_restore_store_folders();
 	}
 	if ( 'files' === $job['phase'] ) {
 		$next = gnn_wipe_step( $job );
@@ -392,6 +421,7 @@ function gnn_demo_replace_cancel( $job_id ) {
 		return new WP_Error( 'gnn_demo_job', __( 'This installation is not available.', 'gnn' ) );
 	}
 	delete_option( 'gnn_wipe_job' );
+	gnn_demo_restore_store_folders();
 	if ( 0 === strpos( $job['profile'], 'package-' ) ) {
 		$stage = get_option( 'gnn_' . $job['profile'] );
 		if ( is_array( $stage ) ) {

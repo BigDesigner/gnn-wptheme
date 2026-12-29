@@ -67,6 +67,8 @@ if ( is_string( $file ) ) {
 	$check( 'Links point to the new record', $products && $pages && false !== strpos( $pages[0]->post_content, '"' . get_permalink( $products[0] ) . '"' ), $pages ? $pages[0]->post_content : '' );
 	$terms = $products ? wp_get_object_terms( $products[0]->ID, 'gnn_product_category' ) : array();
 	$check( 'Categories keep their parent', $terms && 'qa-child' === $terms[0]->slug && 'qa-parent' === get_term( $terms[0]->parent )->slug );
+	$uploads = wp_upload_dir( null, false )['basedir'];
+	$check( 'Store download and log folders stay protected', 'deny from all' === file_get_contents( $uploads . '/woocommerce_uploads/.htaccess' ) && is_file( $uploads . '/woocommerce_uploads/index.html' ) && is_file( $uploads . '/wc-logs/.htaccess' ) );
 	$check( 'Media is restored and assigned', $products && is_file( (string) get_attached_file( get_post_thumbnail_id( $products[0]->ID ) ) ) );
 }
 require_once ABSPATH . 'wp-admin/includes/user.php';
